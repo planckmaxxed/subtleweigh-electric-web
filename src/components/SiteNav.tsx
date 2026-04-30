@@ -1,12 +1,11 @@
 const links = [
-  { label: 'About', href: '#about' },
-  { label: 'Weighing', href: '#weighing' },
-  { label: 'Automation', href: '#automation' },
-  { label: 'Power', href: '#power' },
-  { label: 'Capabilities', href: '#capabilities' },
-  { label: 'Industries', href: '#industries' },
-  { label: 'Careers', href: '#careers' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', href: '/' },
+  { label: 'Weighing', href: '/weighing' },
+  { label: 'Automation', href: '/#automation' },
+  { label: 'Power', href: '/power' },
+  { label: 'About', href: '/#about' },
+  { label: 'Careers', href: '/#careers' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 export default function SiteNav() {
