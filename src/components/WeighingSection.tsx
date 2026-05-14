@@ -12,8 +12,8 @@ const productRange = [
 ];
 
 const productImages = [
-  { src: '/lwf.png', alt: 'Loss-in-Weight Feeder' },
-  { src: '/bwf.png', alt: 'Belt Weigh Feeder' },
+  { src: '/weighing/lwf.png', alt: 'Loss-in-Weight Feeder' },
+  { src: '/weighing/bwf.png', alt: 'Belt Weigh Feeder' },
 ];
 
 export default function WeighingSection() {
@@ -147,7 +147,7 @@ export default function WeighingSection() {
             </div>
             <div className="relative aspect-[4/3] w-full bg-zinc-50 lg:aspect-auto">
               <Image
-                src="/swc-64-eth.png"
+                src="/weighing/swc-64-eth.png"
                 alt="SWC-64-ETH Smart Weigh Controller"
                 fill
                 sizes="(min-width: 1024px) 40vw, 100vw"

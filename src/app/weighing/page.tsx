@@ -114,7 +114,7 @@ export default function WeighingPage() {
           </div>
           <div className="relative aspect-[4/3] w-full">
             <Image
-              src="/swc-64-eth.png"
+              src="/weighing/swc-64-eth.png"
               alt="SWC-64-ETH Smart Weigh Controller — front and side views"
               fill
               priority
@@ -164,7 +164,7 @@ export default function WeighingPage() {
             <div className="grid grid-cols-2 gap-4">
               <figure className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm">
                 <Image
-                  src="/lwf.png"
+                  src="/weighing/lwf.png"
                   alt="Loss-in-Weight Feeder"
                   fill
                   sizes="(min-width: 640px) 25vw, 50vw"
@@ -176,7 +176,7 @@ export default function WeighingPage() {
               </figure>
               <figure className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm">
                 <Image
-                  src="/bwf.png"
+                  src="/weighing/bwf.png"
                   alt="Belt Weigh Feeder"
                   fill
                   sizes="(min-width: 640px) 25vw, 50vw"
@@ -196,7 +196,7 @@ export default function WeighingPage() {
         <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:items-center">
           <div className="relative aspect-[4/3] w-full">
             <Image
-              src="/swc-64-eth.png"
+              src="/weighing/swc-64-eth.png"
               alt="SWC-64-ETH Smart Weigh Controller"
               fill
               sizes="(min-width: 1024px) 45vw, 100vw"
@@ -294,7 +294,7 @@ export default function WeighingPage() {
             <figure className="relative">
               <div className="relative aspect-[17/7] w-full overflow-hidden rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm">
                 <Image
-                  src="/panel-series.png"
+                  src="/weighing/panel-series.png"
                   alt="Panel Series — centralised signal acquisition architecture"
                   fill
                   sizes="(min-width: 1024px) 60vw, 100vw"
@@ -347,7 +347,7 @@ export default function WeighingPage() {
             <figure className="relative order-last lg:order-first">
               <div className="relative aspect-[17/7] w-full overflow-hidden rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm">
                 <Image
-                  src="/fieldbus-series.png"
+                  src="/weighing/fieldbus-series.png"
                   alt="Fieldbus Series — field-based signal acquisition architecture"
                   fill
                   sizes="(min-width: 1024px) 60vw, 100vw"

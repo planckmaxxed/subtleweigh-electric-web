@@ -4,9 +4,9 @@ import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 
 const photos = [
-  { src: '/blast_furnace.jpg', alt: 'Blast furnace tap with sparks' },
-  { src: '/cooling_tower.jpg', alt: 'Cooling tower at sunset' },
-  { src: '/rolling_mill_close_up.jpg', alt: 'Hot steel in a rolling mill' },
+  { src: '/industry/blast_furnace.jpg', alt: 'Blast furnace tap with sparks' },
+  { src: '/industry/cooling_tower.jpg', alt: 'Cooling tower at sunset' },
+  { src: '/industry/rolling_mill_close_up.jpg', alt: 'Hot steel in a rolling mill' },
 ];
 
 export default function BuiltForMetal() {

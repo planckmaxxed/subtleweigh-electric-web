@@ -6,11 +6,11 @@ import { useEffect, useRef, useState } from 'react';
 type View = 'default' | 'left' | 'centre' | 'right' | 'all';
 
 const sources: Record<View, string> = {
-  default: '/all_dark.png',
-  left: '/left.png',
-  centre: '/centre.png',
-  right: '/right.png',
-  all: '/all_light.png',
+  default: '/lights/all_dark.png',
+  left: '/lights/left.png',
+  centre: '/lights/centre.png',
+  right: '/lights/right.png',
+  all: '/lights/all_light.png',
 };
 
 const buttons: { view: Exclude<View, 'default'>; label: string; href: string }[] = [
@@ -48,7 +48,7 @@ export default function LightsDemo() {
   const imageT = revealAt(progress, 0.15, 0.3);
   const buttonsT = revealAt(progress, 0.3, 0.45);
 
-  // dark → light handoff at the tail. Light end matches the integrated-plant-light-2
+  // dark → light handoff at the tail. Light end matches the /lights/plant-light
   // image's bottom (floor) colour — rgb(249,245,245) — so the boundary into the next
   // (Weighing) section is visually seamless.
   const handoffT = revealAt(progress, 0.78, 0.86);
@@ -88,7 +88,7 @@ export default function LightsDemo() {
           style={{ opacity: handoffT }}
         >
           <Image
-            src="/integrated-plant-light-2.png"
+            src="/lights/plant-light.png"
             alt="Integrated plant — light view"
             fill
             sizes="100vw"

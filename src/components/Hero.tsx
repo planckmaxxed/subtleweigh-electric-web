@@ -4,7 +4,7 @@ export default function Hero() {
   return (
     <section className="relative h-screen min-h-[600px] w-full overflow-hidden bg-black">
       <Image
-        src="/drive-weighing-2.png"
+        src="/hero/drive-weighing.png"
         alt="Subtleweigh Electric — drive cum weighing controller panel lineup"
         fill
         priority
@@ -18,7 +18,7 @@ export default function Hero() {
           <div className="mx-auto flex max-w-6xl items-center justify-center gap-3 px-6 pt-8 pb-8 sm:gap-4 sm:pt-12 sm:pb-10 lg:pt-16 lg:pb-12">
             <div className="relative -mt-2 h-20 w-20 shrink-0 sm:-mt-3 sm:h-28 sm:w-28 lg:-mt-5 lg:h-40 lg:w-40">
               <Image
-                src="/logo.svg"
+                src="/brand/logo.svg"
                 alt="Subtleweigh Electric logo"
                 fill
                 priority
