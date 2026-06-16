@@ -6,7 +6,6 @@ import Hero from '@/components/Hero';
 import LightsDemo from '@/components/LightsDemo';
 import PowerSection from '@/components/PowerSection';
 import ProcessAutomationSection from '@/components/ProcessAutomationSection';
-import SiteNav from '@/components/SiteNav';
 import WeighingSection from '@/components/WeighingSection';
 
 const stats = [
@@ -50,7 +49,6 @@ function SectionHeading({
 export default function Home() {
   return (
     <div id="top" className="bg-black text-zinc-100">
-      <SiteNav />
       <Hero />
 
       <BuiltForMetal />
