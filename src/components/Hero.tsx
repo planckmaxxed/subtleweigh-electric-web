@@ -109,6 +109,14 @@ export default function Hero() {
           />
         </div>
 
+        {/* Dark scrim over the image: strong at load (theme 0) so the hero reads dark
+            with light text and the panels sit "on black"; fades to clear as the page
+            transitions to light, revealing the bright panel photo. */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{ backgroundColor: '#000000', opacity: (1 - theme) * 0.6 }}
+        />
+
         {/* Brand: pre-positioned center, fades in place; scroll shrinks + docks it */}
         <div
           className="pointer-events-none absolute left-1/2 top-[42%] z-30 origin-center text-center"
