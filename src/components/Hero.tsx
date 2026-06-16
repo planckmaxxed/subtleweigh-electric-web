@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import HeroNav from '@/components/HeroNav';
-import { clamp, ease, lerp, mixColor } from '@/lib/heroMotion';
+import { clamp, ease, lerp, mixColor, revealAt } from '@/lib/heroMotion';
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -35,9 +35,12 @@ export default function Hero() {
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight;
-      const scrolled = vh - rect.top;
-      const total = rect.height;
-      setProgress(clamp(scrolled / total));
+      // Hero is the FIRST section and its inner stage is sticky from the top of the
+      // viewport. Progress must be 0 while the stage is pinned at the top
+      // (rect.top ≈ 0) and reach 1 as the section scrolls fully past. The scrollable
+      // travel is the section height minus one viewport.
+      const total = Math.max(1, rect.height - vh);
+      setProgress(clamp(-rect.top / total));
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -49,8 +52,8 @@ export default function Hero() {
   }, []);
 
   // --- derived scroll values ---
-  const dock = ease(clamp(progress / 0.5)); // 0 at top, 1 once shrunk
-  const theme = ease(clamp((progress - 0.3) / 0.7)); // 0 dark -> 1 light
+  const dock = ease(revealAt(progress, 0, 0.5)); // 0 at top, 1 once shrunk
+  const theme = ease(revealAt(progress, 0.3, 1)); // 0 dark -> 1 light
 
   const bg = mixColor('#000000', '#ffffff', theme);
   const brandText = mixColor('#e5e5e5', '#171717', theme);
@@ -60,6 +63,8 @@ export default function Hero() {
   // we add an extra translate toward the corner and a scale, scaled by `dock`.
   const scale = lerp(1, 0.34, dock);
   // Corner offsets are viewport-relative; computed at render from window when available.
+  // These only affect dx/dy once dock > 0 (after the user scrolls, client-only). At
+  // rest dock = 0 so dx = dy = 0 and these fallback values never reach the DOM — SSR-safe.
   const vw = typeof window !== 'undefined' ? window.innerWidth : 1280;
   const vh = typeof window !== 'undefined' ? window.innerHeight : 720;
   // Move brand center from (50vw, 42vh) toward roughly (logo half + 18px, 30px).
