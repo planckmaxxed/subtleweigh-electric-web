@@ -1,5 +1,11 @@
-<!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
+# Subtleweigh static website
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
-<!-- END:nextjs-agent-rules -->
+This branch is the Codex static implementation. It does not use Next.js.
+
+- Read README.md before changing the build or deployment layout.
+- Edit page content in tools/*.py and tools/templates/, then rebuild the HTML.
+- CSS, JavaScript and prepared assets in dist/ are authored source files. Preserve them during builds.
+- Preserve supplied artwork and actual operating screenshots; do not replace them with generated approximations.
+- Keep fonts, runtime scripts, images and document downloads local and retain font license notices.
+- Validate changes with npm run build, npm run check and npm test. Inspect layout or interaction changes in the browser at desktop and mobile sizes.
+- Enquiries currently produce a local brief and email draft; there is no submission backend.
