@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 450" role="img" aria-labelledby="title desc"><title id="title">Fieldbus Series — field-based signal acquisition</title><desc id="desc">Three separate short runs connect load cells, tachometers and digital I/O to DAS-32 in a field enclosure near the feeder. A single preferred optical fibre link connects the field unit to SWC-64-ETH in the electrical panel. Shielded RJ45 copper Ethernet is an alternative for runs under 100 metres.</desc><defs><marker id="signal" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L7 4L1 7" fill="none" stroke="#9690a6" stroke-width="1.2" /></marker><marker id="digital" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L7 4L1 7" fill="none" stroke="#c1a0ee" stroke-width="1.2" /></marker></defs><g font-family="Manrope,Arial,sans-serif">
+<text x="24" y="28" font-size="12" fill="#b5a4ce" letter-spacing="1.6">AT THE FEEDER</text>
+<text x="330" y="72" font-size="15" fill="#b6acc7" text-anchor="middle">Short local signal runs</text>
+
+<g fill="none" stroke="#686071" stroke-width="1.2">
+ <rect x="410" y="145" width="248" height="190" rx="4" stroke="#686071" stroke-width="1.2" />
+ <rect x="920" y="145" width="296" height="190" rx="4" stroke="#686071" stroke-width="1.2" />
+</g>
+<g font-size="12" fill="#b5a4ce" letter-spacing="1.4">
+ <text x="430" y="174">FIELD ENCLOSURE</text><text x="940" y="174">ELECTRICAL PANEL</text>
+</g>
+<g fill="#10101c" stroke="#494255">
+ <rect x="24" y="97" width="232" height="70" rx="3" fill="#10101c" stroke="#494255" /><rect x="24" y="217" width="232" height="70" rx="3" fill="#10101c" stroke="#494255" /><rect x="24" y="337" width="232" height="70" rx="3" fill="#10101c" stroke="#494255" /></g>
+<g font-size="21" fill="#dcd6e8" text-anchor="middle">
+ <text x="140" y="139" text-anchor="middle" font-size="21">Load cells</text><text x="140" y="259" text-anchor="middle" font-size="21">Tachometers</text><text x="140" y="379" text-anchor="middle" font-size="21">Digital I/O</text>
+</g>
+<g fill="none" stroke="#9690a6" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#signal)">
+ <path d="M256 132H318Q324 132 324 138V212Q324 218 330 218H430" />
+ <path d="M256 252H430" />
+ <path d="M256 372H318Q324 372 324 366V292Q324 286 330 286H430" />
+</g>
+<rect x="430" y="194" width="208" height="116" rx="3" fill="#20172f" stroke="#9d7cc3" />
+<text x="534" y="240" font-size="22" fill="#e3d9ee" text-anchor="middle">DAS-32</text>
+<text x="534" y="269" font-size="14" fill="#b6acc7" text-anchor="middle">Field unit · acquisition</text>
+<path d="M638 252H950" fill="none" stroke="#c1a0ee" stroke-width="2" marker-end="url(#digital)" />
+<text x="794" y="208" font-size="21" fill="#d6baf7" text-anchor="middle">Optical fibre</text>
+<text x="794" y="231" font-size="13" fill="#b6acc7" text-anchor="middle">Preferred digital link</text>
+<text x="794" y="291" font-size="15" fill="#b6acc7" text-anchor="middle">or shielded RJ45</text>
+<text x="794" y="314" font-size="13" fill="#b6acc7" text-anchor="middle">Copper Ethernet: under 100 m</text>
+<rect x="950" y="194" width="236" height="116" rx="3" fill="#111b2b" stroke="#7997bb" />
+<text x="1068" y="240" font-size="20" fill="#dcd6e8" text-anchor="middle">SWC-64-ETH</text>
+<text x="1068" y="269" font-size="14" fill="#b6acc7" text-anchor="middle">Weighing controller</text>
+</g></svg>

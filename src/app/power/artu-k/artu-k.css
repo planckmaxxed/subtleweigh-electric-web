@@ -1,0 +1,55 @@
+/* ABB ArTu K page: the parts list beside the assembly drawing, and the six busbar route schematics. */
+
+.artuk-parts {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+  border-top: 2px solid var(--rule);
+}
+
+.artuk-parts li {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--rule-2);
+  font-size: 16px;
+  color: var(--ink-2);
+}
+
+.artuk-routes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 32px);
+}
+
+.artuk-route figure {
+  margin: 0 0 16px;
+  height: 260px;
+  border: 1px solid var(--rule-2);
+  padding: 16px;
+}
+
+.artuk-route img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.artuk-form {
+  max-width: 389px;
+}
+
+@media (max-width: 900px) {
+  .artuk-routes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .artuk-routes,
+  .artuk-parts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock-up: Hairline figure on the Solutions chain</title>
+<style>
+  :root{--site-bg:#080813;--site-line:#ffffff22;--site-muted:#b9b3c9;color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--site-bg);color:#f4f1fa;font:400 16px/1.6 Manrope,Arial,sans-serif}
+  .wrap{width:calc(100% - 112px);max-width:1320px;margin-inline:auto}
+  .mock-note{font-size:13px;color:#9a8ba8;border-bottom:1px solid var(--site-line);padding:14px 0}
+  section{padding:58px 0}
+  .eyebrow{font-size:13px;letter-spacing:1.7px;color:#c5afe0;margin:0 0 20px}
+  h2{font-size:clamp(34px,3.4vw,51px);letter-spacing:-1.8px;line-height:1.15;margin:0;font-weight:400;max-width:690px}
+  .grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center;margin-top:36px}
+  ol{list-style:none;margin:0;padding:0}
+  li{display:grid;grid-template-columns:44px 1fr;gap:6px;padding:15px 0;border-top:1px solid var(--site-line)}
+  li:last-child{border-bottom:1px solid var(--site-line)}
+  li span{font-size:13px;color:#b294d6;padding-top:5px}
+  li strong{display:block;font-size:21px;font-weight:450;letter-spacing:-.3px;color:#f6f1fe}
+  li small{display:block;font-size:14px;color:#b6adc6}
+  figure{margin:0}
+  /* Hairline theme: plate must equal the page background */
+  .figure{
+    --hairline-plate:#080813;
+    --hairline-hi:#d9c2ff;
+    --hairline-edge:#b99aef;
+    --hairline-mid:#6f5a8c;
+    --hairline-lo:#2c2440;
+    --hairline-stroke:1;
+  }
+  figcaption{display:flex;justify-content:space-between;gap:20px;font-size:13px;color:#9e91ac;border-top:1px solid var(--site-line);padding-top:12px;margin-top:8px}
+  #read{color:#d2b1ff;font-variant-numeric:tabular-nums}
+  @media(max-width:860px){.wrap{width:calc(100% - 40px)}.grid{grid-template-columns:1fr;gap:30px}}
+</style>
+</head>
+<body>
+<div class="wrap mock-note">Mock-up only. Stock Hairline <code>relay</code> figure in the site's colours, standing in for the six-card diagram on Solutions. Move the pointer over the figure.</div>
+<section>
+  <div class="wrap">
+    <p class="eyebrow">INTEGRATION IN PRACTICE</p>
+    <h2>From electrical supply to controlled material flow.</h2>
+    <div class="grid">
+      <ol>
+        <li><span>01</span><div><strong>PCC / MCC</strong><small>Protected power reaches the drive and control systems.</small></div></li>
+        <li><span>02</span><div><strong>Drive &amp; motor</strong><small>Variable speed sets the belt.</small></div></li>
+        <li><span>03</span><div><strong>Load + belt speed</strong><small>Load cells and tachometer measure the moving material.</small></div></li>
+        <li><span>04</span><div><strong>SWC-64 controller</strong><small>Calculates the actual feed rate.</small></div></li>
+        <li><span>05</span><div><strong>PLC / DCS</strong><small>Sequences, permissives and the plant feed-rate request.</small></div></li>
+        <li><span>06</span><div><strong>HMI / SCADA</strong><small>Operators see the result and issue commands.</small></div></li>
+      </ol>
+      <figure>
+        <div class="figure" id="figure"></div>
+        <figcaption><span>One connected plant: the path lights hop by hop.</span><span id="read"></span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<script type="module">
+  import { relay } from "https://cdn.jsdelivr.net/npm/@lucasmarkes/hairline@0.5.1/dist/index.js";
+  relay(document.getElementById("figure"), {
+    play: true,
+    theme: "dark",
+    intensity: 0.6,
+    label: "A signal passing from power distribution through weighing to plant control",
+    onRead: t => { document.getElementById("read").textContent = t; }
+  });
+</script>
+</body>
+</html>
