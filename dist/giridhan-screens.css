@@ -123,16 +123,15 @@ html.page-snap body #operating-record .mom-tabs{margin-bottom:10px!important}
 html.page-snap body #operating-record .mom-screen figure img{height:calc(100svh - var(--snap-top,135px) - 200px)!important}
 }
 @media(min-width:761px) and (min-height:560px){html.page-snap body #operating-record .section-head h2 br{display:inline!important;content:"";}html.page-snap body #operating-record .section-head h2 br::after{content:" "}html.page-snap body #operating-record .section-head h2{word-spacing:0}}
-/* Last screen: outcomes as numbered glass cards, source + ABB link on one line, violet closing card aligned to the same width */
+/* Last screen: glass outcome cards, source + ABB link on one line, violet closing card aligned to the same width */
 @media(min-width:761px) and (min-height:560px){
 html.page-snap body .g-pair:last-of-type{justify-content:space-evenly!important;gap:0!important;padding-block:1.6vh!important}
 html.page-snap body #outcome .eyebrow,html.page-snap body .g-pair #enquiry .eyebrow{color:#b99aef!important;letter-spacing:2px}
 html.page-snap body #outcome .section-head{align-items:start!important;margin-bottom:2.4vh!important}
 html.page-snap body #outcome .section-head h2{font-size:clamp(32px,4.6vh,50px)!important;margin:6px 0 0!important}
 html.page-snap body #outcome .section-copy{padding-top:28px;font-size:17px!important;color:#cfc8dc!important}
-html.page-snap body #outcome .mom-outcomes{display:grid!important;grid-template-columns:repeat(3,1fr);gap:16px!important;border:0!important;counter-reset:o}
-html.page-snap body #outcome .mom-outcomes article{counter-increment:o;border:1px solid #ffffff1a!important;border-top:3px solid #7438ff!important;border-radius:16px;background:linear-gradient(160deg,#ffffff0d,#ffffff03);padding:clamp(18px,2.8vh,30px) 24px!important;min-height:clamp(140px,18vh,210px)}
-html.page-snap body #outcome .mom-outcomes article::before{content:counter(o,decimal-leading-zero);display:block;font-size:clamp(24px,3.4vh,34px);font-weight:300;color:#b99aef66;margin-bottom:6px}
+html.page-snap body #outcome .mom-outcomes{display:grid!important;grid-template-columns:repeat(3,1fr);gap:16px!important;border:0!important}
+html.page-snap body #outcome .mom-outcomes article{border:1px solid #ffffff1a!important;border-top:3px solid #7438ff!important;border-radius:16px;background:linear-gradient(160deg,#ffffff0d,#ffffff03);padding:clamp(18px,2.8vh,30px) 24px!important;min-height:clamp(140px,18vh,210px)}
 html.page-snap body #outcome .mom-outcomes h3{font-size:clamp(19px,2.5vh,24px)!important;color:#fff;margin:0 0 6px!important}
 html.page-snap body #outcome .mom-outcomes p{font-size:15px!important;color:#b9b3c9!important;line-height:1.55;margin:0}
 html.page-snap body #outcome .mom-source{display:inline-block;margin:2vh 22px 0 0!important;font-size:13px;color:#8d84a0;border:0!important}

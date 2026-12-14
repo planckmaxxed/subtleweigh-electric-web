@@ -72,7 +72,12 @@ DOCUMENTS = [
 def links_html(links):
     return '<ul class="sw-menu-links">'+''.join(f'<li><a href="{esc(url)}"><span>{esc(label)}</span><small>{esc(desc)}</small></a></li>' for label,url,desc in links)+'</ul>'
 
-def header(active=''):
+def header(active='', *, include_theme=True):
+    theme_control = '''<button type="button" class="site-theme-switch" aria-label="Light mode" aria-pressed="false" hidden>
+<svg class="site-theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2m0 15v2M2.5 12h2m15 0h2M5.3 5.3l1.4 1.4m10.6 10.6 1.4 1.4m0-13.4-1.4 1.4M6.7 17.3l-1.4 1.4"/></svg>
+<svg class="site-theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M20.7 15.4A9.2 9.2 0 0 1 8.6 3.3a9.3 9.3 0 1 0 12.1 12.1Z"/></svg>
+<span class="site-theme-action" aria-hidden="true"></span>
+</button>''' if include_theme else ''
     categories=[]; panels=[]; mobile=[]; index=[]
     for i,(label,url,groups) in enumerate(CATEGORIES):
         categories.append(f'<button type="button" class="sw-category" data-nav-open="category-{i}" aria-expanded="false" aria-controls="sw-category-{i}">{esc(label)}<span class="sw-chevron" aria-hidden="true"></span></button>')
@@ -91,7 +96,7 @@ def header(active=''):
     return '''<div class="sw-header-space"></div><header class="sw-header" data-site-navigation>
 <div class="sw-bar"><a href="index.html" class="global-brand" aria-label="Subtleweigh Electric home"><img src="assets/logo-mark.svg" width="35" height="40" alt=""><span>subtleweigh<small>ELECTRIC</small></span></a>
 <nav class="sw-categories" aria-label="Main navigation">'''+''.join(categories)+'''</nav>
-<div class="sw-tools"><button type="button" class="sw-tool" data-nav-open="search" aria-label="Search" aria-expanded="false" aria-controls="sw-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button><button type="button" class="sw-tool" data-nav-open="documents" aria-label="Documents" aria-expanded="false" aria-controls="sw-documents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg></button><a class="button sw-contact" href="contact.html">Discuss a project</a><button type="button" class="sw-tool sw-menu-toggle" data-nav-open="mobile" aria-label="Open menu" aria-expanded="false" aria-controls="sw-mobile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div>
+<div class="sw-tools"><button type="button" class="sw-tool" data-nav-open="search" aria-label="Search" aria-expanded="false" aria-controls="sw-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button><button type="button" class="sw-tool" data-nav-open="documents" aria-label="Documents" aria-expanded="false" aria-controls="sw-documents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg></button>'''+theme_control+'''<a class="button sw-contact" href="contact.html">Discuss a project</a><button type="button" class="sw-tool sw-menu-toggle" data-nav-open="mobile" aria-label="Open menu" aria-expanded="false" aria-controls="sw-mobile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div>
 <div class="sw-panel" id="sw-panel" role="region" aria-label="Site navigation" hidden><div class="sw-panel-top"><span id="sw-panel-label">Explore Subtleweigh</span><button type="button" class="sw-close" data-nav-close aria-label="Close navigation">Close <span aria-hidden="true">×</span></button></div>'''+''.join(panels)+'''
 <section class="sw-view sw-search" id="sw-search" data-nav-view="search" hidden><label for="sw-search-input">What are you looking for?</label><div class="sw-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="sw-search-input" type="search" placeholder="Search products, projects or documents" autocomplete="off"></div><p class="sw-search-status" role="status" aria-live="polite"></p><ul class="sw-search-results"></ul></section>
 <section class="sw-view sw-documents" id="sw-documents" data-nav-view="documents" hidden><h2>Documents &amp; resources</h2>'''+docs+'''<a class="text-link" href="resources.html">Explore all resources</a></section>

@@ -46,7 +46,7 @@ def story(p, index):
   <div class="scene-caption"><span class="scene-product">0{index} / 05 · {p['name']}</span><div class="scene-steps"><a data-step="intro" href="#{pid}" aria-current="step">Overview</a><span></span><a data-step="details" href="#{pid}-details">Inside the scope</a></div><div class="scene-progress"><i></i></div><small>{p['caption']}</small></div>
  </div>
  <div class="panel-content wrap">
-  <div class="panel-intro" data-reading-step="intro"><p class="eyebrow">{p['eyebrow']}</p><{heading} id="{pid}-title">{p['title']}</{heading}><p class="panel-description">{p['description']}</p><div class="panel-highlights">{tags}</div><div class="actions"><a class="panel-enquire" href="#{pid}-details">Explore the scope <span aria-hidden="true">↓</span></a><a class="panel-enquire secondary" href="contact.html?area=Automation">Discuss your project ↗</a></div></div>
+  <div class="panel-intro" data-reading-step="intro"><p class="eyebrow">{p['eyebrow']}</p><{heading} id="{pid}-title">{p['title']}</{heading}><p class="panel-description">{p['description']}</p><div class="panel-highlights">{tags}</div><div class="actions"><a class="panel-enquire" href="#{pid}-details">Explore the scope</a><a class="panel-enquire secondary" href="contact.html?area=Automation">Discuss your project ↗</a></div></div>
   <div class="panel-technical" id="{pid}-details" data-reading-step="details"><p class="eyebrow">{p['name']} / INSIDE THE SCOPE</p><h2>{p['detail_title']}</h2><dl class="auto-facts">{rows}</dl><p class="panel-spec-note">{p['note']}</p></div>
  </div>
 </section>'''
@@ -60,7 +60,7 @@ def content():
  <p class="auto-footnote">Functional architecture. Signal types, communication links and operating priorities are defined for each application.</p>
 </div></section>
 <section class="panel-shared auto-delivery" id="scope"><div class="wrap"><div class="auto-system-heading"><div><p class="eyebrow">PROGRAMMING, INTEGRATION &amp; COMMISSIONING</p><h2>From control logic<br>to plant operation.</h2></div><p>Coordinate the software with motor control, drives and weighing. Verify the agreed sequences and interfaces, then support commissioning and handover.</p></div>
-<div class="auto-delivery-links"><a href="panels.html"><span>POWER</span>MCC &amp; drive interfaces ↗</a><a href="weighing.html"><span>WEIGHING</span>Measurement &amp; feed control ↗</a><a href="engineering.html"><span>ENGINEERING &amp; DELIVERY</span>Design through commissioning ↗</a></div><div class="actions"><a class="button primary" href="contact.html?area=Automation">Discuss your process ↗</a><p>Bring a process overview, I/O list and existing system details.</p></div></div></section>'''
+<div class="auto-delivery-links"><a href="panels.html"><span>POWER</span>MCC &amp; drive interfaces</a><a href="weighing.html"><span>WEIGHING</span>Measurement &amp; feed control</a><a href="engineering.html"><span>ENGINEERING &amp; DELIVERY</span>Design through commissioning</a></div><div class="actions"><a class="button primary" href="contact.html?area=Automation">Discuss your process ↗</a><p>Bring a process overview, I/O list and existing system details.</p></div></div></section>'''
 
 def enhance(html):
     return html.replace('<body class="site-page">', '<body class="site-page automation-page">').replace('</head>', '<link rel="stylesheet" href="automation.css?v=20261206-panel-stories"><script src="automation.js?v=20261206-panel-stories" type="module"></script></head>')

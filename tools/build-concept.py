@@ -198,8 +198,9 @@ industries_page.write_text(s)
 
 # Keep every page independent of external font requests. Retain the original
 # artwork files while serving the pixel-identical, smaller WebP copies.
-navigation_css = 'href="navigation.css?v=20261214-flat-header"'
+navigation_css = 'href="navigation.css?v=20261214-tool-labels"'
 for document in R.glob('*.html'):
+ if document.name=='careers.html':continue
  s=document.read_text()
  s,navigation_links=re.subn(r'href="navigation\.css(?:\?[^"]*)?"',navigation_css,s)
  if not navigation_links:
@@ -216,5 +217,7 @@ for document in R.glob('*.html'):
  document.write_text(s)
 # Agreed navigation and presentation updates (direct menu links, page bars, company hero, client strip, downloads).
 import site_updates
-site_updates.apply(R)
-print('Built 14 pages with shared navigation, ABB relationship and Giridhan case study.')
+site_updates.apply(R, navigation_css)
+from light_theme import build as build_light_theme
+build_light_theme()
+print('Built 14 main pages and the standalone careers page.')

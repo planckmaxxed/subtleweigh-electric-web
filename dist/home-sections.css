@@ -26,7 +26,6 @@ html:has(.home-page){scroll-padding-top:var(--site-header,80px)}
  .home-page .solution-stage{height:max(170px,calc(var(--fit-h) - 520px))!important;aspect-ratio:auto!important}
  .home-page .solution-stage{width:100%!important;max-width:none!important}
  .home-page .solution-stage img{inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 40%!important;transform:none!important}
- .home-page .solution-light-controls{margin-top:clamp(8px,1.4svh,18px)!important}
  .home-page .solution-grid{margin-top:clamp(10px,1.8svh,24px)!important;padding-top:clamp(10px,1.6svh,20px)!important}
  .home-page .solution-role h3{font-size:clamp(22px,3.4svh,30px)!important;margin:4px 0 6px!important}
  .home-page .solution-role p{margin-bottom:6px!important;line-height:1.55!important}
@@ -98,7 +97,6 @@ html:has(.home-page){scroll-padding-top:var(--site-header,80px)}
  .home-page .solution-grid ul{margin:clamp(6px,1.2svh,12px) 0!important}
  .home-page .solution-grid .product-links{min-height:0!important;margin:clamp(6px,1.2svh,12px) 0!important}
  .home-page .solution-grid .sub-link{margin-top:6px!important}
- .home-page .solution-light-controls{margin-top:6px!important}
 }
 /* Solutions: heading on one line, smaller column text, so the picture can be larger */
 @media (min-width:761px) and (min-height:560px){
@@ -111,12 +109,8 @@ html:has(.home-page){scroll-padding-top:var(--site-header,80px)}
  .home-page .solution-grid .text-link,.home-page .solution-grid .sub-link{font-size:12.5px!important}
  .home-page .solution-grid .product-links a{font-size:12px!important;padding:3px 11px!important}
 }
-/* Solutions: lighting buttons sit over the bottom of the picture, giving the picture more height */
 @media (min-width:761px) and (min-height:560px){
  .home-page .solutions .solution-interaction{position:relative;height:var(--solution-stage-h,320px)!important;display:block!important}
- .home-page .solutions .solution-light-controls{position:absolute;left:50%;bottom:clamp(10px,2svh,22px);transform:translateX(-50%);width:min(820px,70%);margin:0!important;gap:14px!important;z-index:2}
- .home-page .solutions .solution-light-controls button{min-height:0!important;padding:8px 10px!important;font-size:13px!important;background:#0b0a14d9!important;border:1px solid #ffffff1f!important;border-radius:8px!important;color:#f1ecf8!important;backdrop-filter:blur(4px)}
- .home-page .solutions .solution-light-controls button:hover,.home-page .solutions .solution-light-controls button[aria-pressed=true]{background:#ffffff40!important;border-color:#ffffff59!important}
  .home-page .solution-stage img{object-position:50% 45%!important}
 }
 
@@ -190,7 +184,6 @@ html:has(.home-page){scroll-padding-top:var(--site-header,80px)}
 /* Solutions: keep the larger, clearer text but give the picture back its height (tighter line spacing and gaps) */
 @media (min-width:761px) and (min-height:560px){
  .home-page .solutions .solution-grid{margin-top:2px!important;padding-top:4px!important;gap:24px!important}
- .home-page .solution-grid article::before{margin-bottom:6px!important}
  .home-page .solution-grid .solution-role{margin-bottom:2px!important}
  .home-page .solution-grid h3{font-size:clamp(20px,2.7svh,26px)!important;margin:0 0 2px!important;line-height:1.15!important}
  .home-page .solution-grid article>p:not(.solution-role){font-size:clamp(14px,1.8svh,15.5px)!important;line-height:1.4!important}
@@ -230,5 +223,44 @@ html:has(.home-page){scroll-padding-top:var(--site-header,80px)}
 
 @media(min-width:900px){#solutions .section-heading{display:flex!important;align-items:center;gap:28px}#solutions .section-heading .eyebrow{margin:0!important;padding-right:28px;border-right:1px solid #8b5cf6;color:#b79cff!important;letter-spacing:.2em;line-height:1.5}#solutions .section-heading h2{margin:0!important}}
 
-@media(min-width:761px){.home-page .solutions .solution-light-controls{bottom:0!important}.home-page .solutions .solution-light-controls button{backdrop-filter:none!important;text-shadow:0 2px 12px #000}.home-page .solutions .solution-light-controls{gap:14px!important}.home-page .solutions .solution-light-controls button{background:#ffffff0d!important;border:1px solid #ffffff26!important;border-radius:30px!important;font-size:15px!important;padding:10px!important}.home-page .solutions .solution-light-controls button[aria-pressed=true],.home-page .solutions .solution-light-controls button:hover{background:#8b5cf633!important;border-color:#a78bfa!important}}
-@media(min-width:761px){.home-page .solutions .solution-stage{height:calc(var(--solution-stage-h,320px) + 420px)!important;-webkit-mask-image:linear-gradient(0deg,transparent 0,#00000040 70px,#00000080 150px,#000000bf 230px,#000 320px)!important;mask-image:linear-gradient(0deg,transparent 0,#00000040 70px,#00000080 150px,#000000bf 230px,#000 320px)!important;position:relative;z-index:0}.home-page .solutions .solution-stage img{object-position:50% calc((var(--solution-stage-h,320px) - var(--doc-w,100vw) * .8159) * .36)!important}.home-page .solutions .solution-light-controls{bottom:-30px!important;z-index:3}.home-page .solutions .solution-grid{margin-top:34px!important;position:relative;z-index:2}}
+@media(min-width:761px){.home-page .solutions .solution-stage{height:calc(var(--solution-stage-h,320px) + 420px)!important;-webkit-mask-image:linear-gradient(0deg,transparent 0,#00000040 70px,#00000080 150px,#000000bf 230px,#000 320px)!important;mask-image:linear-gradient(0deg,transparent 0,#00000040 70px,#00000080 150px,#000000bf 230px,#000 320px)!important;position:relative;z-index:0}.home-page .solutions .solution-stage img{object-position:50% max(calc((var(--solution-stage-h,320px) - var(--doc-w,100vw) * .8159) * .36),calc(var(--doc-w,100vw) * -.165))!important}.home-page .solutions .solution-grid{margin-top:16px!important;position:relative;z-index:2}}
+
+/* Keep the tops of the equipment inside the existing scene. */
+@media (max-width:760px), (max-height:559px){
+ .home-page .solutions .solution-stage img{transform:translateY(-18%)}
+}
+
+/* The lighting controls also serve as the column headings. */
+.home-page #solutions .solution-title {
+ margin:0 0 8px!important;
+}
+.home-page #solutions :is(.solution-title button, .solution-title + .solution-role) {
+ inline-size:clamp(8rem,16vw,16.5rem);
+ max-inline-size:100%;
+ text-align:center;
+}
+.home-page #solutions .solution-title button {
+ box-sizing:border-box;
+ min-block-size:44px;
+ padding:8px 14px;
+ border:1px solid #ffffff30;
+ border-radius:30px;
+ background:#0b0a14d9;
+ color:#f1ecf8;
+ font-family:inherit;
+ font-size:15px;
+ font-weight:600;
+ line-height:1.25;
+ cursor:pointer;
+}
+.home-page #solutions .solution-title button[aria-pressed=true] {
+ background:#34204f;
+ border-color:#a78bfa;
+}
+@media (hover:hover){
+ .home-page #solutions .solution-title button:hover{background:#34204f;border-color:#a78bfa}
+}
+.home-page #solutions .solution-title button:focus-visible {
+ outline:2px solid #cbb1ef;
+ outline-offset:3px;
+}

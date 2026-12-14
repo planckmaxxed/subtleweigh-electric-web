@@ -15,6 +15,31 @@
 .sw-tool{width:42px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:0;cursor:pointer;color:#e7dff3}
 .sw-tool svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .sw-tool:hover,.sw-tool[aria-expanded=true]{color:var(--sw-nav-lav);background:#ffffff08}
+.sw-tool:is([data-nav-open="search"],[data-nav-open="documents"]){position:relative}
+.sw-tool:is([data-nav-open="search"],[data-nav-open="documents"])::after{
+  content:attr(aria-label);
+  content:attr(aria-label) / "";
+  display:none;
+  position:absolute;
+  top:calc(100% + 2px);
+  left:50%;
+  z-index:1;
+  transform:translateX(-50%);
+  padding:3px 7px;
+  border:1px solid var(--sw-nav-line);
+  border-radius:5px;
+  background:var(--sw-nav-ground);
+  color:inherit;
+  font-size:11px;
+  font-weight:600;
+  line-height:1.2;
+  white-space:nowrap;
+  pointer-events:none;
+}
+.sw-tool:is([data-nav-open="search"],[data-nav-open="documents"])[aria-expanded=false]:focus-visible::after{display:block}
+@media(hover:hover) and (pointer:fine){
+  .sw-tool:is([data-nav-open="search"],[data-nav-open="documents"])[aria-expanded=false]:hover::after{display:block}
+}
 .sw-contact{margin-left:10px;font-size:14px;white-space:nowrap;padding:10px 19px;min-height:44px}
 .sw-header.is-scrolled .sw-contact{background:#efe7fa;color:#151022;border-color:#efe7fa}
 .sw-menu-toggle{display:none}

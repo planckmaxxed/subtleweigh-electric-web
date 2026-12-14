@@ -5,7 +5,7 @@ const names=['The power of integration','Our solutions','Giridhan · ABB MOM','O
 // Size the Solutions picture so heading, picture, buttons and the three columns fill exactly one screen.
 function fitSolutions(){const root=document.documentElement,box=document.querySelector('.home-page .solution-interaction');root.style.setProperty('--doc-w',root.clientWidth+'px');if(box){const stg=box.querySelector('.solution-stage');let shift=parseFloat(getComputedStyle(root).getPropertyValue('--stage-shift'))||0;shift-=stg.getBoundingClientRect().left;root.style.setProperty('--stage-shift',shift+'px')}const s=document.querySelector('.home-page .solutions');if(!s||!wide.matches)return;
  const header=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||80,stage=s.querySelector('.solution-stage');
- const other=s.querySelector('.section-heading').offsetHeight+s.querySelector('.solution-light-controls').offsetHeight+parseFloat(getComputedStyle(s).paddingTop)+48;
+ const other=s.querySelector('.section-heading').offsetHeight+parseFloat(getComputedStyle(s).paddingTop)+48;
  const Z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;let h=Math.max(130,innerHeight/Z-header-other-s.querySelector('.solution-grid').offsetHeight);document.documentElement.style.setProperty('--solution-stage-h',h+'px');
  // second pass: correct for exact spacing so screen one ends where the columns begin
  h=Math.max(130,h+(innerHeight/Z-header-s.getBoundingClientRect().height/Z));document.documentElement.style.setProperty('--solution-stage-h',h+'px')}
@@ -24,7 +24,7 @@ if(wide.matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   if(e.deltaY>0&&r.bottom>innerHeight+4)return; if(e.deltaY<0&&r.top<(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||80)-4)return;
   if(current===sections.length-1&&e.deltaY>0)return;
   e.preventDefault();if(!busy&&Math.abs(e.deltaY)>4)go(current+(e.deltaY>0?1:-1))},{passive:false});
- addEventListener('keydown',e=>{if(['PageDown','ArrowDown',' '].includes(e.key)){e.preventDefault();go(current+1)}if(['PageUp','ArrowUp'].includes(e.key)){e.preventDefault();go(current-1)}});
+ addEventListener('keydown',e=>{if(e.key===' '&&e.target.closest?.('#solutions [data-light]'))return;if(['PageDown','ArrowDown',' '].includes(e.key)){e.preventDefault();go(current+1)}if(['PageUp','ArrowUp'].includes(e.key)){e.preventDefault();go(current-1)}});
 }
 
 

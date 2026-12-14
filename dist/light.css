@@ -1,26 +1,9 @@
-
-html.light{color-scheme:light}
-html.light body{background:#f6f4fc}
-html.light .theme-toggle{color:#2a2140}
-.theme-toggle{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid #ffffff26;background:transparent;color:#e9e3f7;cursor:pointer;flex-shrink:0;margin-inline:4px}
-.theme-toggle:hover{border-color:#8b5cf6;color:#fff}
-html.light .theme-toggle{border-color:#2a214033}
-html.light .theme-toggle:hover{border-color:#7438ff;color:#7438ff}
-.theme-toggle svg{width:18px;height:18px}
-.theme-toggle .sun{display:none}
-html.light .theme-toggle .sun{display:block}
-html.light .theme-toggle .moon{display:none}
-html.light .global-brand img,html.light .brand img{filter:brightness(.75) contrast(1.25) saturate(1.1)!important}
 html.light .global-brand,html.light .brand{color:#1d1534}
-html.light body.home-page .hero-shade.x-old{background:linear-gradient(90deg,#f4f3fa 0%,#f4f3fa 30%,#f4f3fae0 40%,#f4f3fa60 56%,transparent 74%),linear-gradient(0deg,#f4f3fa 0%,transparent 22%)!important}
 html.light .button.primary,html.light .button.primary *,html.light a.primary,html.light .sw-cta,html.light [class*="btn-primary"],html.light [class*="button-primary"]{color:#fff!important}
 
 /* Studio photography (dark backdrops) presented as framed product cards in light mode */
 html.light .w-lineup,html.light .w-keyed{
  -webkit-mask-image:none!important;mask-image:none!important;border-radius:24px!important;box-shadow:0 28px 60px -24px #1d153466,0 0 0 1px #1d153414!important}
-html.light body.panels-page .panel-story .panel-shade,html.light .artuk-hero .hero-shade{display:none}
-html.light body.home-page #solutions .solution-stage{border-radius:28px;overflow:hidden;mask-image:none;-webkit-mask-image:none}
-html.light body.home-page #solutions{border-radius:28px;overflow:hidden;padding-inline:40px!important;box-sizing:border-box}
 html.light #abb .abb-journey article::before{filter:brightness(0) invert(22%) sepia(60%) saturate(3000%) hue-rotate(250deg)!important;opacity:.35!important}
 html.light #abb .abb-journey article>h3::before{filter:brightness(0) invert(24%) sepia(90%) saturate(5000%) hue-rotate(258deg)!important}
 html.light body .enquiry-aside a::before,html.light.page-snap body main #contact.company-section .wrap *::before{filter:brightness(0) invert(1)}
@@ -35,33 +18,119 @@ html.light .busbar-cards *,html.light .busbar-range *{color:#2a2140!important;-w
 html.light .busbar-cards small,html.light .busbar-cards span:not(.cnt){color:#6a5f80!important;-webkit-text-fill-color:#6a5f80!important}
 html.light .mom-flow-platform,html.light .mom-flow-platform *{color:#fff!important;-webkit-text-fill-color:#fff!important}
 html.light .assembly-canvas text{fill:#2a2140}
-.theme-toggle.sw-tool{width:38px;height:38px;border:0;background:transparent;margin:0}
-.theme-toggle.sw-tool:hover{background:#ffffff14}
-html.light .theme-toggle.sw-tool:hover{background:#7438ff14}
-html.light body.home-page .hero-content h1{max-width:44vw}
 
 /* Light heroes: photo bleeds in from the right and dissolves into the page */
+@media (min-width: 1000px) {
+html.light body.panels-page .panel-story .panel-shade,html.light .artuk-hero .hero-shade{display:none}
 html.light body.panels-page .panel-story .panel-image,html.light .artuk-hero .hero-image{left:auto!important;right:0!important;top:0!important;height:100%!important;width:100%!important;max-width:none;object-fit:cover!important;object-position:right center!important;border-radius:0;box-shadow:none;
  -webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 36%,#000 62%),linear-gradient(0deg,transparent 0%,#000 18%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,transparent 36%,#000 62%),linear-gradient(0deg,transparent 0%,#000 18%);mask-composite:intersect!important}
 html.light body.panels-page .panel-story .panel-scene,html.light body.panels-page .panel-story .panel-scene::before,html.light body.panels-page .panel-story .panel-scene::after{border:0!important;box-shadow:none!important;outline:0!important}
 html.light body.panels-page .panel-story .panel-intro::before,html.light body.panels-page .panel-story .panel-intro::after,html.light body.panels-page .panel-story .panel-content::before,html.light body.panels-page .panel-story .panel-content::after,html.light body.panels-page .panel-story::before,html.light body.panels-page .panel-story::after{border:0!important;background:none!important;box-shadow:none!important}
 html.light body.panels-page .panel-story .panel-scene{left:0!important;width:100%!important;inset:0!important;background:transparent!important;-webkit-mask-image:none!important;mask-image:none!important}
 html.light body.panels-page .panel-story .panel-intro{background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border:0!important}
+}
 
 /* Home hero (light): photo washes softly into the page, like the Power hero */
 html.light body.home-page .hero-shade{display:block!important;background:linear-gradient(90deg,#f4f3fa 0%,#f4f3fa 26%,#f4f3fae6 36%,#f4f3fa99 50%,#f4f3fa40 66%,#f4f3fa10 82%,transparent 100%),linear-gradient(0deg,#f4f3fa 0%,#f4f3fa00 26%),linear-gradient(180deg,#f4f3fa99 0%,transparent 18%)!important}
-html.light body.home-page .hero-equipment{filter:brightness(1.12) saturate(1.05)}
 
 /* Group containers: no joining frame lines in light mode */
 html.light .w-loop,html.light .w-three,html.light .w-equipment-stage{border-color:transparent!important;outline:0!important;box-shadow:none!important}
 /* Search: one clean field */
 html.light .sw-search-field{background:#fff!important;border:1px solid #d9d2ee!important;box-shadow:0 10px 30px -18px #3f1aa655!important}
 html.light .sw-search-field:focus-within{border-color:#7438ff!important;box-shadow:0 0 0 4px #7438ff1f!important}
-html .sw-search-field input,html .sw-search-field input:focus,html .sw-search-field input:focus-visible{outline:0!important;border:0!important;box-shadow:none!important;background:transparent!important}
-/* Smooth theme switch */
-html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:background-color .45s ease,color .45s ease,border-color .45s ease,fill .45s ease,stroke .45s ease,box-shadow .45s ease,opacity .45s ease!important}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.5s;animation-timing-function:ease}
+html.light .sw-search-field input,html.light .sw-search-field input:focus,html.light .sw-search-field input:focus-visible{outline:0!important;border:0!important;box-shadow:none!important;background:transparent!important}
 html.light body.automation-page main .panel-image:not(#zz1):not(#zz2):not(#zz3){height:auto!important;max-height:100%;margin-block:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 16%,#000 82%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 16%,#000 82%,transparent 100%)!important;-webkit-mask-composite:source-in!important;mask-composite:intersect!important;border-radius:0!important;box-shadow:none!important}
 
-html.light [fill="#0c111c" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){fill:#eaecf2}html.light [fill="#11111c" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){fill:#e7e7ee}html.light [fill="#11121e" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){fill:#e5e5ed}html.light [fill="#151422" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){fill:#deddeb}html.light [fill="#171624" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){fill:#dcdbe9}html.light [fill="#181727" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){fill:#d9d8e8}html.light [fill="#191726" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){fill:#dbd9e8}html.light [fill="#29213c" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){fill:#cbc3de}html.light [fill="#29233c" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){fill:#c9c3dc}html.light [fill="#352749" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){fill:#c4b6d8}html.light [fill="#719f99" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){fill:#608e88}html.light [fill="#74b5a5" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){fill:#437d6f}html.light [fill="#78c1b5" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){fill:#38796f}html.light [fill="#a99faf" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){fill:#5a5060}html.light [fill="#b9a9c5" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){fill:#4a3a56}html.light [fill="#bc96fa" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){fill:#2c056b}html.light [fill="#c4a381" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){fill:#715435}html.light [fill="#c7a3ff" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){fill:#2c0070}html.light [fill="#eee8f5" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){fill:#36224e}html.light [stroke="#3d405b" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){stroke:#a4a7c2}html.light [stroke="#46516b" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){stroke:#949fb9}html.light [stroke="#4c3b68" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){stroke:#a897c4}html.light [stroke="#544165" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){stroke:#ad9abe}html.light [stroke="#55515f" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){stroke:#a4a0ae}html.light [stroke="#5b9d94" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){stroke:#62a49b}html.light [stroke="#67507f" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){stroke:#9780af}html.light [stroke="#78c1b5" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){stroke:#38796f}html.light [stroke="#79717f" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){stroke:#88808e}html.light [stroke="#7a6a8a" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){stroke:#857595}html.light [stroke="#8f7ba5" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){stroke:#6e5a84}html.light [stroke="#9b83b6" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){stroke:#61497c}html.light [stroke="#9c8cae" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){stroke:#615173}html.light [stroke="#9f8ab9" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){stroke:#5b4675}html.light [stroke="#a48fc1" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){stroke:#533e70}html.light [stroke="#a88cd4" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){stroke:#402768}html.light [stroke="#a895bd" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){stroke:#55426a}html.light [stroke="#ad9bc5" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){stroke:#4c3a64}html.light [stroke="#b59acb" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){stroke:#472f5b}html.light [stroke="#bd9bd8" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){stroke:#42235a}html.light [stroke="#bf9fe8" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){stroke:#34165b}html.light [stroke="#bfa3e5" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){stroke:#331957}html.light [stroke="#c0a1e8" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){stroke:#34165a}html.light [stroke="#c4a381" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){stroke:#715435}html.light [stroke="#c6a4ff" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){stroke:#2a0070}html.light [stroke="#c7a3ff" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){stroke:#2c0070}html.light [stroke="#cbb1ef" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){stroke:#32135d}html.light [stroke="#eee3ff" i]:not(:where(body.home-page #solutions,body.home-page #solutions *)){stroke:#2c0070}
-html.light body.home-page #solutions{--bg:#080813;--ink:#f5f3fb;--muted:#b5aec4;--purple:#7438ff;--line:#ffffff24;--site-bg:#080813;--site-surface:#11111f;--site-line:#ffffff22;--site-muted:#b9b3c9;--site-violet:#b99aef;--site-header:78px;--sw-nav-ground:#0d0b1c;--sw-nav-line:#ffffff20;--sw-nav-lav:#d3b9fa;--z:1;--dl-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11'/%3E%3Cpath d='M7 10.5l5 5 5-5'/%3E%3Cpath d='M5 20h14'/%3E%3C/svg%3E");--night:#080813;--font:'Manrope',Arial,sans-serif;color:#f5f3fb;background-color:#080813;color-scheme:dark}
+/* Give original artwork its own surface while keeping copy on the light page. */
+html.light body.home-page #solutions .solution-stage {
+  mix-blend-mode: normal;
+  background: transparent;
+}
+@media (min-width: 761px) {
+  html.light body.home-page #solutions .solution-stage {
+    --light-photo-solid: max(calc(var(--solution-stage-h, 320px) - 5px), calc(var(--doc-w, 100vw) * .263));
+    --light-photo-fade: max(calc(var(--solution-stage-h, 320px) + 35px), calc(var(--doc-w, 100vw) * .292));
+    -webkit-mask-image: linear-gradient(180deg, #000 var(--light-photo-solid), transparent var(--light-photo-fade)) !important;
+    mask-image: linear-gradient(180deg, #000 var(--light-photo-solid), transparent var(--light-photo-fade)) !important;
+  }
+}
+html.light body.home-page #solutions .solution-title button {
+  background: #f5f0fc !important;
+  color: #38275b !important;
+  border-color: #8c72a681 !important;
+}
+html.light body.home-page #solutions .solution-title button:is(:hover, [aria-pressed="true"]) {
+  background: #e1d2f6 !important;
+  border-color: #755399 !important;
+}
+html.light body.home-page #solutions .solution-grid :is(h3, p, li, a) {
+  color: #291c41 !important;
+}
+html.light #material-behaviour {
+  background: #fcfaff !important;
+  color: #291c41 !important;
+  border-color: #9985af !important;
+}
+html.light #material-behaviour option {
+  background: #fcfaff;
+  color: #291c41;
+}
+
+@media (min-width: 1000px) {
+  html.light body.weighing-page .w-hero-layout .w-lineup-stage {
+    left: 43% !important;
+    right: 0 !important;
+  }
+
+  html.light body.weighing-page .w-hero-layout .w-lineup-stage img {
+    transform: none !important;
+  }
+
+  html.light body.weighing-page #equipment-dosing .w-equipment-stage {
+    left: 46% !important;
+    right: 0 !important;
+    width: auto !important;
+  }
+}
+
+@media (max-width: 760px) {
+  html.light body.home-page .hero-shade {
+    background: none !important;
+  }
+
+  html.light body.home-page .hero-equipment {
+    mask-image: linear-gradient(180deg, transparent, #000 18%, #000 75%, transparent);
+  }
+
+  html.light body .company-hero .company-hero-media img.shot-backdrop {
+    display: none;
+  }
+
+  html.light body .company-hero .company-hero-copy {
+    position: relative;
+  }
+
+  html.light body .company-hero .company-hero-copy::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -36px -20px -16px;
+    background: linear-gradient(180deg, transparent, #f5f2fa 45px);
+    pointer-events: none;
+  }
+
+  html.light body .company-hero .company-hero-text h1 em {
+    background: none;
+    color: #57358a !important;
+    -webkit-text-fill-color: #57358a;
+  }
+}
+
+/* The finish swatch represents an equipment colour, independent of the palette. */
+html.light .artuk-specs .ral-swatch {
+  background: #c5c7c4;
+  border-color: #a9aca8;
+}
+
+html.light [fill="#080d12" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#f2f3f8}html.light [fill="#0c111c" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#eaecf2}html.light [fill="#11111c" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#e7e7ee}html.light [fill="#11121e" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#e5e5ed}html.light [fill="#151422" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#deddeb}html.light [fill="#171624" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#dcdbe9}html.light [fill="#181727" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#d9d8e8}html.light [fill="#191726" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#dbd9e8}html.light [fill="#29213c" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#cbc3de}html.light [fill="#29233c" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#c9c3dc}html.light [fill="#352749" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#c4b6d8}html.light [fill="#719f99" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#608e88}html.light [fill="#74b5a5" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#437d6f}html.light [fill="#78c1b5" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#38796f}html.light [fill="#a99faf" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#5a5060}html.light [fill="#b9a9c5" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#4a3a56}html.light [fill="#bc96fa" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#2c056b}html.light [fill="#c4a381" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#715435}html.light [fill="#c7a3ff" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#2c0070}html.light [fill="#eee8f5" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#36224e}html.light [stroke="#3d405b" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#a4a7c2}html.light [stroke="#46516b" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#949fb9}html.light [stroke="#4c3b68" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#a897c4}html.light [stroke="#544165" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#ad9abe}html.light [stroke="#55515f" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#a4a0ae}html.light [stroke="#5b9d94" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#62a49b}html.light [stroke="#67507f" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#9780af}html.light [stroke="#78c1b5" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#38796f}html.light [stroke="#79717f" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#88808e}html.light [stroke="#7a6a8a" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#857595}html.light [stroke="#8f7ba5" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#6e5a84}html.light [stroke="#9b83b6" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#61497c}html.light [stroke="#9c8cae" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#615173}html.light [stroke="#9f8ab9" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#5b4675}html.light [stroke="#a48fc1" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#533e70}html.light [stroke="#a88cd4" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#402768}html.light [stroke="#a895bd" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#55426a}html.light [stroke="#ad9bc5" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#4c3a64}html.light [stroke="#b59acb" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#472f5b}html.light [stroke="#bd9bd8" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#42235a}html.light [stroke="#bf9fe8" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#34165b}html.light [stroke="#bfa3e5" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#331957}html.light [stroke="#c0a1e8" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#34165a}html.light [stroke="#c4a381" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#715435}html.light [stroke="#c6a4ff" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#2a0070}html.light [stroke="#c7a3ff" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#2c0070}html.light [stroke="#cbb1ef" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#32135d}html.light [stroke="#eee3ff" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#2c0070}
+html.light body.home-page #solutions .solution-stage{--bg:#080813;--ink:#f5f3fb;--muted:#b5aec4;--purple:#7438ff;--line:#ffffff24;--site-bg:#080813;--site-surface:#11111f;--site-line:#ffffff22;--site-muted:#b9b3c9;--site-violet:#b99aef;--site-header:78px;--sw-nav-ground:#0d0b1c;--sw-nav-line:#ffffff20;--sw-nav-lav:#d3b9fa;--z:1;--dl-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11'/%3E%3Cpath d='M7 10.5l5 5 5-5'/%3E%3Cpath d='M5 20h14'/%3E%3C/svg%3E");--night:#080813;--font:'Manrope',Arial,sans-serif;color:#f5f3fb;background-color:#080813;color-scheme:dark}

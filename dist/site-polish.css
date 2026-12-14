@@ -3,5 +3,3 @@
 .content-section,.band-enquiry,.contact-section,.contact,.about-section,.client-section,.mom-feature,.solutions,.company-section{border-top:0!important;border-bottom:0!important}
 .solution-grid article,.busbar-principles article{border-top:0!important}
 .client-carousel{border-top:0!important;border-bottom:0!important}
-/* Home: a short violet accent replaces the full-width lines above the discipline and busbar columns */
-.home-page .solution-grid article::before,.home-page .busbar-principles article::before{content:"";display:block;width:28px;height:2px;margin-bottom:12px;background:#b99aef;border-radius:2px}

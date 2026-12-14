@@ -33,14 +33,15 @@ export function createPhotoGallery(figure,{pauseRegion=figure,captionPool=null}=
   const token=++revision,slide=slides[next];
   if(manual)rotation.restart();
   pendingAuto=!manual&&!instant;
-  const preload=new Image();preload.src=slide.src;
+  const themedSource=window.siteThemeImage?.(slide.src) ?? slide.src;
+  const preload=new Image();preload.src=themedSource;
   try{await preload.decode();}catch{
    if(token!==revision)return;error.textContent='This photograph could not be loaded. Choose another image.';error.hidden=false;rotation.setPaused(true);return;
   }
   if(token!==revision)return;
   pendingAuto=false;error.hidden=true;index=next;
   const previous=images[front],target=images[1-front];
-  target.src=slide.src;target.alt=slide.alt;target.removeAttribute('aria-hidden');
+  target.src=window.siteThemeImage?.(slide.src) ?? slide.src;target.alt=slide.alt;target.removeAttribute('aria-hidden');
   target.id=figure.dataset.photoGallery+'-image';previous.removeAttribute('id');previous.setAttribute('aria-hidden','true');previous.alt='';
   figure.classList.toggle('photo-change-instant',instant||motion.matches);
   target.classList.add('is-visible');previous.classList.remove('is-visible');front=1-front;

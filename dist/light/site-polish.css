@@ -1,1 +1,0 @@
-html.light .home-page .solution-grid article:not(:where(body.home-page #solutions,body.home-page #solutions *))::before,html.light .home-page .busbar-principles article:not(:where(body.home-page #solutions,body.home-page #solutions *))::before{background-color:#2d0f61}

@@ -3,12 +3,63 @@
 Each rule that sets a colour is re-emitted under html.light with its colours
 mapped (lightness inverted, hue kept, saturated accents left alone).
 """
-import colorsys, re
+import colorsys
+import re
+from shutil import copyfile
 from pathlib import Path
 
 DIST = Path(__file__).resolve().parent.parent / 'dist'
-VERSION = '20261214c'
-SKIP = {'light.css', 'fonts.css'}
+VERSION = '20261214-themes-5'
+SKIP = {'light.css', 'fonts.css', 'theme.css', 'careers.css'}
+IMAGE_EXTENSIONS = {'.webp', '.png', '.jpg', '.jpeg', '.svg', '.gif', '.avif', '.ico'}
+IMAGE_URL = re.compile(r'''url\(\s*(['"]?)(assets/[\w./-]+\.(?:webp|png|jpe?g|svg|gif|avif|ico)(?:\?[^'")\s]*)?)\1\s*\)''', re.I)
+
+
+def image_paths(dist):
+    assets = dist / 'assets'
+    for path in sorted(assets.rglob('*')):
+        relative = path.relative_to(assets)
+        if relative.parts[0] != 'light' and path.is_file() and path.suffix.lower() in IMAGE_EXTENSIONS:
+            yield path
+
+
+def light_image_path(dist, path):
+    return dist / 'assets' / 'light' / path.relative_to(dist / 'assets')
+
+
+def prepare_image_pairs(dist):
+    for source in image_paths(dist):
+        alternate = light_image_path(dist, source)
+        alternate.parent.mkdir(parents=True, exist_ok=True)
+        # An approved light-mode version can replace a copy without modifying the original.
+        approved = dist.parent / 'tools' / 'light-artwork' / source.relative_to(dist / 'assets')
+        artwork = approved if approved.is_file() else source
+        if not alternate.exists() or artwork.read_bytes() != alternate.read_bytes():
+            copyfile(artwork, alternate)
+
+
+def split_selectors(selectors):
+    start, depth, quote = 0, 0, None
+    escaped = False
+    for index, ch in enumerate(selectors):
+        if escaped:
+            escaped = False
+        elif ch == chr(92):
+            escaped = True
+        elif quote:
+            if ch == quote:
+                quote = None
+        elif ch in ("'", '"'):
+            quote = ch
+        elif ch in '([':
+            depth += 1
+        elif ch in ')]':
+            depth -= 1
+        elif ch == ',' and depth == 0:
+            yield selectors[start:index]
+            start = index + 1
+    yield selectors[start:]
+
 TINT = (0.965, 0.957, 0.988)   # page base for the lightest surfaces
 
 NAMED = {'white': '#ffffff', 'black': '#000000'}
@@ -89,7 +140,7 @@ def mapval(prop, val):
     return COLOR_RE.sub(lambda m: mapc(m.group(), shadow), val)
 
 
-KEEP_DARK = ['body.home-page #solutions']
+KEEP_DARK = ['body.home-page #solutions .solution-stage']
 _KD = ','.join(KEEP_DARK + [k + ' *' for k in KEEP_DARK])
 ROOT_VARS = []
 
@@ -103,7 +154,7 @@ def exclude(s):
 
 def scope(sel):
     out = []
-    for s in sel.split(','):
+    for s in split_selectors(sel):
         s = s.strip()
         if not s:
             continue
@@ -149,6 +200,9 @@ def decls(body, head=''):
             k = v.replace('!important', '').strip()
             if k in m:
                 res.append(f"{prop}:{m[k]}{'!important' if 'important' in v else ''}")
+            continue
+        if IMAGE_URL.search(val) and (prop.startswith('--') or prop in ('mask', '-webkit-mask', 'mask-image', '-webkit-mask-image', 'content') or (prop.startswith('background') and not COLOR_RE.search(IMAGE_URL.sub('', val)))):
+            res.append(f'{prop}:{val.strip()}')
             continue
         if prop.startswith('--') and 'url(' in val and 'data:' not in val:
             res.append(f'{prop}:{val.strip()}')
@@ -231,22 +285,10 @@ def walk(css):
     return ''.join(out)
 
 
-EXTRA = '''
-html.light{color-scheme:light}
-html.light body{background:#f6f4fc}
-html.light .theme-toggle{color:#2a2140}
-.theme-toggle{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid #ffffff26;background:transparent;color:#e9e3f7;cursor:pointer;flex-shrink:0;margin-inline:4px}
-.theme-toggle:hover{border-color:#8b5cf6;color:#fff}
-html.light .theme-toggle{border-color:#2a214033}
-html.light .theme-toggle:hover{border-color:#7438ff;color:#7438ff}
-.theme-toggle svg{width:18px;height:18px}
-.theme-toggle .sun{display:none}
-html.light .theme-toggle .sun{display:block}
-html.light .theme-toggle .moon{display:none}
-'''
-
-
 def build():
+    ROOT_VARS.clear()
+    BG_HEADS.clear()
+    prepare_image_pairs(DIST)
     out = DIST / 'light'
     out.mkdir(exist_ok=True)
     for f in out.glob('*.css'):
@@ -260,6 +302,8 @@ def build():
         body = walk(css)
         if body:
             body = re.sub(r'url\(\s*([\'"]?)(?![\s\'"]|data:|https?:|/|#|\.\./)', r'url(\1../', body)
+            body = re.sub(r'''url\(\s*(['"]?)\.\./assets/([^)'"]+)\1\s*\)''',
+                          r'url(\1../assets/light/\2\1)', body)
             (out / f.name).write_text(body, encoding='utf8')
             made.add(f.name)
     extra = DIST.parent / 'tools' / 'light-overrides.css'
@@ -279,17 +323,22 @@ def build():
     restore = ';'.join(seen.values())
     kd = ','.join('html.light ' + k for k in KEEP_DARK)
     tail += f'\n{kd}{{{restore};color:#f5f3fb;background-color:#080813;color-scheme:dark}}'
-    (DIST / 'light.css').write_text(EXTRA + tail, encoding='utf8')
+    (DIST / 'light.css').write_text(tail, encoding='utf8')
     link = re.compile(r'<link(?=[^>]*rel="stylesheet")[^>]*href="([\w.-]+\.css)(\?[^"]*)?"[^>]*>')
     for page in DIST.glob('*.html'):
+        if page.name == 'careers.html':
+            continue
         html = page.read_text(encoding='utf8')
+        html = re.sub(r'<script src="theme\.js[^"]*"></script>|<link rel="stylesheet" href="theme\.css[^"]*">', '', html)
+        html = html.replace('</title>', f'</title><script src="theme.js?v={VERSION}"></script>', 1)
         html = re.sub(r'<link rel="stylesheet" href="light/[^"]*">', '', html)
         html = re.sub(r'<link rel="stylesheet" href="light\.css[^"]*">', '', html)
         def add(m):
             name, q = m.group(1), m.group(2) or ''
             return m.group(0) + (f'<link rel="stylesheet" href="light/{name}?v={VERSION}">' if name in made else '')
         html = link.sub(add, html)
-        html = html.replace('</head>', f'<link rel="stylesheet" href="light.css?v={VERSION}"></head>', 1)
+        html = html.replace('</head>', f'<link rel="stylesheet" href="light.css?v={VERSION}"><link rel="stylesheet" href="theme.css?v={VERSION}"></head>', 1)
+        html = re.sub(r'<link rel="preload" href="assets/[^"]+" as="image">', '', html)
         page.write_text(html, encoding='utf8')
 
 

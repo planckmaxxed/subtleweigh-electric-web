@@ -20,7 +20,7 @@ Open **http://localhost:4173/**. The preview server binds to localhost and is fo
 python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 ```
 
-Use an HTTP server rather than opening HTML files directly: browser modules require HTTP. The 14 generated pages are already committed, so a build is not required just to preview the handoff.
+Use an HTTP server rather than opening HTML files directly: browser modules require HTTP. The 15 generated pages are already committed, so a build is not required just to preview the handoff.
 
 ## Edit, build and verify
 
@@ -42,6 +42,10 @@ node --test tests/*.test.mjs
 The page generator uses only Python's standard library. `check-site.py` checks HTML links, local assets, anchors and duplicate IDs. `check-assets.py` also checks CSS URLs, JavaScript imports, gallery images and dynamically selected product images. Tests cover photo-gallery playback and the panel chapter-scrolling model. Browser verification remains necessary for responsive layouts and interaction changes.
 
 **Do not delete `dist/` before building.** It contains both generated HTML and authored CSS, JavaScript and prepared assets. A build rewrites HTML and prepares logo framing; it does not recreate every asset from raw source material. No files outside this repository are required to build or run the site.
+
+## Site appearance
+
+The header theme switch remembers the selected appearance across pages. Careers has its own dark appearance. Dark mode uses the original artwork under `dist/assets/`. The build generates matching Light-mode image files under `dist/assets/light/` and the Light-mode stylesheets under `dist/light/`. To provide different artwork for Light mode, place the approved file under `tools/light-artwork/` using the same relative path and dimensions as the original. Palette and photo treatments are authored in `tools/light-overrides.css`.
 
 ## Where to make changes
 
@@ -65,7 +69,7 @@ The page generator uses only Python's standard library. `check-site.py` checks H
 | Direct menu links, page bars, company hero, client strip, download links (applied after generation) | `tools/site_updates.py` |
 | Page bars, company hero, client strip, download symbols | `dist/section-nav.*`, `dist/company-hero.*`, `dist/client-marquee.*`, `dist/download-icons.css` |
 | Home page one-section-per-screen scrolling and side dots (desktop) | `dist/home-sections.css`, `dist/home-sections.js` |
-| Careers page (created by the update step) | `tools/site_updates.py`, `dist/careers.css`, `dist/careers.js` (apply form → email draft) |
+| Careers (independent theme) | `tools/templates/careers.html`, `dist/careers.css`, `dist/careers.js`, `dist/assets/careers/` |
 | Power overview opening picture | `dist/power-hero.css` |
 | Section divider clean-up (all pages) | `dist/site-polish.css` |
 | Contact page Hairline figure (MIT, local copy in `dist/vendor/hairline/`) | `dist/hairline.css`, `dist/hairline-figures.js` |
@@ -74,7 +78,7 @@ Edit page sources rather than generated `dist/*.html`, because the next build re
 
 ## Pages
 
-`index.html`, `solutions.html`, `power.html`, `panels.html`, `artuk.html`, `weighing.html`, `ws400.html`, `automation.html`, `engineering.html`, `industries.html`, `giridhan.html`, `company.html`, `resources.html`, `contact.html`.
+`index.html`, `solutions.html`, `power.html`, `panels.html`, `artuk.html`, `weighing.html`, `ws400.html`, `automation.html`, `engineering.html`, `industries.html`, `giridhan.html`, `company.html`, `resources.html`, `contact.html`, `careers.html`.
 
 All routes are real `.html` files, including deep links such as `panels.html#mcc` and `giridhan.html#operating-record`. Preserve those paths and fragment IDs when moving to another framework.
 
@@ -86,6 +90,7 @@ This handoff is source delivery; it does not configure hosting or deploy a produ
 
 ## Existing behavior to preserve
 
+- Careers has its own class selector, ASCII mode and application review. Applicants can copy their details or open an email draft and attach their files manually. No files are uploaded or stored on a server.
 - The enquiry form prepares a local review/download and opens an email draft. It does **not** send to a backend or upload attachments. Adding submission requires a separate implementation.
 - Navigation search uses the local destination index; it does not search document contents.
 - The Giridhan operating views are supplied presentation screenshots, not live dashboard connections.

@@ -25,12 +25,11 @@
 .dist-par{border-style:dashed;border-color:#f0c36d80}.dist-par .dist-k{color:#f0c36d}
 .dist-cap{margin-top:18px;color:#a99fb9;font-size:13px;line-height:1.6;border-top:1px solid #ffffff12;padding-top:14px}
 @media(max-width:760px){.dist-bus{display:none}.dist-kids{grid-template-columns:1fr;gap:0}.dist-kids .dist-node{margin-top:26px}.dist-kids .dist-node::before{top:-27px;height:26px}.dist-top{flex-direction:column;gap:4px}}
-/* "From incomer to motor": numbered icon cards joined by arrows */
+/* "From incomer to motor": icon cards */
 .chain{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;align-items:stretch}
 .chain-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:26px 24px;border-radius:16px;background:linear-gradient(180deg,#151229,#0d0b1c);border:1px solid #ffffff14;color:#fff;text-decoration:none;transition:border-color .3s,transform .3s}
 .chain-card:hover,.chain-card:focus-visible{border-color:#b99aef80;transform:translateY(-4px)}
 .chain-card:focus-visible{outline:2px solid #cbb1ef;outline-offset:3px}
-.chain-num{position:absolute;top:18px;right:20px;font-size:34px;color:#ffffff12;font-weight:500}
 .chain-icon{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;color:#cbb1ef;background:#b99aef14;border:1px solid #b99aef33;margin-bottom:6px}
 .chain-k{font-size:11px;letter-spacing:1.5px;color:#b99aef}
 .chain-card b{font-weight:500;font-size:22px}
@@ -58,11 +57,11 @@
 .spec-row{display:grid;grid-template-columns:40px 42px 1fr;align-items:center;gap:16px;padding:20px 24px;transition:background .25s}
 .spec-row+.spec-row{border-top:1px solid #ffffff12}
 .spec-row:hover{background:#b99aef0f}
-.spec-n{font-size:13px;letter-spacing:1px;color:#b99aef}
+.spec-row>.spec-i{grid-column:2}
 .spec-i{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;color:#cbb1ef;background:#b99aef14;border:1px solid #b99aef33}
 .spec-row dt{font-weight:500;font-size:18px;color:#fff;margin:0 0 3px}
 .spec-row dd{margin:0;color:#b9b3c9;font-size:14px;line-height:1.5}
-@media(max-width:560px){.spec-row{grid-template-columns:42px 1fr;padding:18px}.spec-n{display:none}}
+@media(max-width:560px){.spec-row{grid-template-columns:42px 1fr;padding:18px}.spec-row>.spec-i{grid-column:1}}
 /* "Two further routes": two wide rows with action buttons */
 .route-rows{display:flex;flex-direction:column;border:1px solid #ffffff1a;border-radius:16px;overflow:hidden;background:#0d0b1c}
 .route-row{display:grid;grid-template-columns:330px 1fr auto;align-items:center;gap:30px;padding:26px 28px;color:#fff;text-decoration:none;transition:background .25s}
@@ -79,8 +78,9 @@
 @media(max-width:1000px){.route-row{grid-template-columns:1fr;gap:14px}.route-btn{justify-self:start}}
 /* "Make the electrical duty visible": text with a simple list beside it */
 .meter-simple{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.meter-list{margin:0;border-top:1px solid #ffffff1a}
-.meter-list>div{padding:18px 0;border-bottom:1px solid #ffffff1a}
+.meter-list{margin:0;border-top:1px solid transparent}
+.meter-list>div{padding:18px 0;border-bottom:1px solid transparent}
+.meter-list>div:not(:last-child){border-bottom-color:#ffffff1a}
 .meter-list dt{font-weight:500;font-size:17px;color:#fff;margin:0 0 4px}
 .meter-list dd{margin:0;color:#b9b3c9;font-size:14.5px;line-height:1.5}
 .meter-btn{display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:12px 20px;border-radius:40px;border:1px solid #ffffff2e;color:#fff;text-decoration:none;font-size:14.5px;transition:background .25s,border-color .25s}

@@ -13,7 +13,6 @@ html.page-snap #separation .form-stage{height:46vh!important;min-height:0!import
 html.page-snap #separation .form-stage img{height:100%;width:100%;object-fit:cover}
 html.page-snap #power-path .routing-figure{height:56vh}
 html.page-snap #power-path .routing-figure svg{max-height:40vh}
-html.page-snap #specifications .spec-table>div,html.page-snap #specifications .spec-table tr{padding-block:7px!important}
 html.page-snap #specifications .protection-grid{margin-top:2vh!important;padding-top:2vh!important}
 html.page-snap #specifications{gap:0}
 html.page-snap #certification .cert-figure img,html.page-snap #certification img{max-height:60vh;width:auto}
@@ -39,10 +38,6 @@ html body #system .plate-heading{padding-block:10px!important}
 html body #system .build-controls button,html body #system .build-controls summary{padding-block:1.4vh!important}
 html body #system .build-controls h3{font-size:clamp(22px,3.2vh,32px)!important;margin:6px 0!important}
 html body #specifications .specs-grid{align-items:start}
-html body #specifications .spec-table dl{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
-html body #specifications .spec-table dl>div{padding-block:1.3vh!important;grid-template-columns:1fr!important;display:block!important}
-html body #specifications .spec-table dt{font-size:13px;margin-bottom:3px}
-html body #specifications .spec-table dd{font-size:16px}
 html body #specifications .protection-grid{margin-top:2.4vh!important;padding-top:2.4vh!important}
 html body #specifications .protection-table>*{padding-block:1vh!important}
 html body #specifications .protection-grid h3{font-size:26px!important}
@@ -75,7 +70,6 @@ html body #separation .form-stage{height:38vh!important}
 @media(min-width:761px) and (max-height:820px){
 html body .a-hero .artuk-hero h1{font-size:clamp(40px,7.5vh,70px)!important}
 html body #system .assembly-canvas svg{height:34vh}
-html body #specifications .spec-table dl>div{padding-block:.9vh!important}
 html body #specifications .protection-grid{margin-top:1.4vh!important;padding-top:1.4vh!important}
 html body #power-path .routing-figure svg{height:32vh!important}
 html body #certification img{max-height:52vh}
@@ -112,8 +106,6 @@ html body #power-path .routing-figure svg{height:28vh!important}
 html body #power-path .routing-choices>*{padding-block:.8vh!important}
 html body #power-path .routing-detail h3{font-size:24px!important}
 html body #specifications .spec-intro{font-size:17px!important;margin-block:1vh!important}
-html body #specifications .spec-table dl>div{padding-block:.6vh!important}
-html body #specifications .spec-table dd{font-size:15px}
 html body #specifications .protection-grid h3{font-size:22px!important}
 html body #certification img{max-height:46vh}
 html body #certification p{margin-block:1vh!important}
@@ -182,10 +174,69 @@ html body #power-path .route-choice small{color:#8d84a0!important}
 html body #power-path .route-letter{color:#b99aef!important}
 html body #power-path .route-choice img{background:#f2f0f6;border-radius:6px}
 #route-figure.fade-in>img{animation:fin .5s ease}
-/* Busbar options and Specifications: dark theme like the rest of the site */html body #specifications{background:radial-gradient(ellipse at 0% 0%,#251a48,transparent 55%),radial-gradient(ellipse at 100% 100%,#1b1236,transparent 50%),#0a0918!important;color:#fff}html body #specifications h2,html body #specifications h3,html body #specifications dd,html body #specifications .protection-table *:first-child{color:#fff!important}html body #specifications p,html body #specifications dt,html body #specifications .protection-table *{color:#b9b3c9!important}html body #specifications .eyebrow{color:#b99aef!important}html body #specifications *{border-color:#ffffff1f!important}
-html body #specifications .spec-table dd{color:#fff!important}
+/* Busbar options and Specifications: dark theme like the rest of the site */
+html body #specifications{background:radial-gradient(ellipse at 0% 0%,#251a48,transparent 55%),radial-gradient(ellipse at 100% 100%,#1b1236,transparent 50%),#0a0918!important;color:#fff}
+html body #specifications h2,html body #specifications h3,html body #specifications .protection-table *:first-child{color:#fff!important}
+html body #specifications p,html body #specifications .protection-table *{color:#b9b3c9!important}
+html body #specifications .eyebrow{color:#b99aef!important}
+html body #specifications :not(.artuk-specs):not(.artuk-specs *){border-color:#ffffff1f!important}
 html body #specifications .button.dark{background:#7438ff!important;border-color:#7438ff!important;color:#fff!important}
 html body #specifications .technical-download,html body #specifications .technical-download *{color:#cbb1ef!important}
+
+.artuk-specs{
+  --artuk-spec-divider:#c1aaef20;
+  min-width:0;
+  border:1px solid #c1aaef38;
+  border-radius:18px;
+  background:linear-gradient(150deg,#1b152d,#13101f 70%);
+}
+.artuk-specs dl{display:grid;margin:0}
+.artuk-specs dt{font-size:13px;font-weight:600;line-height:1.35;color:#c2b6d6}
+.artuk-specs dd{margin:4px 0 0;font-size:15px;font-weight:550;line-height:1.4;color:#f4effb}
+.artuk-specs-metrics{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  border-bottom:1px solid var(--artuk-spec-divider);
+  border-radius:17px 17px 0 0;
+  background:#b99aef0b;
+}
+.artuk-specs-metrics>div{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:8px;
+  padding:clamp(12px,1.7vh,19px) clamp(12px,1.6vw,22px);
+}
+.artuk-specs-metrics>div+div{border-left:1px solid var(--artuk-spec-divider)}
+.artuk-specs-metrics dt{color:#d4c7eb}
+.artuk-spec-qualifier{display:block;margin-bottom:3px;font-size:11px;line-height:1.15;color:#c2b6d6}
+.artuk-spec-value{
+  display:block;
+  color:#e1d3ff;
+  font-size:clamp(24px,3.6vh,34px);
+  font-weight:650;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.04em;
+  line-height:1.05;
+  white-space:nowrap;
+}
+.artuk-spec-unit{font-size:.5em;font-weight:600;letter-spacing:0}
+.artuk-specs-details{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 clamp(16px,2vw,30px);
+  padding:2px clamp(14px,1.6vw,22px) 4px;
+}
+.artuk-specs-details>div{padding:clamp(9px,1.4vh,14px) 0}
+.artuk-specs-details>div:nth-child(n+3){border-top:1px solid var(--artuk-spec-divider)}
+@media(max-width:540px){
+  .artuk-specs-metrics>div{padding-inline:clamp(8px,3vw,13px)}
+  .artuk-specs-metrics dt{font-size:12px}
+  .artuk-spec-value{font-size:clamp(18px,5.8vw,24px)}
+  .artuk-specs-details dd{font-size:14px}
+}
+@media(max-width:360px){
+  .artuk-specs-details{grid-template-columns:1fr}
+  .artuk-specs-details>div+div{border-top:1px solid var(--artuk-spec-divider)}
+}
 /* busbar drawings: original slanted look, larger, kept inside their own column */
 @media(min-width:761px){
 }

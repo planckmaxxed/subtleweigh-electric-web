@@ -73,7 +73,7 @@ if(sectionLinks.length){
 }
 
 // Photo rotation stays inside the selected manufacturing category.
-import('./photo-gallery.js?v=20261209').then(({createPhotoGallery})=>{
+import('./photo-gallery.js?v=20261214-themes').then(({createPhotoGallery})=>{
  document.querySelectorAll('[data-manufacturing-showcase]').forEach(showcase=>{
   const data=JSON.parse(showcase.querySelector('.manufacturing-data').textContent);
   const tabs=[...showcase.querySelectorAll('[data-manufacturing-tab]')];
