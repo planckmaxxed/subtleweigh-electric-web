@@ -3,8 +3,8 @@
 SUBNAV = '''<nav class="route-nav" aria-label="Automation sections"><div class="wrap"><a class="route-parent" href="#overview">Automation</a><a data-panel-link="overview" href="#overview">DCS</a><a data-panel-link="hardware" href="#hardware">PLC &amp; I/O</a><a data-panel-link="remote-io" href="#remote-io">Remote I/O</a><a data-panel-link="scada" href="#scada">SCADA</a><a data-panel-link="configurations" href="#configurations">Control desks</a><a href="#architecture">Integration</a></div></nav>'''
 
 PRODUCTS = [
- dict(id='overview', name='DCS', eyebrow='PROCESS AUTOMATION / DCS ASSEMBLIES', title='The process.<br>Under control.', image='dcs-full-navy-studio', size=(1448,1086), kind='studio',
-      alt='Complete three-bay DCS cabinet with glazed doors, controllers, I/O and marshalling',
+ dict(id='overview', name='DCS', eyebrow='PROCESS AUTOMATION / DCS ASSEMBLIES', title='The process.<br>Under control.', image='dcs-network-blue', size=(1672,941), kind='studio',
+      alt='Row of seven control cabinets with glazed doors and lit internals, shown against a network-line backdrop',
       description='Controllers, communications and field interfaces in one coordinated assembly. Connected to your process, from the first measurement to the operator’s screen.',
       tags=['Control hardware','Field interfaces','System integration'], detail_title='An assembly built<br>around your process.',
       rows=[('Control','Controllers and power supplies'),('Communication','Network equipment and system interfaces'),('Field connections','I/O, marshalling and cable terminations'),('Availability','Redundancy where the process requires it')],
@@ -16,8 +16,8 @@ PRODUCTS = [
       tags=['Digital & analogue signals','Logic & interlocks'], detail_title='From the I/O list<br>to the control logic.',
       rows=[('Inputs','Equipment feedback and process measurements'),('Outputs','Commands to equipment and actuators'),('Application logic','Sequences, permissives and interlocks'),('Interfaces','Drives, weighing and plant control systems')],
       note='Signal types, module quantities and communication interfaces are selected for the application.', caption='PLC I/O & field wiring'),
- dict(id='remote-io', name='REMOTE I/O', eyebrow='REMOTE I/O & MARSHALLING', title='Field signals.<br>Brought together.', image='remote-io-full-navy-studio', size=(1448,1086), kind='studio',
-      alt='Full-height two-bay remote I/O cabinet with glass doors, I/O modules and marshalling terminals',
+ dict(id='remote-io', name='REMOTE I/O', eyebrow='REMOTE I/O & MARSHALLING', title='Field signals.<br>Brought together.', image='dcs-full-navy-studio', size=(1448,1086), kind='studio',
+      alt='Three-bay control cabinet with glazed doors, I/O modules and marshalling',
       description='An organised interface between field instruments and the control system. Remote I/O and marshalling bring signal connections together in a dedicated cabinet.',
       tags=['Field terminations','I/O modules','System link'], detail_title='A place for<br>each connection.',
       rows=[('Field side','Instrument and equipment cable terminations'),('Acquisition','I/O modules matched to the signal schedule'),('System side','Communication to the PLC or DCS'),('Arrangement','Access, segregation and spare capacity to specification')],

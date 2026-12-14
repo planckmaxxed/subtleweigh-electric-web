@@ -1,0 +1,144 @@
+/* Automation page (desktop): stories are one screen each (panels-screens.js); the closing sections each fill one screen */
+.automation-page .scene-caption{display:none!important}
+@media(min-width:761px){
+.automation-page main>section:not(.panel-story){min-height:calc(100svh - var(--panel-header,135px));display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
+}
+@media(min-width:761px){.automation-page.x2 [data-reading-step].on{opacity:1!important;transform:none!important;visibility:visible!important}}
+
+/* Overview: picture fades into the page on every side; pill tags and solid/outline buttons */
+@media(min-width:761px){html body.automation-page #overview .auto-art img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 86%,transparent 100%),linear-gradient(0deg,transparent 0,#000 18%,#000 84%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 86%,transparent 100%),linear-gradient(0deg,transparent 0,#000 18%,#000 84%,transparent 100%);mask-composite:intersect}
+html body.automation-page #overview .eyebrow{color:#b99aef!important;letter-spacing:2px}
+html body.automation-page #overview .panel-description{font-size:18px!important;line-height:1.65!important;color:#cfc8dc!important}
+html body.automation-page #overview .panel-highlights{display:flex;gap:8px;flex-wrap:wrap;border:0!important}
+html body.automation-page #overview .panel-highlights span{padding:7px 14px;border:1px solid #b99aef55;border-radius:30px;background:#b99aef12;color:#e9dcff;font-size:13px}
+html body.automation-page #overview .panel-highlights span::before,html body.automation-page #overview .panel-highlights span::after{display:none!important}
+html body.automation-page #overview .actions{gap:12px!important}
+html body.automation-page #overview .actions .panel-enquire{padding:12px 22px;border-radius:30px;background:#7438ff;color:#fff!important;border:0!important;text-decoration:none!important}
+html body.automation-page #overview .actions .panel-enquire.secondary{background:transparent;border:1px solid #ffffff40!important}}
+/* details steps: keep the text column clear of the picture; no divider lines running into it */
+@media(min-width:761px){
+.automation-page.x2 .panel-technical.on{width:min(44%,560px)!important;max-width:560px}
+.automation-page .auto-facts,.automation-page .auto-facts>div{border:0!important}
+.automation-page .auto-facts{display:grid;gap:10px}
+.automation-page .auto-facts>div{padding:12px 16px!important;border:1px solid #ffffff1a!important;border-radius:12px;background:linear-gradient(160deg,#ffffff0d,#ffffff03)}
+.automation-page .auto-facts dt{color:#b99aef}
+}
+
+/* PLC & I/O: picture fades into the page; pill tags and solid/outline buttons (same as overview) */
+@media(min-width:761px){html body.automation-page #hardware .auto-art img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 88%,transparent 100%),linear-gradient(0deg,transparent 0,#000 16%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 88%,transparent 100%),linear-gradient(0deg,transparent 0,#000 16%,#000 86%,transparent 100%);mask-composite:intersect}
+html body.automation-page #hardware .eyebrow{color:#b99aef!important;letter-spacing:2px}
+html body.automation-page #hardware .panel-description{font-size:18px!important;line-height:1.65!important;color:#cfc8dc!important}
+html body.automation-page #hardware .panel-highlights{display:flex;gap:8px;flex-wrap:wrap;border:0!important}
+html body.automation-page #hardware .panel-highlights span{padding:7px 14px;border:1px solid #b99aef55;border-radius:30px;background:#b99aef12;color:#e9dcff;font-size:13px}
+html body.automation-page #hardware .panel-highlights span::before,html body.automation-page #hardware .panel-highlights span::after{display:none!important}
+html body.automation-page #hardware .actions{gap:12px!important}
+html body.automation-page #hardware .actions .panel-enquire{padding:12px 22px;border-radius:30px;background:#7438ff;color:#fff!important;border:0!important;text-decoration:none!important}
+html body.automation-page #hardware .actions .panel-enquire.secondary{background:transparent;border:1px solid #ffffff40!important}}
+/* PLC & I/O: brighter photo with a wider, softer fade on every edge */
+@media(min-width:761px){
+html body.automation-page #hardware .auto-art img{filter:brightness(1.22) contrast(1.05) saturate(1.1)!important;
+-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 98%)!important;-webkit-mask-composite:source-over!important;
+mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 98%)!important;mask-composite:add!important}
+}
+@media(min-width:761px){
+html body.automation-page #hardware .auto-art img{
+-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%,#000 80%,transparent 100%),linear-gradient(0deg,transparent 0,#000 32%,#000 70%,transparent 100%)!important;-webkit-mask-composite:source-in!important;
+mask-image:linear-gradient(90deg,transparent 0,#000 24%,#000 80%,transparent 100%),linear-gradient(0deg,transparent 0,#000 32%,#000 70%,transparent 100%)!important;mask-composite:intersect!important}
+}
+/* Remote I/O: same treatment as overview and PLC & I/O */
+@media(min-width:761px){
+html body.automation-page #remote-io .eyebrow{color:#b99aef!important;letter-spacing:2px}
+html body.automation-page #remote-io .panel-description{font-size:18px!important;line-height:1.65!important;color:#cfc8dc!important}
+html body.automation-page #remote-io .panel-highlights{display:flex;gap:8px;flex-wrap:wrap;border:0!important}
+html body.automation-page #remote-io .panel-highlights span{padding:7px 14px;border:1px solid #b99aef55;border-radius:30px;background:#b99aef12;color:#e9dcff;font-size:13px}
+html body.automation-page #remote-io .panel-highlights span::before,html body.automation-page #remote-io .panel-highlights span::after{display:none!important}
+html body.automation-page #remote-io .actions{gap:12px!important}
+html body.automation-page #remote-io .actions .panel-enquire{padding:12px 22px;border-radius:30px;background:#7438ff;color:#fff!important;border:0!important;text-decoration:none!important}
+html body.automation-page #remote-io .actions .panel-enquire.secondary{background:transparent;border:1px solid #ffffff40!important}
+html body.automation-page #remote-io .auto-art img{filter:brightness(1.12) contrast(1.04) saturate(1.08)!important;
+-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 86%,transparent 100%),linear-gradient(0deg,transparent 0,#000 22%,#000 86%,transparent 100%)!important;-webkit-mask-composite:source-in!important;
+mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 86%,transparent 100%),linear-gradient(0deg,transparent 0,#000 22%,#000 86%,transparent 100%)!important;mask-composite:intersect!important}
+}
+
+/* SCADA: same treatment as the other stories */
+@media(min-width:761px){
+html body.automation-page #scada .eyebrow{color:#b99aef!important;letter-spacing:2px}
+html body.automation-page #scada .panel-description{font-size:18px!important;line-height:1.65!important;color:#cfc8dc!important}
+html body.automation-page #scada .panel-highlights{display:flex;gap:8px;flex-wrap:wrap;border:0!important}
+html body.automation-page #scada .panel-highlights span{padding:7px 14px;border:1px solid #b99aef55;border-radius:30px;background:#b99aef12;color:#e9dcff;font-size:13px}
+html body.automation-page #scada .panel-highlights span::before,html body.automation-page #scada .panel-highlights span::after{display:none!important}
+html body.automation-page #scada .actions{gap:12px!important}
+html body.automation-page #scada .actions .panel-enquire{padding:12px 22px;border-radius:30px;background:#7438ff;color:#fff!important;border:0!important;text-decoration:none!important}
+html body.automation-page #scada .actions .panel-enquire.secondary{background:transparent;border:1px solid #ffffff40!important}
+html body.automation-page #scada .auto-art img{filter:brightness(1.2) contrast(1.05) saturate(1.1)!important;
+-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 82%,transparent 100%),linear-gradient(0deg,transparent 0,#000 30%,#000 68%,transparent 100%)!important;-webkit-mask-composite:source-in!important;
+mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 82%,transparent 100%),linear-gradient(0deg,transparent 0,#000 30%,#000 68%,transparent 100%)!important;mask-composite:intersect!important}
+}
+/* Control desks: text treatment only (picture unchanged) */
+@media(min-width:761px){
+html body.automation-page #configurations .eyebrow{color:#b99aef!important;letter-spacing:2px}
+html body.automation-page #configurations .panel-description{font-size:18px!important;line-height:1.65!important;color:#cfc8dc!important}
+html body.automation-page #configurations .panel-highlights{display:flex;gap:8px;flex-wrap:wrap;border:0!important}
+html body.automation-page #configurations .panel-highlights span{padding:7px 14px;border:1px solid #b99aef55;border-radius:30px;background:#b99aef12;color:#e9dcff;font-size:13px}
+html body.automation-page #configurations .panel-highlights span::before,html body.automation-page #configurations .panel-highlights span::after{display:none!important}
+html body.automation-page #configurations .actions{gap:12px!important}
+html body.automation-page #configurations .actions .panel-enquire{padding:12px 22px;border-radius:30px;background:#7438ff;color:#fff!important;border:0!important;text-decoration:none!important}
+html body.automation-page #configurations .actions .panel-enquire.secondary{background:transparent;border:1px solid #ffffff40!important}
+}
+
+/* Control chain: four glass cards, return note as a tinted bar, no arrows or footnote */
+@media(min-width:761px){html body.automation-page #architecture .eyebrow{color:#b99aef!important;letter-spacing:2px}
+html body.automation-page #architecture .auto-system-heading>p{font-size:17px!important;color:#cfc8dc!important;line-height:1.6}
+html body.automation-page #architecture .auto-chain li::before,html body.automation-page #architecture .auto-chain li::after{display:none!important;content:none!important}
+html body.automation-page #architecture .auto-chain,html body.automation-page #architecture .auto-chain li{border:0!important}
+html body.automation-page #architecture .auto-chain h3{font-size:21px!important;color:#fff;margin:6px 0!important}
+html body.automation-page #architecture .auto-chain p{font-size:14.5px!important;color:#b9b3c9!important;line-height:1.55}
+html body.automation-page #architecture .auto-chain span{color:#b99aef!important;font-size:12px;letter-spacing:1.5px}
+html body.automation-page #architecture .auto-footnote{display:none!important}
+html body.automation-page #architecture .auto-return{border:0!important;margin-top:24px!important;padding:16px 22px!important;border-radius:16px;background:#b99aef12;border:1px solid #b99aef33!important;display:flex;gap:14px;align-items:center}
+html body.automation-page #architecture .auto-return>span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#7438ff;color:#fff;flex:none}
+html body.automation-page #architecture .auto-return p{margin:0;color:#cfc8dc;font-size:15px}html body.automation-page #architecture .auto-return strong{color:#fff}
+html body.automation-page #architecture .auto-chain{display:grid!important;grid-template-columns:repeat(4,1fr);gap:14px!important;margin-top:30px!important}
+html body.automation-page #architecture .auto-chain li{border:1px solid #ffffff1a!important;border-top:3px solid #7438ff!important;border-radius:16px;background:linear-gradient(160deg,#ffffff0d,#ffffff03);padding:22px!important}}
+/* Control chain: fill the screen - larger heading, taller cards, bigger text */
+@media(min-width:761px) and (min-height:560px){
+html body.automation-page #architecture>.wrap{width:calc(100% - 112px)!important;max-width:1440px!important}
+html body.automation-page #architecture h2{font-size:clamp(44px,7vh,80px)!important}
+html body.automation-page #architecture .auto-system-heading>p{font-size:clamp(17px,2.1vh,21px)!important;max-width:560px}
+html body.automation-page #architecture .auto-chain{margin-top:clamp(28px,5vh,60px)!important;gap:18px!important}
+html body.automation-page #architecture .auto-chain li{min-height:clamp(200px,30vh,330px);padding:clamp(24px,3.6vh,40px) 28px!important;display:flex;flex-direction:column;justify-content:space-between}
+html body.automation-page #architecture .auto-chain span{font-size:clamp(12px,1.5vh,15px)!important}
+html body.automation-page #architecture .auto-chain h3{font-size:clamp(22px,3.2vh,32px)!important}
+html body.automation-page #architecture .auto-chain p{font-size:clamp(15px,1.9vh,18px)!important}
+html body.automation-page #architecture .auto-return{margin-top:clamp(18px,3.4vh,40px)!important;padding:clamp(16px,2.4vh,26px) 26px!important}
+html body.automation-page #architecture .auto-return p{font-size:clamp(15px,1.9vh,18px)!important}
+}
+@media(min-width:761px) and (min-height:560px) and (max-height:800px){html body.automation-page #architecture .auto-chain li{min-height:0;padding:18px 22px!important;gap:10px}html body.automation-page #architecture h2{font-size:44px!important}html body.automation-page #architecture .auto-chain{margin-top:22px!important}}
+/* ABB MOM and Commissioning: same full-screen treatment as the control chain */
+@media(min-width:761px) and (min-height:560px){
+html body.automation-page #mom>.wrap,html body.automation-page #scope>.wrap{width:calc(100% - 112px)!important;max-width:1440px!important}
+html body.automation-page #mom .eyebrow,html body.automation-page #scope .eyebrow{color:#b99aef!important;letter-spacing:2px}
+html body.automation-page #mom h2,html body.automation-page #scope h2{font-size:clamp(44px,7vh,80px)!important;line-height:1.04!important}
+html body.automation-page #mom .section-copy,html body.automation-page #scope .auto-system-heading>p{font-size:clamp(17px,2.1vh,21px)!important;line-height:1.65!important;color:#cfc8dc!important;max-width:600px}
+html body.automation-page #mom .section-head,html body.automation-page #scope .auto-system-heading{border:0!important;padding-bottom:0!important}
+/* MOM: Giridhan note as a large glass card */
+html body.automation-page #mom .mom-related{margin-top:clamp(28px,6vh,70px)!important;border:1px solid #ffffff1a!important;border-top:3px solid #7438ff!important;border-radius:18px;background:radial-gradient(ellipse at 0% 0%,#7438ff26,transparent 60%),linear-gradient(160deg,#ffffff0d,#ffffff03);padding:clamp(26px,5vh,56px) clamp(28px,3vw,48px)!important;display:flex;align-items:center;justify-content:space-between;gap:40px}
+html body.automation-page #mom .mom-related p{font-size:clamp(18px,2.4vh,24px)!important;line-height:1.55;color:#fff!important;margin:0!important;max-width:760px}
+html body.automation-page #mom .mom-related .button{padding:14px 26px!important;border-radius:30px;background:#7438ff!important;border-color:#7438ff!important;color:#fff!important;white-space:nowrap}
+/* Commissioning: three links as tall glass cards */
+html body.automation-page #scope .auto-delivery-links{display:grid!important;grid-template-columns:repeat(3,1fr);gap:18px!important;margin-top:clamp(28px,5vh,60px)!important;border:0!important}
+html body.automation-page #scope .auto-delivery-links a{display:flex!important;flex-direction:column;justify-content:space-between;min-height:clamp(150px,24vh,260px);border:1px solid #ffffff1a!important;border-top:3px solid #7438ff!important;border-radius:16px;background:linear-gradient(160deg,#ffffff0d,#ffffff03);padding:clamp(22px,3.6vh,40px) 28px!important;font-size:clamp(20px,2.8vh,28px)!important;color:#fff!important;text-decoration:none!important;transition:border-color .3s,background .3s}
+html body.automation-page #scope .auto-delivery-links a:hover{border-color:#b99aef80!important;background:#7438ff1c}
+html body.automation-page #scope .auto-delivery-links span{display:block;font-size:clamp(12px,1.5vh,14px)!important;letter-spacing:1.5px;color:#b99aef!important}
+html body.automation-page #scope .actions{margin-top:clamp(20px,4vh,44px)!important;display:flex;align-items:center;gap:22px;border:0!important}
+html body.automation-page #scope .actions .button{padding:14px 26px!important;border-radius:30px}
+html body.automation-page #scope .actions p{font-size:clamp(15px,1.9vh,18px)!important;color:#b9b3c9!important;margin:0}
+}
+@media(min-width:761px) and (min-height:560px) and (max-height:800px){
+html body.automation-page #mom h2,html body.automation-page #scope h2{font-size:44px!important}
+html body.automation-page #scope .auto-delivery-links a{min-height:0;gap:14px}
+}
+@media(min-width:761px) and (min-height:801px){html body.automation-page #mom .mom-related{min-height:clamp(180px,26vh,300px)}html body.automation-page #mom h2{font-size:clamp(48px,8vh,92px)!important}}
+
+html body.automation-page #architecture .auto-chain li,/* MOM: Giridhan note as a large glass card */
+html body.automation-page #mom .mom-related,html body.automation-page #scope .auto-delivery-links a{border:1px solid transparent!important;border-top:1px solid transparent!important;border-radius:18px!important;background:linear-gradient(#120f24,#120f24) padding-box,linear-gradient(135deg,#8b5cf6,#ffffff10 45%,#8b5cf655) border-box!important}

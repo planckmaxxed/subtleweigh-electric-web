@@ -1,0 +1,59 @@
+.contact-page .page-intro{position:relative;overflow:hidden;padding:54px 0 52px;background:radial-gradient(ellipse at 84% 15%,#2a1b4055,transparent 44%);border-bottom:1px solid #ffffff18}
+.contact-page .page-intro .wrap{position:relative;z-index:1}
+.contact-page .page-intro .eyebrow{margin-bottom:16px;color:#c9a8ed}
+.contact-page .page-intro h1{font-size:clamp(46px,4.5vw,68px);line-height:1.07;letter-spacing:-2.8px}
+.contact-page .page-intro .lead{max-width:670px;margin-top:18px;font-size:17px;line-height:1.65}
+.contact-page .page-intro .hl-figure{opacity:.65;right:6%;width:min(285px,23vw)}
+.contact-page #prepare{padding:48px 0 88px;border:0}
+.contact-page .enquiry-layout{grid-template-columns:minmax(260px,.65fr) minmax(0,1.35fr);gap:clamp(36px,5vw,78px);align-items:start}
+.contact-page .enquiry-aside{padding-top:18px;border-top:2px solid #8f6ab5}
+.contact-page .enquiry-aside h2{font-size:clamp(32px,3vw,44px);letter-spacing:-1.6px}
+.contact-page .enquiry-aside p{max-width:380px;margin-bottom:17px;font-size:15px;line-height:1.75}
+.contact-page .enquiry-aside p[style]{margin-top:17px!important}
+.contact-page .enquiry-aside a{margin:10px 0;font-size:15px;text-decoration:none}
+.contact-page .enquiry-aside a:hover{text-decoration:underline;text-underline-offset:4px}
+.contact-page .enquiry-aside .note{padding:16px 18px;margin:25px 0!important;border:1px solid #70588766;border-radius:10px;background:#21172e75;font-size:13px!important}
+.contact-page .enquiry-aside h3{padding-top:25px;margin-top:26px;border-top:1px solid #ffffff20;font-size:21px}
+.contact-page .enquiry-aside address{padding-top:21px;margin-top:24px;border-top:1px solid #ffffff20;font-size:13px;line-height:1.8}
+.contact-page .enquiry-form,.contact-page .brief-review{padding:34px;border:1px solid #80659e70;border-radius:18px;background:linear-gradient(145deg,#191325,#110e1d);box-shadow:0 22px 60px #0003}
+.contact-page .enquiry-form-heading{padding-bottom:25px;margin-bottom:27px;border-bottom:1px solid #ffffff20}
+.contact-page .enquiry-form-heading .eyebrow{margin-bottom:8px;font-size:11px}
+.contact-page .enquiry-form-heading h2{font-size:31px;letter-spacing:-1px}
+.contact-page .form-grid{gap:21px 18px}
+.contact-page .field{gap:9px}
+.contact-page .field label{font-size:13px;font-weight:600;color:#e1d4ee}
+.contact-page .field input,.contact-page .field select,.contact-page .field textarea{min-height:52px;padding:13px 16px;border:1px solid #6b587d;border-radius:10px;background:#0f0d19;color:#f6f0fa;transition:border-color .2s,box-shadow .2s}
+.contact-page .field input:hover,.contact-page .field select:hover,.contact-page .field textarea:hover{border-color:#9574b9}
+.contact-page .field input:focus,.contact-page .field select:focus,.contact-page .field textarea:focus{outline:none;border-color:#c39deb;box-shadow:0 0 0 3px #a97bd32c}
+.contact-page .field textarea{min-height:154px;line-height:1.65}
+.contact-page .field input::placeholder,.contact-page .field textarea::placeholder{color:#8f829b;opacity:1}
+.contact-page .field small{font-size:12px;line-height:1.6;color:#ac9dbb}
+.contact-page .enquiry-form .actions{margin-top:29px}
+.contact-page .enquiry-form .button,.contact-page .brief-review .button{border-radius:999px;padding-inline:24px}
+.contact-page .enquiry-form>.note{padding-top:16px;margin-top:24px!important;border-top:1px solid #ffffff1c;font-size:12px!important}
+.contact-page .brief-review{margin-top:20px}
+.contact-page .brief-review pre{max-height:440px;overflow:auto;padding:20px;border:1px solid #ffffff20;border-radius:10px;background:#0f0d19}
+@media(max-width:900px){.contact-page .page-intro{padding:42px 0}.contact-page #prepare{padding:40px 0 68px}.contact-page .enquiry-layout{grid-template-columns:1fr;gap:26px}.contact-page .enquiry-aside{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;padding-top:22px}.contact-page .enquiry-aside h2,.contact-page .enquiry-aside>p:first-of-type{grid-column:1/-1}.contact-page .enquiry-aside .note,.contact-page .enquiry-aside h3,.contact-page .enquiry-aside h3+p,.contact-page .enquiry-aside address{grid-column:1/-1}.contact-page .enquiry-aside h3{margin-top:6px}}
+@media(max-width:600px){.contact-page .page-intro{padding:34px 0 36px}.contact-page .page-intro h1{font-size:clamp(42px,11vw,56px);letter-spacing:-2px}.contact-page .page-intro .lead{font-size:15px;line-height:1.7}.contact-page #prepare{padding:30px 0 60px}.contact-page .enquiry-aside{display:block}.contact-page .enquiry-aside h2{font-size:32px}.contact-page .enquiry-form,.contact-page .brief-review{padding:22px 18px;border-radius:14px}.contact-page .enquiry-form-heading{padding-bottom:20px;margin-bottom:22px}.contact-page .enquiry-form-heading h2{font-size:27px}.contact-page .form-grid{grid-template-columns:1fr;gap:18px}.contact-page .field.full{grid-column:1}.contact-page .field textarea{min-height:150px}.contact-page .enquiry-form .button{width:100%}}
+@media(prefers-reduced-motion:reduce){.contact-page .field input,.contact-page .field select,.contact-page .field textarea{transition:none}}
+
+/* C1: violet info panel + framed form (desktop) */
+@media(min-width:900px){
+html body main .hl-figure{display:none!important}
+html body main .enquiry-form input,html body main .enquiry-form select,html body main .enquiry-form textarea{background:#0d0a1c!important;border:1px solid #ffffff1f!important;border-radius:12px!important;transition:border-color .2s,box-shadow .2s}
+html body main .enquiry-form input:focus,html body main .enquiry-form select:focus,html body main .enquiry-form textarea:focus{border-color:#a78bfa!important;box-shadow:0 0 0 4px #8b5cf62a!important;outline:0}
+html body main .enquiry-form label{color:#d9d0ef!important;font-weight:500}
+html body main .enquiry-aside a[href^=mailto],html body main .enquiry-aside a[href^=tel]{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#ffffff06;border:1px solid #ffffff14;margin-top:10px;text-decoration:none;color:#fff}
+html body main .enquiry-aside a[href^=mailto]::before,html body main .enquiry-aside a[href^=tel]::before{content:"";width:36px;height:36px;border-radius:10px;flex:none;background:#8b5cf61f center/18px no-repeat;border:1px solid #8b5cf655}
+html body main .enquiry-aside a[href^=mailto]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23c4b5fd%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%275%27%20width%3D%2718%27%20height%3D%2714%27%20rx%3D%272%27/%3E%3Cpath%20d%3D%27M3.5%206.5L12%2013l8.5-6.5%27/%3E%3C/svg%3E")}
+html body main .enquiry-aside a[href^=tel]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23c4b5fd%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%204h4l2%205-2.5%201.5a11%2011%200%200%200%205%205L15%2013l5%202v4a2%202%200%200%201-2%202A16%2016%200%200%201%203%206a2%202%200%200%201%202-2z%27/%3E%3C/svg%3E")}
+html body main .enquiry-form .button.primary{padding:14px 30px!important;box-shadow:0 10px 30px #7438ff55}
+html body main .page-intro{padding-bottom:20px!important;border:0!important}
+html body main #prepare{border:0!important;padding-top:10px!important}
+html body main .enquiry-layout{grid-template-columns:.8fr 1.2fr!important;gap:28px!important;align-items:start}
+html body main .enquiry-aside{position:sticky;top:120px;padding:32px!important;border-radius:24px;background:linear-gradient(150deg,#3b1d8f 0%,#1d1247 55%,#120f24 100%);border:1px solid #8b5cf666}
+html body main .enquiry-aside h2{font-size:32px!important;border:0!important;padding:0!important}
+html body main .enquiry-aside h2::before{display:none!important}
+html body main .enquiry-aside .note{background:#0a081566!important;border:1px solid #ffffff1a!important;border-radius:14px!important}
+html body main .enquiry-form{border:1px solid transparent!important;border-radius:22px!important;background:linear-gradient(#120f24,#120f24) padding-box,linear-gradient(135deg,#8b5cf6,#ffffff10 45%,#8b5cf655) border-box!important;padding:36px!important}
+}

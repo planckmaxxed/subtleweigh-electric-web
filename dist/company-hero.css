@@ -1,0 +1,46 @@
+/* Company hero: full-screen building photo, slowly pulling back; text over a light shade at the lower left */
+.company-hero{position:relative;isolation:isolate;overflow:hidden;height:max(560px,calc(100svh - 134px));display:flex;align-items:flex-end;background:#080813}
+.company-hero-media{position:absolute;inset:0;z-index:-2;margin:0}
+.company-hero-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform-origin:50% 58%;transform:scale(1);filter:contrast(1.06) saturate(1.05);backface-visibility:hidden}
+.company-hero.is-playing .shot-outside{animation:push-in 14s ease-in-out infinite alternate}
+.company-hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080813d0 0%,#08081380 30%,#08081300 55%),linear-gradient(0deg,#080813 0%,#08081300 22%)}
+.company-hero-copy{width:calc(100% - 112px);max-width:1320px;margin:0 auto;padding-bottom:64px}
+.company-hero .breadcrumbs{position:absolute;top:28px}
+.company-hero .breadcrumbs a,.company-hero .breadcrumbs span{color:#f1ecf8;text-shadow:0 1px 8px #0009}
+.company-hero h1{font-size:clamp(46px,5.4vw,84px);line-height:1.02;text-shadow:0 2px 24px #0006}
+.company-hero .eyebrow{color:#e2d2ff}
+.company-hero-text{max-width:640px;opacity:0;transform:translateY(24px)}
+.company-hero.is-playing .company-hero-text{animation:company-rise 1.4s ease-out .8s forwards}
+.company-hero .lead{font-size:19px;line-height:1.8;color:#ece7f4;margin-top:22px;max-width:580px}
+.company-hero-cue{position:absolute;right:max(56px,calc((100% - 1320px)/2));bottom:64px;font-size:12px;letter-spacing:1.6px;color:#f1ecf8;opacity:0}
+.company-hero.is-playing .company-hero-cue{animation:company-rise 1s ease-out 2s forwards}
+@keyframes push-in{from{transform:scale(1)}to{transform:scale(1.1)}}
+@keyframes company-rise{to{opacity:1;transform:none}}
+@media(max-width:760px){.company-hero{height:max(520px,calc(100svh - 120px))}.company-hero-copy{width:calc(100% - 40px);padding-bottom:36px}.company-hero-media::after{background:linear-gradient(0deg,#080813 0%,#080813b0 35%,#08081300 65%)}.company-hero .lead{font-size:16px}.company-hero-cue{display:none}.company-hero .breadcrumbs{top:18px}}
+@media(prefers-reduced-motion:reduce){.company-hero-media img{animation:none!important;transform:none}.company-hero .company-hero-text,.company-hero .company-hero-cue{animation:none!important;opacity:1;transform:none}}
+
+/* Still photo: no camera movement */
+.company-hero .company-hero-media img,.company-hero.is-playing .shot-outside{animation:none!important;transform:none!important}
+.company-hero .company-hero-media img{object-position:50% 30%!important}
+/* Full-screen still photo (straightened building), framed to keep the whole building in view */
+html body .company-hero .company-hero-media{display:block;position:absolute;inset:0}
+html body .company-hero .company-hero-media img.shot-outside{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;transform:none;animation:none}
+/* Clear photo: no dark overlay or colour filter over the image; text stays readable with a soft shadow */
+html body .company-hero .company-hero-media::after{display:none!important}
+html body .company-hero .company-hero-media img.shot-outside{filter:none!important}
+.company-hero h1,.company-hero .lead,.company-hero .breadcrumbs a,.company-hero .breadcrumbs span{text-shadow:0 2px 14px #000c,0 0 2px #0008}
+/* Whole photo on screen: the complete picture is fitted to the screen height and centred;
+   the sides are filled with a soft blurred copy of the same photo */
+html body .company-hero .company-hero-media img.shot-outside{object-fit:contain;object-position:center center;z-index:1}
+html body .company-hero .company-hero-media img.shot-backdrop{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(30px) brightness(.7);z-index:0}
+html body .company-hero .company-hero-media img.shot-outside{object-position:right center}
+@media(max-width:760px){html body .company-hero .company-hero-media img.shot-outside{object-position:center top}}
+html body .company-hero .company-hero-media img.shot-outside{object-position:right center!important}
+@media(max-width:760px){html body .company-hero .company-hero-media img.shot-outside{object-position:center top!important}}
+/* Text block centred vertically on the left; photo shown larger (a little sky and lawn trimmed, building fully visible) */
+@media (min-width:761px){
+ html body .company-hero{align-items:center!important}
+ html body .company-hero .company-hero-copy{padding-bottom:0!important}
+ html body .company-hero-text{max-width:min(560px,40vw)!important}
+ html body .company-hero .company-hero-media img.shot-outside{transform:scale(1.18)!important;transform-origin:right center!important}
+}

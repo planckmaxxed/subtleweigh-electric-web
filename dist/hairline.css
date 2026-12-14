@@ -1,0 +1,14 @@
+/* Hairline figures, matched to the site palette */
+.hl-figure{--hairline-plate:#080813;--hairline-hi:#f5f3fb;--hairline-edge:#b99aef;--hairline-mid:#6b6386;--hairline-lo:#26223a;--hairline-stroke:.9}
+.page-intro.has-figure .wrap{position:relative}
+.page-intro .hl-figure{position:absolute;right:0;top:50%;transform:translateY(-50%);width:min(340px,30vw)}
+@media(max-width:1100px){.page-intro .hl-figure{width:240px;opacity:.85}}
+@media(max-width:760px){.page-intro .hl-figure{display:none}}
+/* Figures inside the navigation menu panes */
+.sw-pane .hl-figure{--hairline-plate:#100e20;width:100%;max-width:330px;margin-inline:auto}
+/* Cabinet examples on the Panels page */
+.panel-shared .hl-cabinet{width:min(300px,80%);margin-top:28px}
+.panel-features .hl-cabinet{width:100%;max-width:230px;align-self:center}
+.contact .contact-layout{position:relative}
+.contact .hl-cabinet-cta{--hairline-plate:#0c0916;width:210px;margin-top:26px}
+@media(max-width:760px){.panel-shared .hl-cabinet{width:220px}.contact .hl-cabinet-cta{display:none}}

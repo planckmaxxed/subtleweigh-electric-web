@@ -1,0 +1,52 @@
+html.light .global-brand img,html.light .brand img{filter:brightness(.75) contrast(1.25) saturate(1.1)!important}
+html.light .global-brand,html.light .brand{color:#1d1534}
+html.light body.home-page .hero-shade.x-old{background:linear-gradient(90deg,#f4f3fa 0%,#f4f3fa 30%,#f4f3fae0 40%,#f4f3fa60 56%,transparent 74%),linear-gradient(0deg,#f4f3fa 0%,transparent 22%)!important}
+html.light .button.primary,html.light .button.primary *,html.light a.primary,html.light .sw-cta,html.light [class*="btn-primary"],html.light [class*="button-primary"]{color:#fff!important}
+
+/* Studio photography (dark backdrops) presented as framed product cards in light mode */
+html.light .w-lineup,html.light .w-keyed{
+ -webkit-mask-image:none!important;mask-image:none!important;border-radius:24px!important;box-shadow:0 28px 60px -24px #1d153466,0 0 0 1px #1d153414!important}
+html.light body.panels-page .panel-story .panel-shade,html.light .artuk-hero .hero-shade{display:none}
+html.light body.home-page #solutions .solution-stage{border-radius:28px;overflow:hidden;mask-image:none;-webkit-mask-image:none}
+html.light body.home-page #solutions{border-radius:28px;overflow:hidden;padding-inline:40px!important;box-sizing:border-box}
+html.light #abb .abb-journey article::before{filter:brightness(0) invert(22%) sepia(60%) saturate(3000%) hue-rotate(250deg)!important;opacity:.35!important}
+html.light #abb .abb-journey article>h3::before{filter:brightness(0) invert(24%) sepia(90%) saturate(5000%) hue-rotate(258deg)!important}
+html.light body .enquiry-aside a::before,html.light.page-snap body main #contact.company-section .wrap *::before{filter:brightness(0) invert(1)}
+html.light body main #quality h2 em{background:none!important;-webkit-text-fill-color:#7438ff!important;color:#7438ff!important}
+/* Feature panels: rich violet with white text in light mode */
+html.light body .enquiry-aside,html.light.page-snap body main .eng-close .delivery-cta .wrap,html.light.page-snap body main #contact.company-section .wrap{background:linear-gradient(135deg,#7438ff 0%,#5a26d9 55%,#3f1aa6 100%)!important;border-color:transparent!important;box-shadow:0 30px 70px -30px #3f1aa688!important}
+html.light body .enquiry-aside *:not(.button):not(.button *),html.light.page-snap body main .eng-close .delivery-cta .wrap *:not(.button):not(.button *),html.light.page-snap body main #contact.company-section .wrap *:not(.button):not(.button *){color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#ffffff33!important}
+html.light body .enquiry-aside p,html.light body .enquiry-aside address,html.light.page-snap body main .eng-close .delivery-cta .wrap p,html.light.page-snap body main #contact.company-section .wrap p{color:#ffffffd9!important;-webkit-text-fill-color:#ffffffd9!important}
+html.light body .enquiry-aside .note,html.light body main .enquiry-aside a[href^=mailto],html.light body main .enquiry-aside a[href^=tel],html.light.page-snap body main #contact.company-section .wrap .copy:last-child{background:#ffffff1a!important;border-color:#ffffff33!important}
+html.light.page-snap body main .eng-close .delivery-cta .button.primary,html.light.page-snap body main #contact.company-section .button.primary{background:#fff!important;color:#3f1aa6!important;-webkit-text-fill-color:#3f1aa6!important}
+html.light .busbar-cards *,html.light .busbar-range *{color:#2a2140!important;-webkit-text-fill-color:#2a2140!important}
+html.light .busbar-cards small,html.light .busbar-cards span:not(.cnt){color:#6a5f80!important;-webkit-text-fill-color:#6a5f80!important}
+html.light .mom-flow-platform,html.light .mom-flow-platform *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html.light .assembly-canvas text{fill:#2a2140}
+.theme-toggle.sw-tool{width:38px;height:38px;border:0;background:transparent;margin:0}
+.theme-toggle.sw-tool:hover{background:#ffffff14}
+html.light .theme-toggle.sw-tool:hover{background:#7438ff14}
+html.light body.home-page .hero-content h1{max-width:44vw}
+
+/* Light heroes: photo bleeds in from the right and dissolves into the page */
+html.light body.panels-page .panel-story .panel-image,html.light .artuk-hero .hero-image{left:auto!important;right:0!important;top:0!important;height:100%!important;width:100%!important;max-width:none;object-fit:cover!important;object-position:right center!important;border-radius:0;box-shadow:none;
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 36%,#000 62%),linear-gradient(0deg,transparent 0%,#000 18%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,transparent 36%,#000 62%),linear-gradient(0deg,transparent 0%,#000 18%);mask-composite:intersect!important}
+html.light body.panels-page .panel-story .panel-scene,html.light body.panels-page .panel-story .panel-scene::before,html.light body.panels-page .panel-story .panel-scene::after{border:0!important;box-shadow:none!important;outline:0!important}
+html.light body.panels-page .panel-story .panel-intro::before,html.light body.panels-page .panel-story .panel-intro::after,html.light body.panels-page .panel-story .panel-content::before,html.light body.panels-page .panel-story .panel-content::after,html.light body.panels-page .panel-story::before,html.light body.panels-page .panel-story::after{border:0!important;background:none!important;box-shadow:none!important}
+html.light body.panels-page .panel-story .panel-scene{left:0!important;width:100%!important;inset:0!important;background:transparent!important;-webkit-mask-image:none!important;mask-image:none!important}
+html.light body.panels-page .panel-story .panel-intro{background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border:0!important}
+
+/* Home hero (light): photo washes softly into the page, like the Power hero */
+html.light body.home-page .hero-shade{display:block!important;background:linear-gradient(90deg,#f4f3fa 0%,#f4f3fa 26%,#f4f3fae6 36%,#f4f3fa99 50%,#f4f3fa40 66%,#f4f3fa10 82%,transparent 100%),linear-gradient(0deg,#f4f3fa 0%,#f4f3fa00 26%),linear-gradient(180deg,#f4f3fa99 0%,transparent 18%)!important}
+html.light body.home-page .hero-equipment{filter:brightness(1.12) saturate(1.05)}
+
+/* Group containers: no joining frame lines in light mode */
+html.light .w-loop,html.light .w-three,html.light .w-equipment-stage{border-color:transparent!important;outline:0!important;box-shadow:none!important}
+/* Search: one clean field */
+html.light .sw-search-field{background:#fff!important;border:1px solid #d9d2ee!important;box-shadow:0 10px 30px -18px #3f1aa655!important}
+html.light .sw-search-field:focus-within{border-color:#7438ff!important;box-shadow:0 0 0 4px #7438ff1f!important}
+html .sw-search-field input,html .sw-search-field input:focus,html .sw-search-field input:focus-visible{outline:0!important;border:0!important;box-shadow:none!important;background:transparent!important}
+/* Smooth theme switch */
+html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:background-color .45s ease,color .45s ease,border-color .45s ease,fill .45s ease,stroke .45s ease,box-shadow .45s ease,opacity .45s ease!important}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.5s;animation-timing-function:ease}
+html.light body.automation-page main .panel-image:not(#zz1):not(#zz2):not(#zz3){height:auto!important;max-height:100%;margin-block:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 16%,#000 82%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 16%,#000 82%,transparent 100%)!important;-webkit-mask-composite:source-in!important;mask-composite:intersect!important;border-radius:0!important;box-shadow:none!important}

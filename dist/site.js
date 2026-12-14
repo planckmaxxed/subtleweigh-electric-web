@@ -39,14 +39,41 @@ if(form){
 // Mark the visible information section without changing the scroll position.
 const sectionLinks=[...document.querySelectorAll('.route-nav:not(.panel-route-nav) a[href^="#"]:not(.route-parent)')];
 if(sectionLinks.length){
- const targets=sectionLinks.map(link=>({link,target:document.getElementById(link.hash.slice(1))})).filter(x=>x.target);
+ const main=document.querySelector('main');
+ const targets=sectionLinks.map(link=>{
+  const target=document.getElementById(link.hash.slice(1));
+  if(!target)return null;
+  let screen=target;
+  while(screen.parentElement&&screen.parentElement!==main)screen=screen.parentElement;
+  return {link,target,screen};
+ }).filter(Boolean);
+ const counts=new Map();
+ targets.forEach(item=>counts.set(item.screen,(counts.get(item.screen)||0)+1));
+ targets.forEach(item=>item.activation=counts.get(item.screen)===1?item.screen:item.target);
  let queued=false;
- function markSection(){queued=false;let current=null;const line=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--site-header'))+90;for(const item of targets){if(item.target.getBoundingClientRect().top<=line)current=item;}for(const item of targets){if(item===current)item.link.setAttribute('aria-current','location');else item.link.removeAttribute('aria-current');}}
- addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(markSection)}},{passive:true});markSection();
+ function markSection(){
+  queued=false;
+  const bar=document.querySelector('.route-nav');
+  const top=bar?.getBoundingClientRect().bottom||0;
+  const line=top+(innerHeight-top)*.42;
+  let current=targets[0]||null;
+  for(const item of targets){if(item.activation.getBoundingClientRect().top<=line)current=item;}
+  for(const item of targets){
+   if(item===current)item.link.setAttribute('aria-current','location');
+   else item.link.removeAttribute('aria-current');
+  }
+ }
+ function queueMark(){if(!queued){queued=true;requestAnimationFrame(markSection)}}
+ addEventListener('scroll',queueMark,{passive:true});
+ addEventListener('resize',queueMark);
+ addEventListener('hashchange',queueMark);
+ addEventListener('pageshow',queueMark);
+ addEventListener('load',queueMark);
+ markSection();
 }
 
 // Photo rotation stays inside the selected manufacturing category.
-import('./photo-gallery.js').then(({createPhotoGallery})=>{
+import('./photo-gallery.js?v=20261209').then(({createPhotoGallery})=>{
  document.querySelectorAll('[data-manufacturing-showcase]').forEach(showcase=>{
   const data=JSON.parse(showcase.querySelector('.manufacturing-data').textContent);
   const tabs=[...showcase.querySelectorAll('[data-manufacturing-tab]')];

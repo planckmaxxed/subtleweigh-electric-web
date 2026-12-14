@@ -59,9 +59,11 @@ function render() {
     story.style.setProperty('--panel-progress', progress);
     if (story === active) body.dataset.readingStep = current.dataset.readingStep;
   }
-  body.dataset.currentPanel = active?.id || 'contact';
+  const busbars = document.getElementById('busbars');
+  const barId = busbars?.getBoundingClientRect().top <= marker ? 'busbars' : active?.id || stories[0]?.id;
+  body.dataset.currentPanel = barId || 'contact';
   links.forEach(link => {
-    if (link.dataset.panelLink === active?.id) link.setAttribute('aria-current', 'location');
+    if (link.dataset.panelLink === barId) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
 }

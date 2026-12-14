@@ -21,7 +21,7 @@ export function createPhotoGallery(figure,{pauseRegion=figure,captionPool=null}=
   playback.querySelector('.playback-label').textContent=state.paused?'Play':'Pause';
   playback.querySelector('.playback-symbol').textContent=state.paused?'▶':'Ⅱ';
  }
- const rotation=createRotationGate({advance:()=>show((index+1)%slides.length),paused:motion.matches,onChange:updatePlayback});
+ const rotation=createRotationGate({advance:()=>show((index+1)%slides.length),delay:Number(figure.dataset.photoDelay)||5000,paused:motion.matches,onChange:updatePlayback});
  rotation.setBlock('offscreen',true);
  rotation.setBlock('hidden',document.hidden);
  function reflectSelection(){
@@ -65,7 +65,7 @@ export function createPhotoGallery(figure,{pauseRegion=figure,captionPool=null}=
   if(next!==undefined){event.preventDefault();dots.querySelectorAll('button')[next].focus();show(next,{manual:true});}
  });
  playback.addEventListener('click',()=>rotation.setPaused(!rotation.getState().paused));
- pauseRegion.addEventListener('pointerenter',event=>{if(event.pointerType!=='touch')rotation.setBlock('hover',true);});
+ pauseRegion.addEventListener('pointerenter',event=>{if(event.pointerType!=='touch'&&figure.dataset.photoHoverPause!=='false')rotation.setBlock('hover',true);});
  pauseRegion.addEventListener('pointerleave',()=>rotation.setBlock('hover',false));
  pauseRegion.addEventListener('keydown',()=>rotation.setBlock('keyboard',true));
  pauseRegion.addEventListener('focusin',event=>{if(event.target.matches(':focus-visible'))rotation.setBlock('keyboard',true);});

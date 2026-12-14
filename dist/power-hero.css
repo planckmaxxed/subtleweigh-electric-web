@@ -1,0 +1,100 @@
+/* Power overview: the opening picture fills the right side and blends into the page (no frame or caption) */
+.power-hero{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100svh - 134px);display:flex;align-items:center}
+.power-hero .intro-grid{grid-template-columns:minmax(0,560px) 1fr}
+.power-hero-bg{position:absolute;z-index:-1;top:0;bottom:0;right:0;width:66%;margin:0;pointer-events:none}
+.power-hero-bg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;display:block}
+.power-hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080813 0%,#080813b3 16%,#08081300 50%),linear-gradient(0deg,#080813 0%,#08081300 22%),linear-gradient(180deg,#080813 0%,#08081300 18%)}
+@media(max-width:760px){.power-hero{min-height:0}.power-hero-bg{width:100%;opacity:.35}.power-hero .intro-grid{grid-template-columns:1fr}}
+/* "A coordinated distribution scheme": hierarchy tree */
+.dist-tree{margin:0;border:1px solid #ffffff14;border-radius:16px;background:linear-gradient(180deg,#110f22,#0a0916);padding:26px 28px}
+.dist-top{display:flex;justify-content:space-between;gap:16px;font-size:11.5px;letter-spacing:1.5px;color:#b99aef;margin-bottom:18px}
+.dist-top span+span{color:#8d84a0;letter-spacing:.5px}
+.dist-flow{display:flex;flex-direction:column;align-items:center}
+.dist-row{display:flex;justify-content:center;width:100%}
+.dist-node{width:min(360px,100%);padding:16px 20px;border-radius:12px;background:#ffffff06;border:1px solid #ffffff1f;text-align:center;transition:border-color .25s,background .25s}
+.dist-node:hover{border-color:#b99aef80;background:#b99aef10}
+.dist-k{font-size:11px;letter-spacing:1.4px;color:#b99aef}
+.dist-node b{display:block;font-weight:500;font-size:19px;color:#fff;margin:5px 0}
+.dist-node small{color:#b9b3c9;font-size:13.5px;line-height:1.5}
+.dist-main{border-color:#b99aef80;background:#b99aef14;box-shadow:0 0 30px #7438ff33}
+.dist-v{width:2px;height:26px;background:linear-gradient(#b99aef,#b99aef55)}
+.dist-bus{width:calc(66.6% + 2px);height:2px;background:#b99aef80}
+.dist-kids{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:100%}
+.dist-kids .dist-node{width:auto;position:relative;margin-top:24px}
+.dist-kids .dist-node::before{content:"";position:absolute;left:50%;top:-25px;width:2px;height:24px;background:#b99aef80}
+.dist-par{border-style:dashed;border-color:#f0c36d80}.dist-par .dist-k{color:#f0c36d}
+.dist-cap{margin-top:18px;color:#a99fb9;font-size:13px;line-height:1.6;border-top:1px solid #ffffff12;padding-top:14px}
+@media(max-width:760px){.dist-bus{display:none}.dist-kids{grid-template-columns:1fr;gap:0}.dist-kids .dist-node{margin-top:26px}.dist-kids .dist-node::before{top:-27px;height:26px}.dist-top{flex-direction:column;gap:4px}}
+/* "From incomer to motor": numbered icon cards joined by arrows */
+.chain{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;align-items:stretch}
+.chain-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:26px 24px;border-radius:16px;background:linear-gradient(180deg,#151229,#0d0b1c);border:1px solid #ffffff14;color:#fff;text-decoration:none;transition:border-color .3s,transform .3s}
+.chain-card:hover,.chain-card:focus-visible{border-color:#b99aef80;transform:translateY(-4px)}
+.chain-card:focus-visible{outline:2px solid #cbb1ef;outline-offset:3px}
+.chain-num{position:absolute;top:18px;right:20px;font-size:34px;color:#ffffff12;font-weight:500}
+.chain-icon{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;color:#cbb1ef;background:#b99aef14;border:1px solid #b99aef33;margin-bottom:6px}
+.chain-k{font-size:11px;letter-spacing:1.5px;color:#b99aef}
+.chain-card b{font-weight:500;font-size:22px}
+.chain-card small{color:#b9b3c9;font-size:14px;line-height:1.6;flex:1}
+.chain-go{display:inline-flex;align-items:center;gap:8px;color:#cbb1ef;font-size:14px}
+.chain-go svg{transition:transform .25s}.chain-card:hover .chain-go svg{transform:translateX(4px)}
+.chain-arrow{display:grid;place-items:center;color:#b99aef}
+.chain-line{display:flex;align-items:center;gap:14px;margin-top:22px;font-size:11px;letter-spacing:1.6px;color:#8d84a0}
+.chain-line i{flex:1;height:2px;background:linear-gradient(90deg,#b99aef,#7438ff,#b99aef)}
+@media(max-width:900px){.chain{grid-template-columns:1fr}.chain-arrow{height:34px;transform:rotate(90deg)}}
+@media(prefers-reduced-motion:reduce){.chain-card,.chain-go svg{transition:none}.chain-card:hover{transform:none}}
+/* From incomer to motor: no connecting arrows; colour-stepped top edges show the order */
+.chain{grid-template-columns:repeat(3,1fr);gap:18px}
+.chain-card{border-top:3px solid #7438ff;border-radius:4px 4px 14px 14px}
+.chain-card:nth-of-type(2){border-top-color:#9a6bff}
+.chain-card:nth-of-type(3){border-top-color:#cbb1ef}
+.related-chips{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.related-chips a{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border-radius:40px;border:1px solid #ffffff24;background:#ffffff06;color:#f1ecf8;font-size:14.5px;text-decoration:none;transition:border-color .25s,background .25s}
+.related-chips a:hover,.related-chips a:focus-visible{border-color:#b99aef;background:#b99aef1a}
+.related-chips a svg:last-child{transition:transform .25s}.related-chips a:hover svg:last-child{transform:translateX(3px)}
+@media(max-width:900px){.chain{grid-template-columns:1fr}}
+/* "Define the duty. Then the assembly.": simple joined stack */
+#specifications .two-col{align-items:center}
+.spec-stack{margin:0;border:1px solid #ffffff1a;border-radius:14px;overflow:hidden;background:#0d0b1c}
+.spec-row{display:grid;grid-template-columns:40px 42px 1fr;align-items:center;gap:16px;padding:20px 24px;transition:background .25s}
+.spec-row+.spec-row{border-top:1px solid #ffffff12}
+.spec-row:hover{background:#b99aef0f}
+.spec-n{font-size:13px;letter-spacing:1px;color:#b99aef}
+.spec-i{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;color:#cbb1ef;background:#b99aef14;border:1px solid #b99aef33}
+.spec-row dt{font-weight:500;font-size:18px;color:#fff;margin:0 0 3px}
+.spec-row dd{margin:0;color:#b9b3c9;font-size:14px;line-height:1.5}
+@media(max-width:560px){.spec-row{grid-template-columns:42px 1fr;padding:18px}.spec-n{display:none}}
+/* "Two further routes": two wide rows with action buttons */
+.route-rows{display:flex;flex-direction:column;border:1px solid #ffffff1a;border-radius:16px;overflow:hidden;background:#0d0b1c}
+.route-row{display:grid;grid-template-columns:330px 1fr auto;align-items:center;gap:30px;padding:26px 28px;color:#fff;text-decoration:none;transition:background .25s}
+.route-row+.route-row{border-top:1px solid #ffffff12}
+.route-row:hover,.route-row:focus-visible{background:#b99aef0d}
+.route-row:focus-visible{outline:2px solid #cbb1ef;outline-offset:-2px}
+.route-title{display:flex;align-items:center;gap:16px}
+.route-icon{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:#cbb1ef;background:#b99aef14;border:1px solid #b99aef33}
+.route-k{display:block;font-size:11px;letter-spacing:1.5px;color:#b99aef;margin-bottom:4px}
+.route-row b{font-weight:500;font-size:22px}
+.route-row small{color:#b9b3c9;font-size:14.5px;line-height:1.6}
+.route-btn{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:10px 18px;border-radius:30px;border:1px solid #ffffff33;font-size:14px;transition:background .25s,border-color .25s}
+.route-row:hover .route-btn{background:#7438ff;border-color:#7438ff}
+@media(max-width:1000px){.route-row{grid-template-columns:1fr;gap:14px}.route-btn{justify-self:start}}
+/* "Make the electrical duty visible": text with a simple list beside it */
+.meter-simple{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.meter-list{margin:0;border-top:1px solid #ffffff1a}
+.meter-list>div{padding:18px 0;border-bottom:1px solid #ffffff1a}
+.meter-list dt{font-weight:500;font-size:17px;color:#fff;margin:0 0 4px}
+.meter-list dd{margin:0;color:#b9b3c9;font-size:14.5px;line-height:1.5}
+.meter-btn{display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:12px 20px;border-radius:40px;border:1px solid #ffffff2e;color:#fff;text-decoration:none;font-size:14.5px;transition:background .25s,border-color .25s}
+.meter-btn:hover,.meter-btn:focus-visible{background:#7438ff;border-color:#7438ff}
+@media(max-width:900px){.meter-simple{grid-template-columns:1fr;gap:28px}}
+/* "Evidence with a defined scope": two rows with buttons */
+.evidence-rows{border:1px solid #ffffff1a;border-radius:16px;overflow:hidden;background:#0d0b1c}
+.evidence-row{display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:22px;padding:24px 28px;color:#fff;text-decoration:none;transition:background .25s}
+.evidence-row+.evidence-row{border-top:1px solid #ffffff12}
+.evidence-row:hover,.evidence-row:focus-visible{background:#b99aef0d}
+.evidence-row:focus-visible{outline:2px solid #cbb1ef;outline-offset:-2px}
+.evidence-row b{display:block;font-weight:500;font-size:19px;margin-bottom:4px}
+.evidence-row small{color:#b9b3c9;font-size:14.5px;line-height:1.6}
+.evidence-row:hover .route-btn{background:#7438ff;border-color:#7438ff}
+@media(max-width:900px){.evidence-row{grid-template-columns:46px 1fr}.evidence-row .route-btn{grid-column:2;justify-self:start}}
+
+.chain-card{border:1px solid transparent!important;border-top:1px solid transparent!important;border-radius:18px!important;background:linear-gradient(#120f24,#120f24) padding-box,linear-gradient(135deg,#8b5cf6,#ffffff10 45%,#8b5cf655) border-box!important}

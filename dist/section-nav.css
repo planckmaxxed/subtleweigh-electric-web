@@ -1,0 +1,55 @@
+/* About us bar: Company / How we deliver switch on the left, the page's sections on the right */
+.company-route .wrap{gap:24px}
+.about-tabs{display:flex;align-items:stretch;gap:22px;align-self:stretch}
+.about-tab{position:relative;display:flex;align-items:center;font-weight:550;color:#ffffff59;transition:color .18s}
+.about-tab:hover{color:#ffffffb3}
+.company-route .about-tab[aria-current=page]{color:#fff}
+.about-tab[aria-current=page]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#fff}
+.about-sections{display:flex;align-items:center;gap:5px;margin-left:auto}
+.about-sections a{position:relative;padding:9px 13px;border-radius:11px;color:#c7bdd5;white-space:nowrap;text-decoration:none;transition:color .18s,background .18s,box-shadow .18s}
+.about-sections a:hover{color:#fff;background:#a985f01a}
+.route-nav.company-route .about-sections a[aria-current=location]{color:#fff;background:linear-gradient(135deg,#a977f040,#6738b82b);box-shadow:inset 0 0 0 1px #b995f540,0 0 24px #8b5cf642;text-decoration:none}
+.route-nav:not(.company-route) a[aria-current=location]{color:#fff;background:linear-gradient(135deg,#a977f040,#6738b82b);box-shadow:inset 0 0 0 1px #b995f540,0 0 24px #8b5cf642;border-radius:11px;text-decoration:none}
+.route-nav:not(.company-route) a:not(.route-parent){padding:9px 13px;border-radius:11px}
+.route-nav.company-route .about-sections a::after{content:none!important;display:none!important}
+.company-section{border-top:1px solid #ffffff1a;scroll-margin-top:calc(var(--site-header,78px) + 64px)}
+.company-section .section-number{color:#b99aef;letter-spacing:1.6px}
+@media(max-width:1100px){.about-sections{gap:2px}.about-sections a{padding-inline:10px}}
+@media(max-width:760px){
+ .company-route .wrap{display:block;padding:0;min-height:0;overflow:visible}
+ .about-tabs{gap:20px;border-bottom:1px solid #ffffff12;padding:0}
+ .about-tab{padding:13px 0;font-size:13.5px}
+ .about-sections{margin:0;gap:8px;padding:10px 0;overflow-x:auto;scrollbar-width:none}
+ .about-sections::-webkit-scrollbar{display:none}
+ .about-sections a{padding:7px 11px;border:0;border-radius:10px;font-size:12.5px}
+}
+/* No visible scrollbar in the section bar (it can still be swiped if space runs out) */
+.company-route .wrap,.about-sections{scrollbar-width:none}
+.company-route .wrap::-webkit-scrollbar,.about-sections::-webkit-scrollbar{display:none}
+/* Panels: start the first panel directly under the section bar (the catalogue strip that filled this space is removed) */
+.panels-page main{padding-top:calc(var(--panel-header) - 77px)}
+@media(max-width:760px){
+ .panels-page{--panel-header:172px}
+ .panels-page main{padding-top:calc(var(--panel-header) - 68px)}
+ html:has(.company-route){scroll-padding-top:184px}
+ .company-section{scroll-margin-top:184px}
+}
+/* Automation: its bar had a fixed one-row height; let the phone layout use two rows */
+@media(max-width:760px){
+ .automation-page .route-nav.company-route{height:auto}
+ .automation-page .route-nav.company-route .wrap{height:auto;overflow:visible}
+ .automation-page{--panel-header:172px}
+}
+.about-sections[hidden]{display:none!important}
+/* Panels: restored ratings note */
+.panel-ratings-note{margin:26px 0 0;padding-top:16px;border-top:1px solid #ffffff1a;font-size:13px;line-height:1.7;color:#a99fb9;max-width:560px}
+.panel-ratings-note a{color:#d9bef2;text-underline-offset:3px}
+html.page-snap .route-nav .about-sections a{text-decoration:none!important}
+/* R4 glow tabs, no underline */
+@media(min-width:761px){
+html body .route-nav .about-sections{gap:4px!important}
+html body .route-nav .about-sections a{padding:8px 14px!important;border-radius:12px;font-size:13.5px;border:0!important}
+html body .route-nav .about-sections a::after{display:none!important}
+html body .route-nav .about-sections a:hover{background:#ffffff08}
+html body .route-nav .about-sections a[aria-current=location]{background:linear-gradient(180deg,#8b5cf61a,#8b5cf638)!important;color:#fff!important;box-shadow:inset 0 0 0 1px #a78bfa40,0 0 18px #7438ff33}
+}

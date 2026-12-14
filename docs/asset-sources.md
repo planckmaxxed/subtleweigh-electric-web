@@ -10,4 +10,14 @@ All assets needed by the delivered pages are in `dist/assets/`, including images
 - **Diagrams:** page-native HTML/SVG illustrations explain functional relationships and do not replace approved project drawings.
 - **Font:** Manrope is served locally as WOFF2. Its SIL Open Font License is retained at `dist/assets/fonts/OFL.txt`.
 
+- **African Natural Resources & Mines logo:** `dist/assets/clients/anrm.png`, supplied by the site owner on 10 December 2026 for the Industries references screen; used unmodified.
+
 Brand, client logos, supplied photographs and vendor documents retain their original ownership. This repository does not grant a new open-source license to company or third-party content.
+
+## Added December 2026
+
+- `assets/site/building-front.webp`: Subtleweigh office building photograph, supplied by the company (1226 × 1226), with the perspective lean corrected so vertical edges are upright. Used, still, in the About us · Company hero.
+- `vendor/hairline/index.js`: Hairline 0.5.1 by Lucas Marques, MIT licence (`vendor/hairline/LICENSE`), served locally. Used for the Contact page figure.
+- `assets/automation/dcs-network-blue.webp`: illustration of a row of control cabinets on a network-line backdrop, supplied December 2026 (converted to WebP). Used for the Automation DCS chapter; the previous DCS photo now illustrates Remote I/O.
+- `assets/site/mcc-lineup-blue.webp`: MCC line-up image with blue accent lighting, supplied December 2026 (converted to WebP). Used as the blended opening picture on the Power overview page.
+- `assets/site/pelletising-beneficiation.jpg`: composite of two pelletising-disc photographs supplied for the Industries page. The overview photograph fills the frame and the equipment close-up is inset; the supplied scenes are retained with display-focused colour and scale adjustments.

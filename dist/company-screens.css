@@ -1,0 +1,227 @@
+/* About us · company hero: text on dark at left, building fades in from the right (desktop) */
+@media(min-width:761px){html body .company-hero .breadcrumbs{display:none!important}
+html body .company-hero .company-hero-text{opacity:1!important;transform:none!important;animation:none!important}
+html body .company-hero .ch-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+html body .company-hero .ch-tags span{padding:7px 14px;border:1px solid #b99aef66;border-radius:30px;background:#0f0c20a0;color:#e9dcff;font-size:13.5px;backdrop-filter:blur(6px)}
+html body .company-hero .ch-actions{display:flex;gap:12px;margin-top:22px}
+html body .company-hero .ch-btn{padding:13px 24px;border-radius:30px;background:#7438ff;color:#fff;text-decoration:none;font-size:15px}
+html body .company-hero .ch-btn.ghost{background:#0f0c20a0;border:1px solid #ffffff55}
+html body .company-hero .ch-facts{margin:0}html body .company-hero .ch-facts dt{color:#b99aef;font-size:12px;letter-spacing:1.4px;text-transform:uppercase}html body .company-hero .ch-facts dd{margin:6px 0 0;color:#fff;font-size:17px}
+html body .company-hero{align-items:center!important;background:#080813!important}
+html body .company-hero .company-hero-media{left:42%!important}
+html body .company-hero .company-hero-media img.shot-backdrop{display:none!important}
+html body .company-hero .company-hero-media img.shot-outside{object-fit:cover!important;object-position:center!important;transform:none!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+html body .company-hero .company-hero-media::after{background:linear-gradient(0deg,#080813,transparent 25%)!important}
+html body .company-hero .company-hero-copy{padding:0!important}
+html body .company-hero .ch-facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:5vh;border:1px solid #b99aef33;border-radius:18px;background:#0f0c20d0;backdrop-filter:blur(10px);overflow:hidden}
+html body .company-hero .ch-facts>div{padding:16px 22px}html body .company-hero .ch-facts>div+div{border-left:1px solid #ffffff14}}
+@media(min-width:761px){html body .company-hero .ch-tags,html body .company-hero .ch-actions,html body .company-hero .ch-facts{display:none!important}html body .company-hero .company-hero-copy{padding-bottom:0!important}html body .company-hero .company-hero-text{max-width:620px!important}}
+@media(min-width:761px){html body .company-hero .company-hero-media{left:44%!important;right:0!important;width:auto!important}html body .company-hero .company-hero-media img.shot-outside{position:absolute;inset:0;width:100%!important;height:100%!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 32%)!important;mask-image:linear-gradient(90deg,transparent,#000 32%)!important}html body .company-hero .company-hero-text{max-width:560px!important}}
+@keyframes chRise{from{opacity:0;transform:translateY(28px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes chShine{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes chLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+html body .company-hero .company-hero-text h1{animation:chRise .9s cubic-bezier(.2,.7,.2,1) .15s both}
+html body .company-hero .company-hero-text h1 em{display:inline-block;background:linear-gradient(90deg,#b79cff 0%,#b79cff 40%,#fff 50%,#b79cff 60%,#b79cff 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:chRise .9s cubic-bezier(.2,.7,.2,1) .45s both,chShine 4s linear 1.4s infinite}
+html body .company-hero .company-hero-text .lead{position:relative;padding-top:18px;animation:chRise .9s cubic-bezier(.2,.7,.2,1) .8s both}
+html body .company-hero .company-hero-text .lead::before{content:"";position:absolute;left:0;top:0;width:72px;height:2px;background:linear-gradient(90deg,#8b5cf6,transparent);transform-origin:left;animation:chLine .8s ease 1.3s both}
+@media(prefers-reduced-motion:reduce){html body .company-hero .company-hero-text *{animation:none!important}}
+html.page-snap body .company-hero{min-height:0!important;height:calc(100svh - var(--snap-top,0px))!important;max-height:none!important;overflow:hidden}
+
+/* Merged screens: two related sections per screen */
+html.page-snap .co-pair{gap:clamp(18px,3.2vh,40px)!important}
+html.page-snap .co-pair>section+section{border-top:1px solid #ffffff14;padding-top:clamp(18px,3.2vh,40px)!important}
+html.page-snap .co-pair h2{font-size:clamp(30px,4.2vh,46px)!important;margin-bottom:0}
+html.page-snap .co-pair .eyebrow{margin-bottom:8px}
+html.page-snap .co-pair .section-head,html.page-snap .co-pair .wrap>h2{margin-bottom:clamp(12px,2.2vh,24px)!important}
+html.page-snap .co-pair p{line-height:1.55}
+html.page-snap .co-pair .three-col,html.page-snap .co-pair .two-col{margin-top:0!important}
+html.page-snap .co-pair .three-col>*,html.page-snap .co-pair .two-col>*{padding-top:clamp(12px,2vh,22px)!important}
+@media (min-width:900px){
+html.page-snap body main .co-pair h2{font-size:clamp(28px,3.9vh,42px)!important;line-height:1.1!important;margin:0!important}
+html.page-snap body main .co-pair h2 br{display:none}
+html.page-snap body main .co-pair .section-head{margin-bottom:clamp(10px,1.8vh,20px)!important}
+html.page-snap body main .co-pair .two-col{gap:clamp(20px,3vw,60px)!important}
+html.page-snap body main .co-pair .copy p{margin:0 0 8px!important;font-size:15px}
+html.page-snap body main .co-who .company-facts{margin-top:clamp(12px,2vh,24px)!important;padding:0!important}
+html.page-snap body main .co-who .company-facts>div{padding-top:10px!important;display:flex;align-items:baseline;gap:14px}
+html.page-snap body main .co-who .company-facts strong{font-size:clamp(28px,4vh,40px)!important;line-height:1!important}
+html.page-snap body main .co-pair .editorial-card h3{font-size:22px!important;margin:0 0 6px!important}
+html.page-snap body main .co-pair .editorial-card p{margin:0 0 8px!important;font-size:15px}
+html.page-snap body main .co-pair .three-col>*,html.page-snap body main .co-pair .two-col>*{padding-top:clamp(10px,1.6vh,18px)!important}
+html.page-snap body main .co-trust .section-head{align-items:end}
+}
+@media (min-width:900px){
+html.page-snap body main .co-pair .editorial-card .text-link,html.page-snap body main .co-pair .copy .text-link{margin-top:4px!important}
+html.page-snap body main .co-pair .three-col{gap:clamp(16px,2vw,32px)!important}
+}
+@media (min-width:900px) and (max-height:800px){
+html.page-snap body main .co-pair{gap:14px!important;padding-block:10px!important}
+html.page-snap body main .co-pair>section+section{padding-top:14px!important}
+html.page-snap body main .co-pair p{font-size:14px!important;line-height:1.45!important}
+html.page-snap body main .co-pair .editorial-card h3,html.page-snap body main .co-pair h3{font-size:19px!important}
+}
+
+/* Overview P3: photo backdrop, glass figures, image capability tiles */
+@media(min-width:900px){
+html.page-snap body main .co-who {padding-block:clamp(20px,3.5vh,44px)!important;gap:clamp(20px,3.6vh,44px)!important;justify-content:center}
+html.page-snap body main .co-who >section+section{border:0!important;padding-top:0!important}
+html.page-snap body main .co-who #capability .section-head{display:none}
+html.page-snap body main .co-who #overview .company-facts span{font-size:13px!important;color:#ffffffa0!important;letter-spacing:.01em}
+/* image tiles for capabilities */
+html.page-snap body main .co-who #capability .three-col{gap:14px!important}
+html.page-snap body main .co-who #capability .editorial-card{position:relative;overflow:hidden;border:0!important;border-radius:18px;padding:0 24px 20px!important;min-height:clamp(170px,24vh,240px);display:flex!important;flex-direction:column;justify-content:flex-end;isolation:isolate}
+html.page-snap body main .co-who #capability .editorial-card::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--img) center/cover;transition:transform .6s}
+html.page-snap body main .co-who #capability .editorial-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0a081500 10%,#0a0815d9 62%,#0a0815 100%)}
+html.page-snap body main .co-who #capability .editorial-card:nth-child(1){--img:url(assets/site/assembly-lineups.webp)}
+html.page-snap body main .co-who #capability .editorial-card:nth-child(2){--img:url(assets/site/cnc-floor.webp)}
+html.page-snap body main .co-who #capability .editorial-card:nth-child(3){--img:url(assets/site/coating-lab.webp)}
+html.page-snap body main .co-who #capability .editorial-card p{font-size:14px!important;color:#ffffffc0!important;margin:0 0 6px!important}
+html.page-snap body main .co-who #capability .editorial-card h3{font-size:22px!important}
+}
+@media(min-width:900px){
+html.page-snap body main .co-who{position:relative;isolation:isolate}
+html.page-snap body main .co-who::before{content:"";position:absolute;inset:0;z-index:-2;background:url(assets/site/assembly-lineups.webp) center 40%/cover}
+html.page-snap body main .co-who::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0a0815 0%,#0a0815e6 38%,#1a0f3dc0 70%,#0a081580 100%),linear-gradient(0deg,#0a0815 0%,#0a081500 55%)}
+html.page-snap body main .co-who #overview .wrap{display:grid!important;grid-template-columns:1fr 1fr;column-gap:56px;align-items:end}
+html.page-snap body main .co-who #overview h2{font-size:clamp(40px,6vh,64px)!important;line-height:1.02!important}
+html.page-snap body main .co-who #overview .section-head{margin:0 0 14px!important}
+html.page-snap body main .co-who #overview .two-col{grid-column:1;display:block!important}
+html.page-snap body main .co-who #overview .two-col .copy:last-child p{display:none}
+html.page-snap body main .co-who #overview .two-col p{font-size:15.5px!important;color:#ffffffd0}
+html.page-snap body main .co-who #overview .company-facts{grid-column:2;grid-row:1/3;align-self:end;display:grid!important;grid-template-columns:1fr!important;gap:10px!important;margin:0!important}
+html.page-snap body main .co-who #overview .company-facts>div{display:flex!important;align-items:baseline;gap:16px;padding:14px 22px!important;border:1px solid #ffffff22!important;border-radius:16px;background:#ffffff0d;backdrop-filter:blur(14px)}
+html.page-snap body main .co-who #overview .company-facts strong{font-size:clamp(32px,4.6vh,46px)!important;font-weight:300!important;color:#fff!important;min-width:120px}
+html.page-snap body main .co-who #capability .editorial-card::before{filter:saturate(.8)}
+html.page-snap body main .co-who #capability .editorial-card{outline:1px solid #ffffff1a}
+}
+@media(min-width:900px){html.page-snap body main .co-who #capability .editorial-card::after{background:linear-gradient(180deg,#0a081540 0%,#0a0815cc 45%,#0a0815f2 100%)}html.page-snap body main .co-who #capability .editorial-card h3{text-shadow:0 2px 12px #000a}}
+
+/* Quality Q3 (no validity bars) */
+@media(min-width:900px){
+html.page-snap body main #quality{background:radial-gradient(50% 70% at 85% 40%,#7438ff1f,transparent 70%)}
+html.page-snap body main #quality h2{font-size:clamp(40px,6vh,64px)!important;line-height:1.02!important;letter-spacing:-.02em}
+html.page-snap body main #quality .two-col{gap:22px!important}
+html.page-snap body main #quality .editorial-card{position:relative;padding:30px!important;border:1px solid transparent!important;border-radius:20px!important;background:linear-gradient(#120f24,#120f24) padding-box,linear-gradient(135deg,#8b5cf6,#ffffff10 45%,#8b5cf655) border-box!important}
+html.page-snap body main #quality .tag{display:inline-block;width:max-content;font-size:12px!important;letter-spacing:.08em;color:#c4b5fd!important;background:#8b5cf61f;border:1px solid #8b5cf655;border-radius:30px;padding:6px 12px;margin-bottom:14px!important}
+html.page-snap body main #quality .tag::after{content:"  ·  validity";opacity:.6}
+html.page-snap body main #quality .editorial-card h3{font-size:clamp(24px,3.2vh,30px)!important}
+html.page-snap body main #quality .editorial-card .text-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;border:1px solid #ffffff33;border-radius:30px;padding:10px 18px;background:#ffffff0a;text-decoration:none}
+html.page-snap body main #quality .editorial-card .text-link:hover{background:#8b5cf633;border-color:#a78bfa}
+}
+@media(min-width:900px){
+html.page-snap body main #quality{display:flex;flex-direction:column;justify-content:center}
+html.page-snap body main #quality .wrap{display:grid!important;grid-template-columns:.8fr 1.2fr;column-gap:clamp(40px,5vw,90px);align-items:stretch;width:100%}
+html.page-snap body main #quality .section-head{margin:0!important;display:flex!important;align-items:center}
+html.page-snap body main #quality h2{font-size:clamp(46px,7.4vh,84px)!important;line-height:1!important}
+html.page-snap body main #quality h2 em{font-style:normal;background:linear-gradient(90deg,#a78bfa,#ede9fe);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.page-snap body main #quality .two-col{display:grid!important;grid-template-columns:1fr!important;grid-auto-rows:1fr;gap:18px!important;min-height:calc(100svh - var(--snap-top,134px) - 90px)}
+html.page-snap body main #quality .editorial-card{display:flex!important;flex-direction:column;justify-content:center;padding:clamp(24px,4vh,44px) clamp(28px,3vw,44px)!important}
+html.page-snap body main #quality .editorial-card h3{font-size:clamp(26px,3.8vh,36px)!important}
+html.page-snap body main #quality .editorial-card .text-link{align-self:flex-start}
+}
+@media(min-width:900px){
+html.page-snap body main #quality{height:calc(100svh - var(--snap-top,134px))!important;min-height:0!important;padding-block:clamp(18px,3.5vh,40px)!important;box-sizing:border-box!important;overflow:hidden}
+html.page-snap body main #quality .wrap{height:100%}
+html.page-snap body main #quality .two-col{min-height:0!important;height:100%}
+html.page-snap body main #quality .editorial-card{min-height:0!important;padding-block:clamp(16px,3vh,40px)!important}
+html.page-snap body main #quality .editorial-card p:not(.tag){margin:0!important}
+}
+@media(min-width:900px) and (max-height:800px){
+html.page-snap body main .co-who{gap:14px!important;padding-block:12px!important}
+html.page-snap body main .co-who #overview h2{font-size:clamp(30px,5.2vh,44px)!important}
+html.page-snap body main .co-who #overview .section-head{margin-bottom:8px!important}
+html.page-snap body main .co-who #overview .two-col p{font-size:14px!important;line-height:1.45!important;margin-bottom:6px!important}
+html.page-snap body main .co-who #overview .company-facts{gap:8px!important}
+html.page-snap body main .co-who #overview .company-facts>div{padding:8px 18px!important}
+html.page-snap body main .co-who #overview .company-facts strong{font-size:30px!important}
+html.page-snap body main .co-who #capability .editorial-card{min-height:150px!important;padding-bottom:14px!important}
+html.page-snap body main .co-who #capability .editorial-card p{font-size:13px!important}
+html.page-snap body main .co-who #capability .editorial-card h3{font-size:19px!important}
+}
+html.page-snap body main .co-who{overflow:hidden}
+@media(min-width:900px){
+html.page-snap body main #quality .section-head{align-self:center;align-items:flex-start!important;margin-top:-2vh!important}
+html.page-snap body main #quality .section-head>div::before{content:"";display:block;width:clamp(64px,9vh,88px);height:clamp(64px,9vh,88px);margin-bottom:clamp(16px,2.6vh,28px);border-radius:22px;border:1px solid #8b5cf666;background:radial-gradient(circle at 50% 40%,#7438ff40,#120f24 70%) ;box-shadow:0 0 40px #7438ff40,inset 0 0 0 1px #ffffff0d;
+-webkit-mask:none;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c4b5fd' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v5c0 4.5-3 8.3-7 9.5C8 19.3 5 15.5 5 11V6l7-3z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E"),radial-gradient(circle at 50% 40%,#7438ff40,#120f24 70%);background-repeat:no-repeat;background-position:center;background-size:52%,100%}
+}
+@media(min-width:900px){
+html.page-snap body main #quality .section-head{justify-content:center;text-align:center;align-items:center!important;margin-top:0!important}
+html.page-snap body main #quality .section-head>div{display:flex;flex-direction:column;align-items:center}
+html.page-snap body main #quality .section-head>div::before{display:none!important}
+}
+
+/* ABB relationship: A3 cards with faint symbol watermark */
+@media(min-width:900px){
+html.page-snap body main #abb {height:calc(100svh - var(--snap-top,134px))!important;min-height:0!important;box-sizing:border-box;padding-block:clamp(18px,3.5vh,40px)!important;display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:radial-gradient(50% 60% at 15% 30%,#7438ff1c,transparent 70%)}
+html.page-snap body main #abb h2{font-size:clamp(36px,5.6vh,60px)!important;line-height:1.03!important;letter-spacing:-.02em}
+html.page-snap body main #abb h2 br{display:block}
+html.page-snap body main #abb .mom-related{border:0!important;padding:0!important;margin:0!important;background:none!important}
+html.page-snap body main #abb .mom-related .text-link{display:inline-flex;align-items:center;gap:8px;border-radius:30px;padding:12px 22px;background:#7438ff;color:#fff!important;text-decoration:none;border:0}
+html.page-snap body main #abb .mom-related .text-link::after{content:"→"}
+}@media(min-width:900px){
+html.page-snap body main #abb .section-head{display:grid!important;grid-template-columns:1.2fr .8fr;gap:60px;align-items:end;margin-bottom:clamp(18px,3.5vh,36px)!important}
+html.page-snap body main #abb .abb-journey{display:grid!important;grid-template-columns:1fr auto 1fr auto 1fr;gap:0!important;align-items:stretch;border:0!important}
+html.page-snap body main #abb .abb-journey{grid-template-columns:repeat(3,1fr);column-gap:40px!important}
+html.page-snap body main #abb .abb-journey article:nth-child(1){--img:url(assets/automation/plc-io-bank-front.webp)}html.page-snap body main #abb .abb-journey article:nth-child(2){--img:url(assets/automation/dcs-full-navy-studio.webp)}html.page-snap body main #abb .abb-journey article:nth-child(3){--img:url(assets/giridhan/production.png)}
+html.page-snap body main #abb .abb-journey article{position:relative;min-height:clamp(220px,34vh,320px);display:flex!important;flex-direction:column;justify-content:flex-end;padding:22px 24px!important;border:0!important;border-radius:18px;isolation:isolate;outline:1px solid #ffffff1a}
+html.page-snap body main #abb .abb-journey article::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:18px;background:var(--img) center/cover}
+html.page-snap body main #abb .abb-journey article::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:18px;background:linear-gradient(180deg,#0a081530 0%,#0a0815d0 55%,#0a0815f5 100%)}
+html.page-snap body main #abb .abb-journey article:not(:last-child) h3::after{content:"→";position:absolute;right:-31px;top:50%;transform:translateY(-50%)!important;width:22px;height:22px;border-radius:50%;background:#7438ff;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+html.page-snap body main #abb .abb-journey article h3{font-size:clamp(22px,3vh,28px)!important;margin-bottom:6px!important}
+html.page-snap body main #abb .abb-journey article p{color:#ffffffc8!important;margin:0!important}
+html.page-snap body main #abb .mom-related{display:flex!important;justify-content:space-between;align-items:center;margin-top:clamp(18px,3.5vh,34px)!important;padding:18px 26px!important;border-radius:18px!important;border:1px solid transparent!important;border-radius:20px!important;background:linear-gradient(#120f24,#120f24) padding-box,linear-gradient(135deg,#8b5cf6,#ffffff10 45%,#8b5cf655) border-box!important;}
+html.page-snap body main #abb .mom-related p{font-size:17px;color:#ffffffd0;margin:0}
+}@media(min-width:900px){
+html.page-snap body main #abb .abb-journey article::before{background:radial-gradient(70% 60% at 50% 30%,#7438ff38,transparent 70%),linear-gradient(#120f24,#120f24)!important}
+html.page-snap body main #abb .abb-journey article::after{background:none!important;border:1px solid #8b5cf655;border-radius:18px}
+html.page-snap body main #abb .abb-journey article{outline:0!important;justify-content:flex-start!important;padding-top:clamp(24px,4vh,40px)!important}
+html.page-snap body main #abb .abb-journey article h3{margin-top:auto!important}
+html.page-snap body main #abb .abb-journey article>h3::before{content:"";position:absolute;left:24px;top:clamp(24px,4vh,40px);width:clamp(64px,10vh,96px);height:clamp(64px,10vh,96px);background:var(--ic) center/contain no-repeat;filter:drop-shadow(0 0 16px #7438ffaa)}
+html.page-snap body main #abb .abb-journey article:nth-child(1){--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23c4b5fd%27%20stroke-width%3D%271.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%276%27%20y%3D%276%27%20width%3D%2712%27%20height%3D%2712%27%20rx%3D%272%27/%3E%3Crect%20x%3D%279.5%27%20y%3D%279.5%27%20width%3D%275%27%20height%3D%275%27%20rx%3D%27.8%27/%3E%3Cpath%20d%3D%27M9%203v3M12%203v3M15%203v3M9%2018v3M12%2018v3M15%2018v3M3%209h3M3%2012h3M3%2015h3M18%209h3M18%2012h3M18%2015h3%27/%3E%3C/svg%3E")}html.page-snap body main #abb .abb-journey article:nth-child(2){--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23c4b5fd%27%20stroke-width%3D%271.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%279%27%20y%3D%272.5%27%20width%3D%276%27%20height%3D%275%27%20rx%3D%271%27/%3E%3Crect%20x%3D%272.5%27%20y%3D%2716.5%27%20width%3D%276%27%20height%3D%275%27%20rx%3D%271%27/%3E%3Crect%20x%3D%279%27%20y%3D%2716.5%27%20width%3D%276%27%20height%3D%275%27%20rx%3D%271%27/%3E%3Crect%20x%3D%2715.5%27%20y%3D%2716.5%27%20width%3D%276%27%20height%3D%275%27%20rx%3D%271%27/%3E%3Cpath%20d%3D%27M12%207.5v4.5M5.5%2016.5V12h13v4.5M12%2012v4.5%27/%3E%3C/svg%3E")}html.page-snap body main #abb .abb-journey article:nth-child(3){--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23c4b5fd%27%20stroke-width%3D%271.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%272.5%27%20y%3D%274%27%20width%3D%2719%27%20height%3D%2714%27%20rx%3D%272%27/%3E%3Cpath%20d%3D%27M8%2021h8M12%2018v3%27/%3E%3Cpath%20d%3D%27M6%2014l3-3%203%202%205-5%27/%3E%3Ccircle%20cx%3D%2717%27%20cy%3D%278%27%20r%3D%27.6%27%20fill%3D%27%23c4b5fd%27/%3E%3C/svg%3E")}
+}
+@media(min-width:900px){
+html.page-snap body main #abb .abb-journey article{justify-content:flex-end!important;overflow:hidden}
+html.page-snap body main #abb .abb-journey article>h3::before{left:auto!important;right:-6%;top:50%!important;transform:translateY(-58%)!important;width:clamp(180px,30vh,270px)!important;height:clamp(180px,30vh,270px)!important;opacity:.09;filter:none!important;pointer-events:none;z-index:-1}
+html.page-snap body main #abb .abb-journey article:first-child{--ic:url(assets/site/freelance-symbol.svg)}
+html.page-snap body main #abb .abb-journey article:nth-child(2){--ic:url(assets/site/system-800xa-symbol.svg)}
+html.page-snap body main #abb .abb-journey article:nth-child(3){--ic:url(assets/site/mom-metals-symbol.svg)}
+}
+/* ABB journey: the original symbols fill each card behind its copy. */
+html.page-snap body main #abb .abb-journey article:nth-child(1){--ic:url(assets/site/freelance-symbol.svg)}
+html.page-snap body main #abb .abb-journey article:nth-child(2){--ic:url(assets/site/system-800xa-symbol.svg)}
+html.page-snap body main #abb .abb-journey article:nth-child(3){--ic:url(assets/site/mom-metals-symbol.svg)}
+html.page-snap body main #abb .abb-journey article{overflow:hidden;background:#120f24!important;justify-content:flex-end!important}
+html.page-snap body main #abb .abb-journey article::before{background:var(--ic) center/cover no-repeat!important;opacity:.55}
+html.page-snap body main #abb .abb-journey article::after{background:linear-gradient(180deg,#120f2420 0%,#120f2455 42%,#120f24ed 78%,#120f24 100%)!important;border:1px solid #8b5cf655!important;box-sizing:border-box}
+html.page-snap body main #abb .abb-journey article>h3::before{display:none!important}
+html.page-snap body main #abb .abb-journey article h3,html.page-snap body main #abb .abb-journey article p{position:relative;z-index:1;text-shadow:0 1px 8px #120f24}
+@media(max-width:899px){html.page-snap body main #abb .abb-journey article{min-height:220px;padding:24px!important;border-radius:18px;isolation:isolate}}
+
+/* Contact C3: violet panel */
+@media(min-width:900px){
+html.page-snap body main .co-talk{height:calc(100svh - var(--snap-top,134px))!important;min-height:0!important;padding:0!important;overflow:hidden}
+html.page-snap body main #contact {height:100%;display:flex;flex-direction:column;justify-content:center}
+html.page-snap body main #contact h2{font-size:clamp(38px,6vh,66px)!important;line-height:1.03!important;letter-spacing:-.02em}
+html.page-snap body main #contact .ico{}
+html.page-snap body main #contact .two-col .copy:first-child p::before,html.page-snap body main #contact .two-col .copy .text-link::before,html.page-snap body main #contact .two-col .copy p:has(a[href^=tel])::before{content:"";flex:none;width:44px;height:44px;border-radius:12px;background:#8b5cf61f center/22px no-repeat;border:1px solid #8b5cf655}
+html.page-snap body main #contact .two-col .copy:first-child p::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23c4b5fd%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%2021s-7-6.2-7-11.5a7%207%200%200%201%2014%200C19%2014.8%2012%2021%2012%2021z%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%279.5%27%20r%3D%272.5%27/%3E%3C/svg%3E")}
+html.page-snap body main #contact .two-col .copy .text-link::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23c4b5fd%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%275%27%20width%3D%2718%27%20height%3D%2714%27%20rx%3D%272%27/%3E%3Cpath%20d%3D%27M3.5%206.5L12%2013l8.5-6.5%27/%3E%3C/svg%3E")}
+html.page-snap body main #contact .two-col .copy p:has(a[href^=tel])::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23c4b5fd%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%204h4l2%205-2.5%201.5a11%2011%200%200%200%205%205L15%2013l5%202v4a2%202%200%200%201-2%202A16%2016%200%200%201%203%206a2%202%200%200%201%202-2z%27/%3E%3C/svg%3E")}
+html.page-snap body main #contact .two-col .copy:first-child p,html.page-snap body main #contact .two-col .copy .text-link,html.page-snap body main #contact .two-col .copy p:has(a[href^=tel]){display:flex!important;gap:16px;align-items:center;margin:0!important;border:0!important;text-decoration:none;font-size:16px;color:#ffffffd8}
+html.page-snap body main #contact .two-col .copy:first-child p{align-items:flex-start}
+html.page-snap body main #contact .button.primary{padding:14px 26px!important;border-radius:30px!important}
+}@media(min-width:900px){
+html.page-snap body main #contact .wrap{position:relative;border-radius:28px;padding:clamp(34px,6vh,70px) clamp(36px,5vw,80px)!important;overflow:hidden;isolation:isolate;background:linear-gradient(120deg,#3b1d8f 0%,#1d1247 45%,#120f24 100%);border:1px solid #8b5cf666;display:grid!important;grid-template-columns:1.1fr .9fr;column-gap:60px;align-items:center}
+html.page-snap body main #contact .wrap::after{content:"";position:absolute;right:-120px;top:-120px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,#a78bfa55,transparent 70%);z-index:-1}
+html.page-snap body main #contact .section-head{margin:0!important}
+html.page-snap body main #contact .section-head h2{font-size:clamp(40px,6.6vh,72px)!important}
+html.page-snap body main #contact .section-head::after{content:"";display:block}
+html.page-snap body main #contact .two-col{display:flex!important;flex-direction:column;gap:16px!important;padding:26px 28px!important;border-radius:20px;background:#0a081599;backdrop-filter:blur(10px);border:1px solid #ffffff1f}
+html.page-snap body main #contact .two-col .copy{display:flex;flex-direction:column;gap:16px}
+html.page-snap body main #contact .button.primary{align-self:stretch;text-align:center;justify-content:center;margin-top:6px;background:#fff!important;color:#2a1468!important}
+}
+@media(min-width:900px){
+html.page-snap body main #abb .abb-journey article:not(:last-child) h3::after{display:none!important}
+}
+@media(min-width:900px) and (max-height:820px){html.page-snap body main #quality{height:auto!important;overflow:visible!important}html.page-snap body main #quality .wrap,html.page-snap body main #quality .two-col{height:auto!important;min-height:0!important}}

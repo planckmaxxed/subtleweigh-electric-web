@@ -1,0 +1,156 @@
+/* Giridhan case study (desktop): one section per screen; spacing trimmed, picture sizes unchanged */
+@media(min-width:761px) and (min-height:560px){
+html.page-snap body main>section,html.page-snap body main>.snap-screen{padding-block:clamp(12px,2.4vh,30px)!important}
+html.page-snap body main>.snap-screen>section{min-height:0!important;padding-block:0!important}
+html.page-snap body .g-pair{gap:clamp(24px,5vh,64px)!important}
+html.page-snap body main .section-head{margin-bottom:clamp(12px,2.4vh,28px)!important;border:0!important}
+html.page-snap body .g-pair #enquiry{border-radius:18px;width:calc(100% - 112px);max-width:1320px;margin:0 auto!important;padding:3vh 40px!important;box-sizing:border-box}
+html.page-snap body .g-pair #enquiry>.wrap{width:100%!important;max-width:none!important}
+html.page-snap body #connected-record .mom-flow{margin-top:0!important}
+html.page-snap body #operating-record .mom-tabs{margin-bottom:10px!important}
+html.page-snap body #operating-record .mom-screen-copy{margin-bottom:8px!important}
+}
+@media(min-width:761px) and (min-height:560px){
+html.page-snap body .mom-hero .breadcrumbs{display:none}
+html.page-snap body .mom-hero .lead{margin:16px 0!important}
+html.page-snap body #connected-record .mom-flow{padding:22px 32px!important}
+html.page-snap body #connected-record .mom-flow-join{height:26px!important}
+html.page-snap body #connected-record .mom-flow-stem{height:18px!important}
+html.page-snap body #connected-record .mom-flow-platform{margin-top:18px!important;padding:16px!important}
+html.page-snap body .g-pair #outcome .mom-source{margin-block:6px!important}
+html.page-snap body .g-pair{gap:3vh!important}
+}
+
+/* Hero: violet button, framed picture, facts in one glowing strip */
+@media(min-width:761px){html.page-snap body .mom-hero .eyebrow{color:#b99aef!important;letter-spacing:2px}
+html.page-snap body .mom-hero .lead{font-size:18px!important;color:#cfc8dc!important}
+html.page-snap body .mom-hero .text-link{display:inline-flex;padding:12px 22px;border-radius:30px;background:#7438ff;color:#fff!important;border:0!important;text-decoration:none!important}
+html.page-snap body .mom-hero figure img{border-radius:14px!important;border:1px solid #ffffff1f!important;box-shadow:0 30px 80px #7438ff33!important}
+html.page-snap body .mom-hero figcaption{color:#b99aef!important}
+html.page-snap body .mom-hero .mom-project-facts,html.page-snap body .mom-hero .mom-project-facts>div{border:0!important}
+html.page-snap body .mom-hero .mom-project-facts{display:grid!important;grid-template-columns:repeat(4,1fr);gap:0!important;margin-top:4vh!important;border:1px solid #b99aef33!important;border-radius:18px;background:radial-gradient(ellipse at 0% 0%,#7438ff2e,transparent 60%),#100d20;overflow:hidden}
+html.page-snap body .mom-hero .mom-project-facts>div{padding:18px 24px!important}html.page-snap body .mom-hero .mom-project-facts>div+div{border-left:1px solid #ffffff14!important}
+html.page-snap body .mom-hero .mom-project-facts dt{color:#b99aef!important;font-size:12px;letter-spacing:1.4px;text-transform:uppercase}html.page-snap body .mom-hero .mom-project-facts dd{font-size:19px!important;color:#fff;margin:6px 0 0}}
+
+/* Challenge + roles: brighter copy, roles as glass cards */
+@media(min-width:761px){html.page-snap body .g-pair:first-of-type .eyebrow{color:#b99aef!important;letter-spacing:2px}
+html.page-snap body .g-pair:first-of-type .section-copy p,html.page-snap body .g-pair:first-of-type .section-copy{font-size:17px!important;color:#cfc8dc!important;line-height:1.65!important}
+html.page-snap body .g-pair:first-of-type .mom-roles,html.page-snap body .g-pair:first-of-type .mom-roles article{border:0!important}
+html.page-snap body .g-pair:first-of-type .mom-roles h3{font-size:26px!important;color:#fff;margin:8px 0 6px!important}html.page-snap body .g-pair:first-of-type .mom-roles p{font-size:15.5px!important;color:#b9b3c9!important;margin:0}
+html.page-snap body .g-pair:first-of-type .mom-roles{display:grid!important;grid-template-columns:repeat(3,1fr);gap:16px!important}
+html.page-snap body .g-pair:first-of-type .mom-roles article{border:1px solid #ffffff1a!important;border-top:3px solid #7438ff!important;border-radius:16px;background:linear-gradient(160deg,#ffffff0d,#ffffff03);padding:24px!important}}
+
+/* Information flow: source chips, highlighted platform, record card */
+@media(min-width:761px){html.page-snap body #connected-record .eyebrow{color:#b99aef!important;letter-spacing:2px}
+html.page-snap body #connected-record .section-copy{font-size:17px!important;color:#cfc8dc!important}
+html.page-snap body #connected-record .mom-flow figcaption{display:none}
+html.page-snap body #connected-record .mom-flow{border:1px solid #ffffff1a!important;border-radius:20px!important;background:radial-gradient(ellipse at 50% 45%,#7438ff26,transparent 60%),#0e0c1d!important}
+html.page-snap body #connected-record .mom-flow-sources span{border:1px solid #b99aef55!important;border-radius:30px!important;background:#b99aef12!important;color:#e9dcff!important;padding:12px 10px!important}
+html.page-snap body #connected-record .mom-flow-join{border-color:#b99aef88!important}html.page-snap body #connected-record .mom-flow-stem{background:#b99aef!important}
+html.page-snap body #connected-record .mom-flow-platform{border-radius:16px!important;background:linear-gradient(135deg,#7438ff,#4b1fbf)!important;border:0!important;box-shadow:0 14px 40px #7438ff55}
+html.page-snap body #connected-record .mom-flow-platform p{font-size:21px;color:#fff}html.page-snap body #connected-record .mom-flow-platform span{color:#e9dcff}
+html.page-snap body #connected-record .mom-flow-record{border:1px solid #ffffff1f;border-radius:16px;background:#ffffff08;padding:18px!important;max-width:620px;margin:0 auto}
+html.page-snap body #connected-record .mom-flow-record h3{font-size:24px!important}}
+
+/* Operating screens: glass tab cards, framed screenshots (full size) */
+@media(min-width:761px){html.page-snap body #operating-record .eyebrow{color:#b99aef!important;letter-spacing:2px}
+html.page-snap body #operating-record .section-copy{font-size:17px!important;color:#cfc8dc!important}
+html.page-snap body #operating-record .mom-screen figure img{border-radius:14px!important;border:1px solid #ffffff1f!important;box-shadow:0 30px 80px #7438ff33!important}
+html.page-snap body #operating-record .mom-screen figcaption{display:none}
+html.page-snap body #operating-record .mom-screen-copy h3{font-size:24px!important;color:#fff}html.page-snap body #operating-record .mom-screen-copy p{color:#cfc8dc!important}
+html.page-snap body #operating-record .mom-tabs{border:0!important;display:grid!important;grid-template-columns:repeat(4,1fr);gap:12px!important;margin-bottom:18px!important}
+html.page-snap body #operating-record .mom-tabs button{border:1px solid #ffffff14!important;border-radius:14px;padding:14px 18px!important;background:#ffffff05;opacity:.6;transition:opacity .3s,background .3s;text-align:left}
+html.page-snap body #operating-record .mom-tabs button[aria-selected=true]{opacity:1;color:#fff!important;border-color:#b99aef80!important;background:linear-gradient(160deg,#7438ff2e,#ffffff05);box-shadow:0 10px 30px #7438ff22}}
+/* Screen 2: heading aligned to the top of its text, tighter rhythm, content fills the screen */
+@media(min-width:761px) and (min-height:560px){
+html.page-snap body .g-pair:first-of-type{justify-content:space-evenly!important;padding-block:1.4vh!important;gap:0!important}
+html.page-snap body .g-pair:first-of-type .section-head{align-items:start!important;margin-bottom:2vh!important}
+html.page-snap body .g-pair:first-of-type .section-head h2{font-size:clamp(34px,5vh,54px)!important;margin:6px 0 0!important}
+html.page-snap body .g-pair:first-of-type .section-copy p{margin:0 0 10px!important}
+html.page-snap body .g-pair:first-of-type #challenge .section-copy{padding-top:28px}
+html.page-snap body .g-pair:first-of-type #responsibility .section-copy{padding-top:28px}
+html.page-snap body .g-pair:first-of-type .mom-roles article{min-height:clamp(120px,17vh,200px)}
+}
+/* Screens 3 and 4: heading top-aligned with its text, no extra space above */
+@media(min-width:761px) and (min-height:560px){
+html.page-snap body #connected-record,html.page-snap body #operating-record{justify-content:flex-start!important;padding-top:clamp(18px,3vh,36px)!important}
+html.page-snap body #connected-record .section-head,html.page-snap body #operating-record .section-head{align-items:start!important;margin-bottom:2vh!important}
+html.page-snap body #connected-record .section-head h2,html.page-snap body #operating-record .section-head h2{font-size:clamp(34px,5vh,54px)!important;margin:6px 0 0!important}
+html.page-snap body #connected-record .section-copy,html.page-snap body #operating-record .section-copy{padding-top:28px;margin:0!important}
+html.page-snap body #connected-record .mom-flow{flex:1}
+html.page-snap body #connected-record>.wrap{display:flex;flex-direction:column;height:calc(100svh - var(--snap-top,135px) - 40px)}
+html.page-snap body #connected-record .mom-flow{display:flex;flex-direction:column;justify-content:center}
+}
+@media(min-width:761px) and (min-height:560px){
+html.page-snap body #connected-record .mom-flow{display:block!important;justify-content:initial!important;flex:1;padding:clamp(22px,4vh,48px) 40px!important}
+html.page-snap body #connected-record .mom-flow-sources span{padding:clamp(12px,2vh,20px) 10px!important;font-size:clamp(15px,1.9vh,18px)}
+html.page-snap body #connected-record .mom-flow-join{height:clamp(26px,4.4vh,52px)!important}
+html.page-snap body #connected-record .mom-flow-platform{max-width:560px!important;width:100%;margin:0 auto!important;padding:clamp(16px,2.8vh,30px)!important}
+html.page-snap body #connected-record .mom-flow-stem{height:clamp(18px,3.6vh,44px)!important}
+html.page-snap body #connected-record .mom-flow-record{padding:clamp(16px,2.6vh,28px)!important}
+}
+@media(min-width:761px) and (min-height:560px){
+html.page-snap body #connected-record>.wrap{height:auto!important;display:block!important}
+html.page-snap body #connected-record{justify-content:center!important}
+html.page-snap body #connected-record .mom-flow{flex:none!important}
+html.page-snap body #connected-record .mom-flow-join{height:clamp(30px,5.4vh,60px)!important}
+html.page-snap body #connected-record .mom-flow-stem{height:clamp(24px,4.6vh,54px)!important}
+html.page-snap body #connected-record .mom-flow-platform{margin-top:0!important}
+}
+/* Screen 4: screenshot sized to the space left, so the whole screen fits */
+@media(min-width:761px) and (min-height:560px){
+html.page-snap body #operating-record .section-head{margin-bottom:1.4vh!important}
+html.page-snap body #operating-record .section-head h2{font-size:clamp(30px,4.4vh,48px)!important}
+html.page-snap body #operating-record .mom-tabs{margin-bottom:1.2vh!important}
+html.page-snap body #operating-record .mom-tabs button{padding:10px 16px!important}
+html.page-snap body #operating-record .mom-screen-copy{display:flex!important;align-items:baseline;gap:24px;margin:0 0 1.2vh!important}
+html.page-snap body #operating-record .mom-screen-copy h3{font-size:20px!important;margin:0!important;flex:none}
+html.page-snap body #operating-record .mom-screen-copy p{margin:0!important;font-size:15px!important}
+html.page-snap body #operating-record .mom-screen figure{margin:0!important;text-align:center}
+html.page-snap body #operating-record .mom-screen figure img{width:auto!important;max-width:100%!important;height:calc(100svh - var(--snap-top,135px) - 330px)!important;object-fit:contain;display:block;margin:0 auto}
+html.page-snap body #operating-record .mom-image-button>span{display:none}
+}
+@media(min-width:761px) and (min-height:560px){html.page-snap body #operating-record .mom-image-button{border:0!important;background:none!important;padding:0!important;width:100%;display:block}}
+/* Screen 4: larger screenshot - heading and tabs share one row, description beside the tabs */
+@media(min-width:761px) and (min-height:560px){
+html.page-snap body #operating-record{padding-top:12px!important;padding-bottom:8px!important}
+html.page-snap body #operating-record .section-head{margin-bottom:10px!important}
+html.page-snap body #operating-record .section-head .section-copy{display:none}
+html.page-snap body #operating-record .section-head h2{font-size:clamp(28px,3.8vh,42px)!important}
+html.page-snap body #operating-record .section-head h2 br{display:none}
+html.page-snap body #operating-record .mom-screen-copy{display:none!important}
+html.page-snap body #operating-record .mom-tabs{margin-bottom:10px!important}
+html.page-snap body #operating-record .mom-screen figure img{height:calc(100svh - var(--snap-top,135px) - 200px)!important}
+}
+@media(min-width:761px) and (min-height:560px){html.page-snap body #operating-record .section-head h2 br{display:inline!important;content:"";}html.page-snap body #operating-record .section-head h2 br::after{content:" "}html.page-snap body #operating-record .section-head h2{word-spacing:0}}
+/* Last screen: outcomes as numbered glass cards, source + ABB link on one line, violet closing card aligned to the same width */
+@media(min-width:761px) and (min-height:560px){
+html.page-snap body .g-pair:last-of-type{justify-content:space-evenly!important;gap:0!important;padding-block:1.6vh!important}
+html.page-snap body #outcome .eyebrow,html.page-snap body .g-pair #enquiry .eyebrow{color:#b99aef!important;letter-spacing:2px}
+html.page-snap body #outcome .section-head{align-items:start!important;margin-bottom:2.4vh!important}
+html.page-snap body #outcome .section-head h2{font-size:clamp(32px,4.6vh,50px)!important;margin:6px 0 0!important}
+html.page-snap body #outcome .section-copy{padding-top:28px;font-size:17px!important;color:#cfc8dc!important}
+html.page-snap body #outcome .mom-outcomes{display:grid!important;grid-template-columns:repeat(3,1fr);gap:16px!important;border:0!important;counter-reset:o}
+html.page-snap body #outcome .mom-outcomes article{counter-increment:o;border:1px solid #ffffff1a!important;border-top:3px solid #7438ff!important;border-radius:16px;background:linear-gradient(160deg,#ffffff0d,#ffffff03);padding:clamp(18px,2.8vh,30px) 24px!important;min-height:clamp(140px,18vh,210px)}
+html.page-snap body #outcome .mom-outcomes article::before{content:counter(o,decimal-leading-zero);display:block;font-size:clamp(24px,3.4vh,34px);font-weight:300;color:#b99aef66;margin-bottom:6px}
+html.page-snap body #outcome .mom-outcomes h3{font-size:clamp(19px,2.5vh,24px)!important;color:#fff;margin:0 0 6px!important}
+html.page-snap body #outcome .mom-outcomes p{font-size:15px!important;color:#b9b3c9!important;line-height:1.55;margin:0}
+html.page-snap body #outcome .mom-source{display:inline-block;margin:2vh 22px 0 0!important;font-size:13px;color:#8d84a0;border:0!important}
+html.page-snap body #outcome .text-link{color:#cbb1ef!important}
+html.page-snap body #outcome>.wrap,html.page-snap body .g-pair #enquiry{width:calc(100% - 112px)!important;max-width:1320px!important;margin-inline:auto!important;box-sizing:border-box}
+html.page-snap body .g-pair #enquiry{border-radius:18px;border:1px solid #b99aef33;background:radial-gradient(600px 260px at 0% 0%,#7438ff45,transparent 70%),linear-gradient(120deg,#130f26,#1d1240)!important;padding:clamp(20px,3.4vh,40px) 40px!important}
+html.page-snap body .g-pair #enquiry h2{font-size:clamp(28px,4.2vh,46px)!important;margin:4px 0 8px!important}
+html.page-snap body .g-pair #enquiry .button{padding:14px 26px!important;border-radius:30px}
+}
+/* flow diagram: connector lines stop at the box edges instead of running into the boxes */
+@media(min-width:761px){
+html.page-snap body #connected-record .mom-flow-platform,html.page-snap body #connected-record .mom-flow-record{position:relative;z-index:2}
+html.page-snap body #connected-record .mom-flow-join{margin-bottom:0!important}
+html.page-snap body #connected-record .mom-flow-join::after{height:calc(100% + 0px)!important;bottom:auto!important}
+}
+@media(min-width:761px){
+html.page-snap body #connected-record .mom-flow-platform{margin-top:clamp(22px,3.4vh,36px)!important;overflow:visible}
+html.page-snap body #connected-record .mom-flow-platform::before{content:"";position:absolute;left:50%;bottom:100%;width:1px;height:clamp(22px,3.4vh,36px);background:#b99aef}
+}
+
+html.page-snap body .g-pair:first-of-type .mom-roles article,html.page-snap body #outcome .mom-outcomes article{border:1px solid transparent!important;border-top:1px solid transparent!important;border-radius:18px!important;background:linear-gradient(#120f24,#120f24) padding-box,linear-gradient(135deg,#8b5cf6,#ffffff10 45%,#8b5cf655) border-box!important}

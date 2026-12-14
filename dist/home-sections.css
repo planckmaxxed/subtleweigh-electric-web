@@ -1,0 +1,234 @@
+/* Home page: one section per screen on desktop. The wheel/keys move one section at a time (home-sections.js);
+   spacing and picture heights adapt so each section fits. Text is unchanged. Phones scroll normally. */
+@media (min-width:761px) and (min-height:560px){
+ html:has(.home-page){scroll-snap-type:none}
+.home-page main>section{min-height:calc(100svh - var(--site-header,80px));display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;scroll-snap-stop:normal}
+.home-page main>section.home-hero{justify-content:center}
+.home-page .home-hero .hero-content{padding-top:0;padding-bottom:0}
+html:has(.home-page){scroll-padding-top:var(--site-header,80px)}
+.home-page .global-footer{scroll-snap-align:end}
+}
+.snap-dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:14px}
+.snap-dots button{position:relative;width:10px;height:10px;padding:0;border-radius:50%;border:1px solid #ffffff66;background:transparent;cursor:pointer;transition:.25s}
+.snap-dots button.on{background:#b99aef;border-color:#b99aef;transform:scale(1.35);box-shadow:0 0 10px #b99aef}
+.snap-dots span{position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;font:500 12px Manrope,Arial;color:#fff;background:#11111fe6;border:1px solid #ffffff26;padding:4px 10px;border-radius:30px;opacity:0;pointer-events:none;transition:.2s}
+.snap-dots button:hover span,.snap-dots button.on span{opacity:1}
+.snap-dots button.on span{opacity:.0}.snap-dots:hover button.on span{opacity:1}
+@media(max-width:760px){.snap-dots{display:none}}
+
+/* Home page: make every section fit one screen on desktop (text unchanged; only spacing and picture heights adapt) */
+@media (min-width:761px) and (min-height:560px){
+ .home-page{--fit-h:calc(100svh - var(--site-header,80px))}
+ .home-page main>section:not(.home-hero){padding-top:clamp(18px,3.2svh,44px)!important;padding-bottom:clamp(18px,3.2svh,44px)!important;margin-top:0!important;margin-bottom:0!important}
+ .home-page main>section .section-head,.home-page main>section .section-heading{margin-bottom:clamp(12px,2.2svh,30px)!important}
+ .home-page main>section h2{font-size:clamp(30px,min(4.2vw,6.4svh),58px)!important}
+ /* Solutions: the system picture shrinks to the space left by the text */
+ .home-page .solution-stage{height:max(170px,calc(var(--fit-h) - 520px))!important;aspect-ratio:auto!important}
+ .home-page .solution-stage{width:100%!important;max-width:none!important}
+ .home-page .solution-stage img{inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 40%!important;transform:none!important}
+ .home-page .solution-light-controls{margin-top:clamp(8px,1.4svh,18px)!important}
+ .home-page .solution-grid{margin-top:clamp(10px,1.8svh,24px)!important;padding-top:clamp(10px,1.6svh,20px)!important}
+ .home-page .solution-role h3{font-size:clamp(22px,3.4svh,30px)!important;margin:4px 0 6px!important}
+ .home-page .solution-role p{margin-bottom:6px!important;line-height:1.55!important}
+ .home-page .solution-role .product-links{margin:8px 0!important}
+ /* Kolkata works: gallery height follows the screen */
+ .home-page .manufacturing-showcase .manufacturing-tabs{margin-bottom:clamp(10px,2svh,26px)!important}
+ .home-page .manufacturing-showcase .photo-gallery-frame{height:max(220px,calc(var(--fit-h) - 400px))!important;aspect-ratio:auto!important}
+ .home-page .manufacturing-showcase .manufacturing-followup{margin-top:clamp(8px,1.6svh,20px)!important}
+ /* Busbar engineering: photo and principles share the screen */
+ .home-page .busbar-feature .busbar-feature-photo .photo-gallery-frame{height:max(240px,calc(var(--fit-h) - 300px))!important;aspect-ratio:auto!important}
+ .home-page .busbar-feature .busbar-principles{margin-top:clamp(14px,2.4svh,34px)!important}
+ .home-page .busbar-feature .busbar-principles h3{margin:6px 0!important}
+ .home-page .photo-gallery-frame img{height:100%!important;object-fit:cover}
+}
+
+/* Shorter laptop screens: tighter type and spacing so the text columns also fit */
+@media (min-width:761px) and (min-height:560px) and (max-height:820px){
+ .home-page main>section h2{font-size:clamp(28px,5.4svh,44px)!important;line-height:1.05!important}
+ .home-page main>section p{line-height:1.5!important}
+ .home-page .solution-stage{height:max(150px,calc(var(--fit-h) - 470px))!important}
+ .home-page .manufacturing-description{font-size:13.5px!important}
+ .home-page .manufacturing-description h3{font-size:22px!important;margin:8px 0!important}
+ .home-page .manufacturing-description p{font-size:13.5px!important}
+ .home-page .manufacturing-data{margin:0!important}
+ .home-page .manufacturing-data strong,.home-page .manufacturing-data b{font-size:clamp(34px,7svh,56px)!important}
+ .home-page .busbar-feature-copy p{font-size:14px!important;margin-bottom:8px!important}
+ .home-page .busbar-feature-copy h2{margin-bottom:10px!important}
+ .home-page .busbar-feature .busbar-feature-photo .photo-gallery-frame{height:max(220px,calc(var(--fit-h) - 280px))!important}
+ .home-page .busbar-principles p{font-size:13px!important;line-height:1.45!important}
+ .home-page .busbar-principles h3{font-size:19px!important}
+}
+/* Solutions columns: remove the fixed minimum heights and tighten spacing so the three columns fit under the picture */
+@media (min-width:761px) and (min-height:560px){
+ .home-page .solution-grid article>p:not(.solution-role){min-height:0!important;line-height:1.6!important}
+ .home-page .solution-grid ul{min-height:0!important;margin:clamp(8px,1.6svh,18px) 0!important;line-height:1.7!important}
+ .home-page .solution-grid h3{margin-bottom:clamp(6px,1.2svh,14px)!important}
+ .home-page .solution-role{margin-bottom:6px!important}
+}
+/* Solutions becomes two screens: (1) heading + interactive picture, (2) the three discipline columns */
+@media (min-width:761px) and (min-height:560px){
+ .home-page main>section.solutions{justify-content:flex-start}
+ .home-page .solutions .solution-stage{height:var(--solution-stage-h,320px)!important}
+ .home-page .solutions .solution-grid{margin-top:clamp(8px,1.4svh,16px)!important;padding-top:clamp(8px,1.4svh,16px)!important}
+}
+@media (min-width:761px) and (min-height:560px){
+ .home-page .solutions .solution-interaction{height:calc(var(--solution-stage-h,320px) + 54px)!important;flex:none}
+}
+@media (min-width:761px) and (min-height:560px){
+ .home-page main>section.solutions{display:flex!important;grid-template-rows:none!important;height:auto!important;max-height:none!important}
+}
+@media (min-width:761px) and (min-height:560px) and (max-height:660px){
+ .home-page .manufacturing-showcase .photo-gallery-frame{height:max(200px,calc(var(--fit-h) - 415px))!important}
+ .home-page .busbar-feature .busbar-feature-photo .photo-gallery-frame{height:max(200px,calc(var(--fit-h) - 295px))!important}
+}
+
+/* Solutions on one screen: compact columns on shorter screens */
+@media (min-width:761px) and (min-height:560px) and (max-height:820px){
+ .home-page .solution-grid h3{font-size:22px!important}
+ .home-page .solution-grid article>p:not(.solution-role){font-size:13.5px!important;line-height:1.45!important}
+ .home-page .solution-grid ul{font-size:12.5px!important;line-height:1.55!important}
+ .home-page .solution-grid .text-link{font-size:13px!important}
+}
+
+/* Solutions: tighter columns so the picture gets more height */
+@media (min-width:761px) and (min-height:560px){
+ .home-page .solutions .section-heading{margin-bottom:clamp(6px,1.2svh,14px)!important}
+ .home-page .solution-grid{gap:28px!important}
+ .home-page .solution-grid article>p:not(.solution-role){min-height:0!important;margin-bottom:0!important}
+ .home-page .solution-grid ul{margin:clamp(6px,1.2svh,12px) 0!important}
+ .home-page .solution-grid .product-links{min-height:0!important;margin:clamp(6px,1.2svh,12px) 0!important}
+ .home-page .solution-grid .sub-link{margin-top:6px!important}
+ .home-page .solution-light-controls{margin-top:6px!important}
+}
+/* Solutions: heading on one line, smaller column text, so the picture can be larger */
+@media (min-width:761px) and (min-height:560px){
+ .home-page .solutions .section-heading h2{font-size:clamp(28px,min(3.2vw,5.4svh),48px)!important;line-height:1.1!important;white-space:nowrap}
+ .home-page .solutions .section-heading h2 br{display:none}
+ .home-page .solution-grid .solution-role{font-size:10.5px!important;margin-bottom:4px!important}
+ .home-page .solution-grid h3{font-size:clamp(19px,2.6svh,24px)!important;margin-bottom:6px!important}
+ .home-page .solution-grid article>p:not(.solution-role){font-size:13px!important;line-height:1.5!important}
+ .home-page .solution-grid ul{font-size:12px!important;line-height:1.55!important}
+ .home-page .solution-grid .text-link,.home-page .solution-grid .sub-link{font-size:12.5px!important}
+ .home-page .solution-grid .product-links a{font-size:12px!important;padding:3px 11px!important}
+}
+/* Solutions: lighting buttons sit over the bottom of the picture, giving the picture more height */
+@media (min-width:761px) and (min-height:560px){
+ .home-page .solutions .solution-interaction{position:relative;height:var(--solution-stage-h,320px)!important;display:block!important}
+ .home-page .solutions .solution-light-controls{position:absolute;left:50%;bottom:clamp(10px,2svh,22px);transform:translateX(-50%);width:min(820px,70%);margin:0!important;gap:14px!important;z-index:2}
+ .home-page .solutions .solution-light-controls button{min-height:0!important;padding:8px 10px!important;font-size:13px!important;background:#0b0a14d9!important;border:1px solid #ffffff1f!important;border-radius:8px!important;color:#f1ecf8!important;backdrop-filter:blur(4px)}
+ .home-page .solutions .solution-light-controls button:hover,.home-page .solutions .solution-light-controls button[aria-pressed=true]{background:#ffffff40!important;border-color:#ffffff59!important}
+ .home-page .solution-stage img{object-position:50% 45%!important}
+}
+
+/* Solutions: more room for the picture (tighter heading and columns) */
+@media (min-width:761px) and (min-height:560px){
+ .home-page main>section.solutions{padding-top:clamp(10px,1.8svh,24px)!important;padding-bottom:clamp(10px,1.8svh,24px)!important}
+ .home-page .solutions .section-heading .eyebrow{margin-bottom:2px!important}
+ .home-page .solutions .section-heading h2{font-size:clamp(26px,min(2.8vw,4.6svh),42px)!important}
+ .home-page .solutions .solution-grid{margin-top:clamp(6px,1svh,12px)!important;padding-top:clamp(6px,1svh,12px)!important;gap:24px!important}
+ .home-page .solution-grid h3{font-size:clamp(17px,2.3svh,22px)!important;margin-bottom:4px!important}
+ .home-page .solution-grid article>p:not(.solution-role){font-size:12.5px!important;line-height:1.45!important}
+ .home-page .solution-grid ul{font-size:11.5px!important;line-height:1.5!important;margin:6px 0!important}
+ .home-page .solution-grid .product-links{margin:6px 0!important}
+ .home-page .solution-grid .sub-link{margin-top:2px!important}
+}
+/* Solutions picture: wider (edge to edge), scene shown larger, and dimmed while the cursor is on the picture.
+   The lighting buttons still light their part of the scene. */
+@media (min-width:761px) and (min-height:560px){
+ .home-page .solutions .solution-stage{width:var(--doc-w,100vw)!important;max-width:none!important;margin:0 0 0 var(--stage-shift,0px)!important}
+ .home-page .solutions .solution-interaction{overflow:visible}
+ .home-page .solution-stage img{transform:scale(1.03)!important;transform-origin:50% 45%!important;transition:opacity .22s ease,filter .35s ease!important}
+ .home-page .solution-stage:hover img[data-light-image="all"],.home-page .solution-stage.is-dimmed img[data-light-image="all"]{filter:brightness(.42) contrast(1.4) saturate(1.5)}
+}
+/* Our clients: larger logo cards so the section fills its screen */
+@media (min-width:761px) and (min-height:560px){
+ .home-page .home-clients .client-carousel{padding:clamp(24px,5svh,56px) 0!important}
+ .home-page .home-clients .client-card{width:clamp(190px,15vw,250px)!important;gap:16px!important}
+ .home-page .home-clients .client-card .logo{width:100%!important;height:clamp(120px,16svh,160px)!important;padding:clamp(16px,2.4svh,24px)!important;border-radius:12px!important}
+ .home-page .home-clients .client-card span{font-size:14px!important}
+ .home-page .home-clients .client-track{gap:26px!important}
+ .home-page .home-clients .client-directory-link{margin-top:clamp(16px,3svh,30px)!important}
+}
+/* Kolkata works gallery: no Play/Pause button; ‹ › arrows on the photo instead */
+.home-page .manufacturing-showcase .photo-playback{display:none!important}
+.home-page .manufacturing-showcase .photo-gallery-frame{position:relative}
+.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff4d;background:#0b0a14b3;color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(4px);transition:background .18s,border-color .18s}
+.gallery-arrow:hover{background:#b99aef33;border-color:#b99aef}
+.gallery-arrow:focus-visible{outline:2px solid #cbb1ef;outline-offset:3px}
+.gallery-arrow-prev{left:14px}.gallery-arrow-next{right:14px}
+@media(max-width:760px){.gallery-arrow{width:36px;height:36px}}
+/* Kolkata works gallery: photo only (no caption, dots, counter or button over the image) */
+.home-page .manufacturing-showcase .photo-gallery-caption,.home-page .manufacturing-showcase .photo-dots,.home-page .manufacturing-showcase .photo-count,.home-page .manufacturing-showcase .photo-playback{display:none!important}
+.home-page .manufacturing-showcase .photo-gallery-overlay{background:none!important}
+/* Busbar gallery: same as Kolkata works (photo only, arrows) */
+.home-page .busbar-feature .photo-gallery-caption,.home-page .busbar-feature .photo-dots,.home-page .busbar-feature .photo-count,.home-page .busbar-feature .photo-playback{display:none!important}
+.home-page .busbar-feature .photo-gallery-overlay{background:none!important}
+.home-page .busbar-feature .photo-gallery-frame{position:relative}
+/* Our clients: three key figures under the logo strip */
+.client-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:clamp(18px,3.4svh,40px) 0 0;padding:0}
+.client-stats div{text-align:center;padding:0 12px}
+.client-stats div+div{border-left:1px solid #ffffff14}
+.client-stats dd{order:-1;margin:0;font-size:clamp(34px,min(4vw,6svh),56px);font-weight:400;letter-spacing:-1.5px;line-height:1.05;color:#fff}
+.client-stats div{display:flex;flex-direction:column;gap:6px}
+.client-stats dt{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:#b99aef}
+@media(max-width:760px){.client-stats{grid-template-columns:1fr;gap:22px}.client-stats div+div{border-left:0}}
+/* Solutions columns: larger, clearer text */
+@media (min-width:761px) and (min-height:560px){
+ .home-page .solution-grid .solution-role{font-size:12px!important;letter-spacing:1.6px!important;color:#c9adf5!important}
+ .home-page .solution-grid h3{font-size:clamp(22px,3.1svh,30px)!important;color:#fff!important}
+ .home-page .solution-grid article>p:not(.solution-role){font-size:clamp(14px,1.9svh,16px)!important;line-height:1.55!important;color:#ddd6e8!important}
+ .home-page .solution-grid ul{font-size:clamp(13px,1.75svh,15px)!important;line-height:1.6!important;color:#e6e0ef!important}
+ .home-page .solution-grid ul a{color:inherit!important}
+ .home-page .solution-grid .text-link,.home-page .solution-grid .sub-link{font-size:14px!important;color:#f1ecf8!important}
+ .home-page .solution-grid .product-links a{font-size:13px!important;padding:4px 13px!important;color:#fff!important}
+}
+@media (min-width:761px) and (min-height:560px){
+ .home-page .solution-grid article{display:flex!important;flex-direction:column}
+ .home-page .solution-grid article>.text-link{margin:8px 0 0!important;align-self:flex-start!important;justify-self:start!important}
+ .home-page .solution-grid article>.sub-link{align-self:flex-start!important}
+}
+/* Solutions: keep the larger, clearer text but give the picture back its height (tighter line spacing and gaps) */
+@media (min-width:761px) and (min-height:560px){
+ .home-page .solutions .solution-grid{margin-top:2px!important;padding-top:4px!important;gap:24px!important}
+ .home-page .solution-grid article::before{margin-bottom:6px!important}
+ .home-page .solution-grid .solution-role{margin-bottom:2px!important}
+ .home-page .solution-grid h3{font-size:clamp(20px,2.7svh,26px)!important;margin:0 0 2px!important;line-height:1.15!important}
+ .home-page .solution-grid article>p:not(.solution-role){font-size:clamp(14px,1.8svh,15.5px)!important;line-height:1.4!important}
+ .home-page .solution-grid ul{font-size:clamp(13px,1.65svh,14.5px)!important;line-height:1.4!important;margin:4px 0!important}
+ .home-page .solution-grid .product-links{margin:4px 0!important}
+ .home-page .solution-grid article>.text-link{margin-top:4px!important}
+ .home-page .solution-grid .sub-link{margin-top:2px!important}
+}
+@media (min-width:761px) and (min-height:560px){
+ .home-page main>section.solutions{padding-top:clamp(8px,1.2svh,16px)!important;padding-bottom:clamp(8px,1.2svh,16px)!important}
+ .home-page .solutions .section-heading{margin-bottom:4px!important}
+ .home-page .solutions .section-heading .eyebrow{font-size:11px!important;margin:0 0 2px!important}
+ .home-page .solutions .section-heading h2{font-size:clamp(24px,min(2.5vw,4.1svh),38px)!important;line-height:1.05!important;margin:0!important}
+ .home-page .solution-grid article>p:not(.solution-role){font-size:clamp(13.5px,1.7svh,15px)!important}
+ .home-page .solution-grid ul{font-size:clamp(12.5px,1.55svh,14px)!important}
+ .home-page .solution-grid h3{font-size:clamp(19px,2.5svh,24px)!important}
+}
+/* Solutions picture: show the back row of panels (less crop at the top, no top fade) */
+@media (min-width:761px) and (min-height:560px){
+ .home-page .solution-stage img{object-position:50% 36%!important;transform:none!important}
+ .home-page .solutions .solution-stage{-webkit-mask-image:linear-gradient(0deg,transparent,#000 16%)!important;mask-image:linear-gradient(0deg,transparent,#000 16%)!important}
+}
+/* Closing enquiry: icon cards */
+.enquiry-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+.enquiry-card{display:flex;flex-direction:column;gap:10px;padding:26px 24px 22px;border-radius:14px;background:linear-gradient(180deg,#151229,#0d0b1c);border:1px solid #ffffff14;color:#fff;text-decoration:none;transition:transform .25s,border-color .25s,box-shadow .25s}
+.enquiry-card:hover,.enquiry-card:focus-visible{transform:translateY(-4px);border-color:#b99aef80;box-shadow:0 18px 40px #0008}
+.enquiry-card:focus-visible{outline:2px solid #cbb1ef;outline-offset:3px}
+.enquiry-card-icon{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:#b99aef1a;border:1px solid #b99aef33;margin-bottom:8px}
+.enquiry-card b{font-weight:500;font-size:22px}
+.enquiry-card small{color:#b9b3c9;font-size:14px;line-height:1.6;flex:1}
+.enquiry-card-go{display:flex;align-items:center;gap:8px;color:#cbb1ef;font-size:13.5px;margin-top:10px}
+.enquiry-card-go svg{transition:transform .25s}.enquiry-card:hover .enquiry-card-go svg{transform:translateX(4px)}
+.enquiry-cards~p{margin-top:28px!important}
+@media(max-width:1000px){.enquiry-cards{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.enquiry-cards{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.enquiry-card,.enquiry-card-go svg{transition:none}.enquiry-card:hover{transform:none}}
+
+@media(min-width:900px){#solutions .section-heading{display:flex!important;align-items:center;gap:28px}#solutions .section-heading .eyebrow{margin:0!important;padding-right:28px;border-right:1px solid #8b5cf6;color:#b79cff!important;letter-spacing:.2em;line-height:1.5}#solutions .section-heading h2{margin:0!important}}
+
+@media(min-width:761px){.home-page .solutions .solution-light-controls{bottom:0!important}.home-page .solutions .solution-light-controls button{backdrop-filter:none!important;text-shadow:0 2px 12px #000}.home-page .solutions .solution-light-controls{gap:14px!important}.home-page .solutions .solution-light-controls button{background:#ffffff0d!important;border:1px solid #ffffff26!important;border-radius:30px!important;font-size:15px!important;padding:10px!important}.home-page .solutions .solution-light-controls button[aria-pressed=true],.home-page .solutions .solution-light-controls button:hover{background:#8b5cf633!important;border-color:#a78bfa!important}}
+@media(min-width:761px){.home-page .solutions .solution-stage{height:calc(var(--solution-stage-h,320px) + 420px)!important;-webkit-mask-image:linear-gradient(0deg,transparent 0,#00000040 70px,#00000080 150px,#000000bf 230px,#000 320px)!important;mask-image:linear-gradient(0deg,transparent 0,#00000040 70px,#00000080 150px,#000000bf 230px,#000 320px)!important;position:relative;z-index:0}.home-page .solutions .solution-stage img{object-position:50% calc((var(--solution-stage-h,320px) - var(--doc-w,100vw) * .8159) * .36)!important}.home-page .solutions .solution-light-controls{bottom:-30px!important;z-index:3}.home-page .solutions .solution-grid{margin-top:34px!important;position:relative;z-index:2}}

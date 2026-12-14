@@ -62,6 +62,13 @@ The page generator uses only Python's standard library. `check-site.py` checks H
 | Gallery controls and playback | `dist/photo-gallery.js`, `dist/gallery-playback.js` |
 | Weighing, ArTu K and Giridhan interactions | `dist/weighing.js`, `dist/artuk.js`, `dist/giridhan.js` |
 | Images, local fonts, PDF/PPTX downloads | `dist/assets/` |
+| Direct menu links, page bars, company hero, client strip, download links (applied after generation) | `tools/site_updates.py` |
+| Page bars, company hero, client strip, download symbols | `dist/section-nav.*`, `dist/company-hero.*`, `dist/client-marquee.*`, `dist/download-icons.css` |
+| Home page one-section-per-screen scrolling and side dots (desktop) | `dist/home-sections.css`, `dist/home-sections.js` |
+| Careers page (created by the update step) | `tools/site_updates.py`, `dist/careers.css`, `dist/careers.js` (apply form → email draft) |
+| Power overview opening picture | `dist/power-hero.css` |
+| Section divider clean-up (all pages) | `dist/site-polish.css` |
+| Contact page Hairline figure (MIT, local copy in `dist/vendor/hairline/`) | `dist/hairline.css`, `dist/hairline-figures.js` |
 
 Edit page sources rather than generated `dist/*.html`, because the next build replaces those files. CSS and JavaScript in `dist/` are edited directly. Keep the source templates even where they contain older intermediate markup: the generator transforms them into the current pages.
 
