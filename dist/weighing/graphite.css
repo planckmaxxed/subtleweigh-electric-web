@@ -28,11 +28,6 @@ html:not(.light) body.weighing-page {
     color: var(--ink);
     border-color: var(--rule);
   }
-  & :is(.sw-review, .sw-sheet) {
-    --active: var(--ink);
-    --muted: var(--titanium);
-    --surface: #101729;
-  }
   & .sw-header :is(.sw-category, .sw-tool, .sw-contact, .global-brand),
   & .route-nav .about-tab[aria-current="page"] { color: var(--ink); }
   & .sw-header .sw-contact { border-color: #717c8c; background: transparent; }

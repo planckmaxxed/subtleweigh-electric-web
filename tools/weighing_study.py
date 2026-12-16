@@ -7,6 +7,7 @@ def logo_masks():
     source = ElementTree.parse(SOURCE)
     layers = [path for path in source.iter('{http://www.w3.org/2000/svg}path') if path.get('fill')]
     curve, legs, peak = (path.get('d') for path in (layers[0], layers[1], layers[-1]))
+    # Overlap the two W masks slightly to avoid a hairline at large display sizes.
     return f'''<svg width="0" height="0" aria-hidden="true" style="position:absolute">
  <defs stroke="none">
    <path id="sw-curve" d="{curve}"/>
@@ -15,7 +16,7 @@ def logo_masks():
    <clipPath id="sw-crossbar"><path d="M0 164H110Q112 211 186 228L363 248H576V448H360L215 391H0Z"/></clipPath>
    <clipPath id="sw-outer"><path d="M0 0H215V319H370V0H576V680H0Z"/></clipPath>
    <clipPath id="sw-bridge"><path d="M0 163H123Q133 200 204 221L363 248H576V448H360L215 391H0Z"/></clipPath>
-   <clipPath id="sw-lower"><path d="M222 319H367L367 404H222Z"/></clipPath>
+   <clipPath id="sw-lower"><path d="M222 317H367L367 404H222Z"/></clipPath>
    <clipPath id="sw-center"><path d="M212 110H376V319H212Z"/></clipPath>
    <mask id="sw-official-s" maskUnits="userSpaceOnUse" x="96" y="70" width="592" height="680">
      <g transform="translate(104 78)" stroke-width="30" stroke-linejoin="round">

@@ -49,8 +49,6 @@ html[data-page="careers"] .sw-header .sw-bar {width:100%;max-width:1640px}
   html[data-page="careers"] .sw-header .sw-categories {gap:9px}
   html[data-page="careers"] .sw-header .sw-category {font-size:12px}
   html[data-page="careers"] .sw-bar .global-brand {font-size:20px;gap:6px}
-  .sw-review .sw-browse {width:38px}
-  .sw-review .sw-browse svg {display:none}
 }
 @media(min-width:1211px) and (max-width:1520px) {
   html[data-page="careers"] .sw-header .sw-bar {gap:14px;padding-inline:16px}
@@ -58,8 +56,6 @@ html[data-page="careers"] .sw-header .sw-bar {width:100%;max-width:1640px}
   html[data-page="careers"] .sw-header .sw-category {font-size:14px}
 }
 @media(min-width:1211px) and (max-width:1300px) {
-  .sw-review .sw-run {display:none}
-  .sw-review .sw-browse {border-right:0}
   html[data-page="careers"] .sw-tools {gap:2px}
 }
 @media(min-width:1301px) {

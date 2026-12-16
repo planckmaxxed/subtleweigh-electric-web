@@ -24,7 +24,7 @@ html[data-page] body, html[data-page] {
   color:var(--sw-ink)!important; background-color:var(--sw-bg)!important;
 }
 html[data-page] body :is(a,button,details,summary,dialog,select,input:not([type=radio]),textarea,fieldset,article,
-  .sw-panel,.sw-pane,.sw-card,.card,.photo-gallery,.product-select,.studio-tooltip,.tag,.badge,.filter,.pill,.actions,.sw-review),
+  .sw-panel,.sw-pane,.sw-card,.card,.photo-gallery,.product-select,.studio-tooltip,.tag,.badge,.filter,.pill,.actions),
 html[data-page] body .sw-tool::after {border-radius:0!important}
 html[data-page] body :focus-visible {outline:2px solid var(--sw-signal)!important; outline-offset:3px}
 html[data-page] .sw-header, html[data-page] .sw-panel, html[data-page] .sw-bar {
@@ -39,12 +39,7 @@ html[data-page] .sw-panel :is(p,small,span:not(.sw-chevron),.eyebrow) {color:var
 html[data-page] body .sw-header :is(.sw-tool,.sw-category,.sw-panel a,.sw-panel button):is(:hover,[aria-expanded=true],[aria-current=page],[aria-selected=true]) {
   color:var(--sw-blue)!important; border-color:var(--sw-blue)!important;
 }
-html[data-page] body :is(.sw-review,.sw-sheet) {
-  --surface:var(--sw-surface); --active:var(--sw-accent); --line:var(--sw-line);
-  --hover:color-mix(in srgb,var(--sw-accent) 8%,transparent); --muted:var(--sw-muted); color:var(--sw-ink);
-}
-html[data-page] .sw-review {margin-left:0}
-html[data-page] .sw-review button {height:36px}
+
 html[data-page] .sw-bar .sw-tools .site-theme-switch {
   box-sizing:border-box; min-height:38px; min-width:38px; gap:8px; padding:0 10px;
   background:var(--sw-bg); color:var(--sw-ink); border:1px solid var(--sw-edge);
@@ -69,14 +64,14 @@ html[data-page] .sw-bar .site-theme-switch:is(:hover,[aria-expanded=true]) {bord
 html body #sw-palette button:is(:hover,:focus-visible) {background:color-mix(in srgb,currentColor 12%,transparent);outline-offset:-2px}
 html body #sw-palette button:focus-visible {outline-color:currentColor!important}
 html[data-page] body :is(.sw-contact,.button.primary,.button.outline,.au-primary,.j-primary,.ak-primary,
-  .wc-primary,.co-cta,.panel-enquire,.bb-action,.pm-play,.j-replay,.mom-hero-grid .text-link,.sw-sheet .sw-roll) {
+  .wc-primary,.co-cta,.panel-enquire,.bb-action,.pm-play,.j-replay,.mom-hero-grid .text-link) {
   display:inline-flex; align-items:center; justify-content:center; text-align:center;
   box-sizing:border-box; min-height:38px; padding:6px 18px; line-height:24px; font-size:14px; font-weight:600;
   border:1px solid var(--sw-signal)!important; color:var(--sw-accent)!important;
   background:var(--sw-bg)!important; text-decoration:none!important; box-shadow:none!important;
 }
 html[data-page] body :is(.sw-contact,.button.primary,.button.outline,.au-primary,.j-primary,.ak-primary,
-  .wc-primary,.co-cta,.panel-enquire,.bb-action,.pm-play,.j-replay,.mom-hero-grid .text-link,.sw-sheet .sw-roll):is(:hover,:focus-visible) {
+  .wc-primary,.co-cta,.panel-enquire,.bb-action,.pm-play,.j-replay,.mom-hero-grid .text-link):is(:hover,:focus-visible) {
   background:var(--sw-signal)!important; color:var(--sw-on)!important;
 }
 html[data-page] body .sw-header .sw-tools .sw-contact {min-height:38px;padding:6px 16px}
@@ -86,12 +81,9 @@ html[data-page] body main :is(.text-link,.wc-link):hover {color:var(--sw-accent)
 html[data-page] body :is(.global-footer,.site-footer,footer.global-footer) {background:var(--sw-bg)!important; color:var(--sw-muted)!important}
 html[data-page] body :is(.global-footer,.site-footer) :is(a,h3,strong) {color:var(--sw-ink)!important}
 @media(max-width:1390px) {
-  html[data-page] .sw-review :is(.sw-prev,.sw-next) {display:none}
   html[data-page] .sw-tools .site-theme-action {display:none}
 }
 @media(max-width:1190px) {
-  html[data-page] .sw-review .sw-run {display:none}
-  html[data-page] .sw-review .sw-browse {border-right:0}
   html[data-page] .sw-bar {gap:12px;padding-inline:16px}
   html[data-page] .sw-bar .sw-categories {gap:12px}
   html[data-page] .sw-bar .sw-category {font-size:14px}
@@ -114,7 +106,7 @@ html[data-page] body :is(.global-footer,.site-footer) :is(a,h3,strong) {color:va
 }
 @media(pointer:coarse),(max-width:760px) {
   html[data-page] body :is(.button.primary,.button.outline,.au-primary,.j-primary,.ak-primary,.wc-primary,
-    .co-cta,.panel-enquire,.bb-action,.pm-play,.j-replay,.sw-sheet button,.sw-review .sw-browse),
+    .co-cta,.panel-enquire,.bb-action,.pm-play,.j-replay),
   html[data-page] body .sw-bar .sw-tools .site-theme-switch {min-height:44px}
 }
 /* Reserve a single line for destinations on smaller laptops. */
@@ -122,7 +114,6 @@ html[data-page] .sw-bar :is(.sw-category,.sw-contact) {white-space:nowrap!import
 @media(min-width:1051px) and (max-width:1520px) {
   html[data-page] .sw-header .sw-bar {gap:18px; padding-inline:20px}
   html[data-page] .sw-header .sw-categories {gap:16px}
-  html[data-page] .sw-header .sw-review :is(.sw-prev,.sw-next) {display:none}
 }
 @media(min-width:1051px) and (max-width:1210px) {
   html[data-page] .sw-header .sw-bar {gap:10px; padding-inline:12px}
@@ -130,7 +121,6 @@ html[data-page] .sw-bar :is(.sw-category,.sw-contact) {white-space:nowrap!import
   html[data-page] .sw-header .sw-category {font-size:13px}
   html[data-page] .sw-header .sw-tools .sw-contact {padding-inline:10px;margin-left:4px;font-size:13px}
   html[data-page] .sw-header .sw-tool {width:36px}
-  html[data-page] .sw-header .sw-review .sw-run {display:none}
 }
 html[data-page] body .route-nav.company-route {
   background:var(--sw-surface)!important; border-color:var(--sw-line)!important;box-shadow:none!important

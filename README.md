@@ -71,8 +71,10 @@ The header theme switch remembers Dark, Light or High Contrast across pages. Dar
 | Weighing, ArTu K and Giridhan interactions | `dist/weighing.js`, `dist/artuk/guide.js`, `dist/giridhan.js` |
 | ArTu K content, diagrams and themes | `tools/templates/artuk.html`, `dist/artuk/drawings.js`, `dist/artuk/guide.css` |
 | Images, local fonts, PDF/PPTX downloads | `dist/assets/` |
-| Direct menu links, page bars, company hero, client strip, download links (applied after generation) | `tools/site_updates.py` |
-| Page bars, company hero, client strip, download symbols | `dist/section-nav.*`, `dist/company-hero.*`, `dist/client-marquee.*`, `dist/download-icons.css` |
+| Company page and artwork | `tools/templates/company.html`, `dist/company/about.css`, `dist/company/about.js` |
+| Header monograms and Company identity sequence | `tools/identity.py`, `dist/weighing/monograms.js`, `dist/weighing/monograms.css`, `dist/weighing/logo-themes.js` |
+| Direct menu links, page bars, client strip, download links (applied after generation) | `tools/site_updates.py` |
+| Page bars, client strip, download symbols | `dist/section-nav.*`, `dist/client-marquee.*`, `dist/download-icons.css` |
 | Home page one-section-per-screen scrolling and side dots (desktop) | `dist/home-sections.css`, `dist/home-sections.js` |
 | Careers | `tools/templates/careers.html`, `dist/careers.css`, `dist/careers.js`, `dist/assets/careers/` |
 | Power overview opening picture | `dist/power-hero.css` |

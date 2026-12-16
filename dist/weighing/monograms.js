@@ -27,7 +27,7 @@ const [originalLight, currentFlow, cutting, routing] = [
   }
 ];
 
-// Preserve the review numbers in the gallery, controls and saved ?logo= links.
+// These IDs correspond to the page defaults in tools/identity.py.
 const collection = [
   {number: 1, name: 'CAD drawing', scene: 'cad'},
   {number: 5, ...cutting},
@@ -36,7 +36,7 @@ const collection = [
   {number: 14, ...routing},
   {number: 25, ...originalLight}
 ];
-const number = i => String(collection[i].number).padStart(2,'0');
+
 
 // All of the process animation is drawn in the same grid as the two letters.
 // Use unique paint IDs so an enlarged preview can run alongside the header.
@@ -151,209 +151,128 @@ function wovenMark(design, id) {
   </svg>`;
 }
 
-// Player and selection sheet are local to this page. Retain the original linked
-// image so switching back uses the site's own artwork and theme treatment.
-const brand = document.querySelector('.sw-bar .global-brand');
-const original = brand.querySelector('img');
-const slot = document.createElement('span');
-slot.className = 'sw-mark-slot';
-original.before(slot);
-slot.append(original);
-
-const icons = {
-  previous: 'M15 5l-7 7 7 7', next: 'M9 5l7 7-7 7',
-  grid: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
-  play: 'M7 4l12 8-12 8z', pause: 'M8 5v14M16 5v14', close: 'M5 5l14 14M19 5L5 19',
-};
-function icon(name) {
-  return `<svg viewBox="0 0 24 24" class="sw-review-icon" aria-hidden="true"><path d="${icons[name]}"/></svg>`;
-}
-const player = document.createElement('div');
-player.className = 'sw-review';
-player.setAttribute('role', 'group');
-player.setAttribute('aria-label', 'Logo preview');
-player.innerHTML = `
-  <button class="sw-browse" aria-haspopup="dialog">${icon('grid')}<span></span></button>
-  <button class="sw-prev" aria-label="Previous logo" title="Previous logo">${icon('previous')}</button>
-  <button class="sw-run"></button>
-  <button class="sw-next" aria-label="Next logo" title="Next logo">${icon('next')}</button>`;
-brand.after(player);
-const [browse, prev, run, next] = player.querySelectorAll('button');
-
-const sheet = document.createElement('dialog');
-sheet.className = 'sw-sheet';
-sheet.setAttribute('aria-labelledby', 'sw-sheet-title');
-sheet.innerHTML = `
-  <div class="sw-sheet-heading">
-    <h2 id="sw-sheet-title">S/W animations</h2>
-    <button class="sw-dismiss" aria-label="Close logo gallery" autofocus>${icon('close')}</button>
-  </div>
-  <div class="sw-choices"></div>
-  <div class="sw-sheet-footer">
-    <button class="sw-detail">Enlarge 12</button>
-    <button class="sw-freeze" aria-pressed="false">Pause motion</button>
-    <button class="sw-roll">${icon('play')} Play all six</button>
-  </div>`;
-document.body.append(sheet);
-const grid = sheet.querySelector('.sw-choices');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const controls = {
+  Pause: 'M8 5v14M16 5v14',
+  Resume: 'M7 4l12 8-12 8z',
+  Replay: 'M4 4v6h6M4 10a8 8 0 1 1 1 7'
+};
 
-let frozen = false;
-function syncStudy(svg) {
-  if (reduced.matches) {
-    svg.pauseAnimations();
-    svg.setCurrentTime(3.2);
-  } else {
+// The header plays its page-specific design, then the official mark.
+// Only the Company page has a second, full-size sequence.
+function playMarks(host, designs, stage) {
+  const toggle = stage?.querySelector('.co-motion');
+  const title = stage?.querySelector('h2');
+  const prefix = stage ? 'identity' : 'header';
+  let visible = !stage;
+  let paused = false;
+  let index = 0;
+  let timeline;
+  let reveal;
+
+  function control(action) {
+    if (!toggle) return;
+    toggle.hidden = reduced.matches;
+    toggle.setAttribute('aria-label', action + ' animation');
+    toggle.querySelector('path').setAttribute('d', controls[action]);
+  }
+
+  function finish() {
+    if (timeline) {
+      timeline.onfinish = null;
+      timeline.cancel();
+      timeline = null;
+    }
+    reveal?.cancel();
+    host.classList.add('sw-still');
+    if (!host.querySelector('.sw-original-flow')) host.innerHTML = originalFlow();
+    host.dataset.logo = '25';
+    stage?.classList.add('is-complete');
+    control('Replay');
+  }
+
+  function draw() {
+    const design = designs[index];
+    const final = design.motion === 'original';
+    host.dataset.logo = design.number;
+    host.innerHTML = wovenMark(design, prefix);
+    const svg = host.firstElementChild;
     svg.setCurrentTime(0);
-    if (frozen) svg.pauseAnimations(); else svg.unpauseAnimations();
+
+    // A single opacity timeline drives the handoff without moving the artwork.
+    const duration = final ? 3000 : 6000;
+    const frames = [
+      {opacity: index ? 0 : 1, offset: 0},
+      {opacity: 1, offset: 300 / duration},
+      {opacity: 1, offset: 1 - 240 / duration},
+      {opacity: final ? 1 : 0, offset: 1}
+    ];
+    timeline = svg.animate(frames, duration);
+    if (final && title) {
+      reveal = title.animate([{opacity: 0}, {opacity: 1}], {
+        delay: 1600, duration: 1200, easing: 'ease-out', fill: 'forwards'
+      });
+    }
+    timeline.onfinish = () => {
+      if (final) finish();
+      else {
+        index++;
+        draw();
+      }
+    };
+    sync();
   }
-}
 
-function refreshGallery() {
-  grid.innerHTML = collection.map((design,i) => `
-    <button data-logo="${design.number}" aria-pressed="${i === current}">
-      <span>${number(i)}</span>
-      ${wovenMark(design, 'choice-'+design.number)}
-      <strong>${design.name}</strong>
-    </button>`).join('');
-  grid.querySelectorAll('button').forEach((button,i) => {
-    button.onclick = () => select(i);
-  });
-  grid.querySelectorAll('.sw-study').forEach(syncStudy);
-  grid.scrollTop = 0;
-  detail(false);
-}
-
-const params = new URLSearchParams(location.search);
-const requested = Number(params.get('logo'));
-const study = collection.some(item=>item.number===requested) ? requested : Number(document.documentElement.dataset.logoDefault);
-const pinnedIndex = collection.findIndex(design => design.number === study);
-let current = Math.max(0, pinnedIndex);
-let rolling = false;
-let timer;
-
-function schedule() {
-  clearTimeout(timer);
-  if (rolling && !sheet.open && !document.hidden) {
-    timer = setTimeout(() => show((current + 1) % collection.length), 6000);
-  }
-}
-function playback(on) {
-  rolling = on;
-  const label = on ? 'Pause logo rotation' : 'Play all logos';
-  run.title = label;
-  run.setAttribute('aria-label', label);
-  run.innerHTML = icon(on ? 'pause' : 'play');
-  schedule();
-}
-// Keep the outgoing drawing alive during the handoff. A unique prefix lets
-// both drawings use their own masks, gradients and clipping paths concurrently.
-let revision = 0;
-let displayed = original;
-function transitionTo(design) {
-  const previous = displayed;
-  const firstRender = revision === 0;
-  slot.insertAdjacentHTML('beforeend', wovenMark(design, 'header-'+(++revision)));
-  displayed = slot.lastElementChild;
-  if (displayed.matches('.sw-study')) syncStudy(displayed);
-
-  const discard = () => {
-    if (previous === displayed) return;
-    if (previous === original) previous.hidden = true;
-    else previous.remove();
-  };
-  // Do not accumulate artwork when quickly stepping through the carousel.
-  for (const item of [...slot.children]) {
-    if (item !== previous && item !== displayed) {
-      if (item === original) item.hidden = true;
-      else item.remove();
+  function sync() {
+    if (!timeline) return;
+    const stop = paused || !visible || document.hidden;
+    const svg = host.firstElementChild;
+    if (stop) svg.pauseAnimations();
+    else svg.unpauseAnimations();
+    // Keep SVG paths, CSS effects, transitions and the final line in sync.
+    for (const motion of (stage || host).getAnimations({subtree: true})) {
+      if (stop && motion.playState === 'running') motion.pause();
+      if (!stop && motion.playState === 'paused') motion.play();
     }
   }
-  const opacity = getComputedStyle(previous).opacity;
-  for (const animation of previous.getAnimations()) {
-    if (animation.id === 'sw-blend') animation.cancel();
-  }
-  if (firstRender || previous === displayed || reduced.matches) {
-    discard();
-    return;
-  }
-  const timing = {duration: 620, easing: 'cubic-bezier(.4,0,.2,1)', id:'sw-blend'};
-  previous.animate([{opacity, transform:'scale(1)'},{opacity:0, transform:'scale(.93)'}], timing).onfinish = discard;
-  displayed.animate([{opacity:0, transform:'scale(.93)'},{opacity:1, transform:'scale(1)'}], timing);
-}
 
-function show(index) {
-  current = index;
-  const design = collection[index];
-  transitionTo(design);
-  const label = number(index) + ' · ' + design.name;
-  slot.title = label;
-  browse.querySelector('span').textContent = number(index);
-  browse.title = label + ' · View all logos';
-  browse.setAttribute('aria-label', browse.title);
-
-  schedule();
-}
-function select(index) {
-  playback(false);
-  show(index);
-  if (sheet.open) sheet.close();
-}
-prev.onclick = () => select(current <= 0 ? collection.length - 1 : current - 1);
-next.onclick = () => select((current + 1) % collection.length);
-run.onclick = () => {
-  playback(!rolling);
-};
-browse.onclick = () => {
-  sheet.showModal();
-  refreshGallery();
-  schedule();
-};
-sheet.querySelector('.sw-dismiss').onclick = () => sheet.close();
-sheet.addEventListener('close', () => {
-  // Stop the gallery's SVG timelines while the header is on its own.
-  grid.replaceChildren();
-  schedule();
-});
-sheet.addEventListener('keydown', event => event.stopPropagation());
-sheet.addEventListener('click', event => {
-  if (event.target === sheet) {
-    const r = sheet.getBoundingClientRect();
-    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) sheet.close();
+  function start() {
+    paused = false;
+    index = 0;
+    stage?.classList.remove('is-complete');
+    host.classList.remove('sw-still');
+    control('Pause');
+    draw();
   }
-});
-sheet.querySelector('.sw-roll').onclick = () => {
-  sheet.close();
-  show(0);
-  playback(true);
-};
-document.addEventListener('visibilitychange', schedule);
-reduced.addEventListener('change', () => {
-  playback(false);
-  document.querySelectorAll('.sw-study').forEach(syncStudy);
-});
-show(current);
-playback(rolling);
 
-const zoomButton = sheet.querySelector('.sw-detail');
-function detail(on) {
-  grid.classList.toggle('sw-zoom',on);
-  zoomButton.textContent = on ? 'Show all six' : 'Enlarge 12';
-  sheet.querySelector('h2').textContent = on ? '12 · Three-phase power' : 'S/W animations';
-  if(on) grid.scrollTop=0;
-}
-zoomButton.onclick = () => detail(!grid.classList.contains('sw-zoom'));
-const pause = sheet.querySelector('.sw-freeze');
-pause.onclick = () => {
-  frozen = !frozen;
-  document.documentElement.classList.toggle('sw-paused',frozen);
-  pause.setAttribute('aria-pressed',String(frozen));
-  pause.textContent = frozen ? 'Resume motion' : 'Pause motion';
-  document.querySelectorAll('.sw-study').forEach(svg=>{
-    if (frozen) svg.pauseAnimations(); else if (!reduced.matches) svg.unpauseAnimations();
+  toggle?.addEventListener('click', () => {
+    if (!timeline) return start();
+    paused = !paused;
+    control(paused ? 'Resume' : 'Pause');
+    sync();
   });
-};
-if (params.has('logos')) {
-  browse.click();
-  if (params.get('logos') === '12') detail(true);
+  document.addEventListener('visibilitychange', sync);
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) finish();
+    else control('Replay');
+  });
+  if (stage) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= 0.4;
+      sync();
+    }, {threshold: 0.4}).observe(stage);
+  }
+  if (reduced.matches) finish();
+  else start();
 }
+
+const original = document.querySelector('.sw-bar .global-brand img');
+const slot = document.createElement('span');
+slot.className = 'sw-mark-slot';
+original.replaceWith(slot);
+const pageMark = collection.find(mark => mark.number === Number(document.documentElement.dataset.logoDefault));
+const official = collection.at(-1);
+playMarks(slot, pageMark && pageMark !== official ? [pageMark, official] : [official]);
+
+const stage = document.querySelector('#identity .co-mark');
+if (stage) playMarks(stage, collection, stage.closest('section'));

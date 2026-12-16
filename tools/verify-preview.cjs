@@ -16,13 +16,20 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright'),fs=require('
    try{
     page.setDefaultTimeout(tour?50000:6500);
     // The heavy 3D tour is captured separately at full speed. Freeze its
-    // inner rendering loop for host-page header and picker layout tests.
+    // inner rendering loop for host-page header and theme layout tests.
     if (tour) await page.addInitScript(()=>{if(window!==window.top)window.requestAnimationFrame=()=>0});
     await page.setViewportSize({width:1440,height:900});
     await page.goto(base+file+'?preview=dark',{waitUntil:'domcontentloaded'});
     await page.evaluate(()=>document.fonts.ready);
     await page.waitForTimeout(tour?1200:450);
-    const local=await page.evaluate(()=>document.documentElement.dataset.logoDefault);
+    const logo=await page.evaluate(()=>{
+      const slot=document.querySelector('.sw-mark-slot');
+      return {id:slot?.dataset.logo, expected:document.documentElement.dataset.logoDefault,
+        visible:!!slot?.querySelector('svg')?.getBoundingClientRect().width,
+        gallery:!!document.querySelector('.sw-review,.sw-sheet')};
+    });
+    logoChecks.push({name,...logo});
+    if(logo.id!==logo.expected||!logo.visible||logo.gallery)issues.push([name,'logo',logo]);
     for(const [width,height] of [[1440,900],[820,1040],[390,844]]){
      await page.setViewportSize({width,height});
      for(const mode of ['dark','light','contrast']){
@@ -36,26 +43,30 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright'),fs=require('
        const g=el=>el.getBoundingClientRect();
        const root=document.documentElement;
        const ctas=[...document.querySelectorAll('.sw-contact,.button.primary,.button.outline,.au-primary,.ak-primary,.j-primary,.wc-primary,.panel-enquire')].filter(el=>el.offsetWidth);
-       return {theme:root.dataset.theme,logo:Number(q('.sw-browse span').textContent),overflow:root.scrollWidth-innerWidth,nav:Math.ceil(g(q('.sw-tools')).right-innerWidth),rounded:ctas.filter(el=>getComputedStyle(el).borderRadius!=='0px').length,broken:[...document.images].filter(el=>el.complete&&el.currentSrc&&!el.naturalWidth).map(el=>el.currentSrc),lightMismatch:[...document.images].filter(el=>el.src.includes('/assets/')&&el.src.includes('/assets/light/')!==root.classList.contains('light')).length};
+       return {theme:root.dataset.theme,logo:Number(q('.sw-mark-slot').dataset.logo),overflow:root.scrollWidth-innerWidth,nav:Math.ceil(g(q('.sw-tools')).right-innerWidth),rounded:ctas.filter(el=>getComputedStyle(el).borderRadius!=='0px').length,broken:[...document.images].filter(el=>el.complete&&el.currentSrc&&!el.naturalWidth).map(el=>el.currentSrc),lightMismatch:[...document.images].filter(el=>el.src.includes('/assets/')&&el.src.includes('/assets/light/')!==root.classList.contains('light')).length};
       });
       results.push({name,width,mode,...data});
-      if (data.theme!==mode||data.overflow>1||data.nav>1||data.rounded||data.broken.length||data.lightMismatch||data.logo!==+local) issues.push([name,width,mode,data]);
+      if (data.theme!==mode||data.overflow>1||data.nav>1||data.rounded||data.broken.length||data.lightMismatch||![+logo.expected,25].includes(data.logo)) issues.push([name,width,mode,data]);
       if(!tour && (width===1440 || width===390))await page.screenshot({path:'review/images/'+name+'-'+mode+(width===390?'-mobile':'')+'.jpg',quality:84});
      }
     }
-    await page.setViewportSize({width:1440,height:900});
-    for(const id of [1,5,10,12,14,25]){
-     const item=await page.evaluate(id=>{
-       document.querySelector('.sw-browse').click();
-       const grid=document.querySelector('.sw-choices');
-       const active=grid.querySelector('button[data-logo="'+id+'"]');
-       const ok=grid.children.length===6 && active.querySelector('svg').getBoundingClientRect().width>0;
-       active.click();
-       return ok&&Number(document.querySelector('.sw-browse span').textContent)===id&&!!document.querySelector('.sw-mark-slot svg');
-     },id);
-     if(!item)issues.push([name,id,'logo']);
-     logoChecks.push({name,id,ok:item});
-     await page.waitForTimeout(35);
+    if(name==='company'){
+     await page.locator('#identity').evaluate(el=>el.scrollIntoView({behavior:'instant'}));
+     // Seek each handoff so this check does not add 33 seconds to the site sweep.
+     for(const id of [1,5,10,12,14,25]){
+      const mark=page.locator('.co-mark[data-logo="'+id+'"] svg');
+      await mark.waitFor({state:'visible'});
+      const hidden=await page.locator('#identity-title').evaluate(el=>getComputedStyle(el).opacity==='0');
+      if(!hidden)issues.push([name,id,'early tagline']);
+      await mark.evaluate(el=>el.getAnimations()[0].finish());
+     }
+     await page.locator('#identity.is-complete').waitFor();
+     const settled=await page.locator('#identity-title').evaluate(el=>
+       getComputedStyle(el).opacity==='1' && el.scrollWidth<=el.clientWidth &&
+       !el.closest('section').getAnimations({subtree:true}).length);
+     if(!settled)issues.push([name,'final logo']);
+     await page.locator('.co-motion').click();
+     await page.locator('.co-mark[data-logo="1"]').waitFor();
     }
     report();console.log('Done',name,results.length,issues.length);
    }catch(e){console.log(file,e.message.slice(0,250));issues.push([name,e.message.slice(0,250)]); report()}
