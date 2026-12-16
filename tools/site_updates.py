@@ -20,7 +20,7 @@ BAR_AUTOMATION = '<nav class="route-nav company-route" aria-label="Automation"><
 
 BAR_GIRIDHAN = '<nav class="route-nav mom-route company-route" aria-label="Automation"><div class="wrap"><div class="about-tabs"><a class="about-tab" href="automation.html">Overview</a><a class="about-tab" href="giridhan.html" aria-current="page">Giridhan case study</a></div><span class="about-sections"><a href="#challenge">The challenge</a><a href="#responsibility">The team</a><a href="#connected-record">Information flow</a><a href="#operating-record">Operating screens</a><a href="#outcome">What changed</a></span></div></nav>'
 
-BAR_INDUSTRIES = '<nav class="route-nav company-route industries-route" aria-label="Industries"><div class="wrap"><div class="about-tabs"><a class="about-tab" href="industries.html#applications" data-heading="applications" aria-current="page">Applications</a><a class="about-tab" href="industries.html#references" data-heading="projects">Projects</a></div><span class="about-sections" data-group="applications"><a href="#dri">DRI &amp; sponge iron</a><a href="#pellet">Pelletising</a><a href="#rolling">Casting &amp; rolling</a><a href="#power-generation">Power generation</a><a href="#cement">Cement</a></span><span class="about-sections" data-group="projects" hidden><a href="#references">Selected references</a><a href="index.html#projects">Our clients</a></span></div></nav>'
+BAR_INDUSTRIES = '<nav class="route-nav company-route industries-route" aria-label="Industries"><div class="wrap"><div class="about-tabs"><a class="about-tab" href="industries.html#applications" data-heading="applications" aria-current="page">Applications</a><a class="about-tab" href="industries.html#references" data-heading="projects">Projects</a></div><span class="about-sections" data-group="applications"><a href="#dri">DRI &amp; sponge iron</a><a href="#pellet">Pelletising</a><a href="#rolling">Casting &amp; rolling</a><a href="#power-generation">Power generation</a><a href="#cement">Cement</a><a href="#water">Water</a></span><span class="about-sections" data-group="projects" hidden><a href="#references">Selected references</a><a href="index.html#projects">Our clients</a></span></div></nav>'
 
 """Agreed navigation and presentation updates, applied to the generated pages.
 
@@ -104,7 +104,7 @@ def _company(s):
     return _head(s, SECTION_NAV + '<link rel="stylesheet" href="company/about.css"><script type="module" src="company/about.js"></script>')
 
 
-CLIENT_STATS = '<dl class="client-stats" aria-label="Subtleweigh at a glance"><div><dt>Team strength</dt><dd data-count-to="200" data-count-suffix="+">200+</dd></div><div><dt>Projects delivered</dt><dd data-count-to="10000" data-count-suffix="+">10,000+</dd></div><div><dt>Cities</dt><dd data-count-to="33" data-count-suffix="+">33+</dd></div></dl>'
+CLIENT_STATS = '<dl class="client-stats" aria-label="Subtleweigh at a glance"><div><dt>Team strength</dt><dd data-count-to="200" data-count-suffix="+">200+</dd></div><div><dt>Projects delivered</dt><dd data-count-to="5000" data-count-suffix="+">5,000+</dd></div><div><dt>Cities</dt><dd data-count-to="33" data-count-suffix="+">33+</dd></div></dl>'
 
 
 ENQUIRY_CARDS = '<div class="enquiry-cards"><a class="enquiry-card" href="contact.html?area=Power"><span class="enquiry-card-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#cbb1ef" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><b>Power</b><small>Distribution, motor control, drives and panels</small><span class="enquiry-card-go">Start a brief <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="enquiry-card" href="contact.html?area=Weighing"><span class="enquiry-card-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#cbb1ef" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M7 7l-3 7h6zM17 7l-3 7h6z"/></svg></span><b>Weighing</b><small>Material measurement and controlled feeding</small><span class="enquiry-card-go">Start a brief <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="enquiry-card" href="contact.html?area=Automation"><span class="enquiry-card-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#cbb1ef" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H4zM9 19h6M12 15v4"/></svg></span><b>Automation</b><small>Instrumentation, controls and operator systems</small><span class="enquiry-card-go">Start a brief <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="enquiry-card" href="contact.html?area=Complete%20project"><span class="enquiry-card-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#cbb1ef" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6"/></svg></span><b>Complete project</b><small>Bring the engineering disciplines together</small><span class="enquiry-card-go">Start a brief <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>'
@@ -195,16 +195,12 @@ def _automation(s):
 
 
 def _industries(s):
-    """One section per screen: intro + application filter together, each industry its own screen, references + enquiry together."""
+    """One section per screen: intro, each industry its own screen, references + enquiry together."""
     s = _head(_bar(s, 'industries'), SECTION_NAV)
     s = s.replace('href="industries.html#applications"', 'href="industries.html"')  # applications filter screen removed
-    note = '<p class="note" id="industry-count" role="status">All five application groups are shown.</p>'
-    s = _once(s, '<section class="page-intro">', '<div class="snap-screen ind-open"><section class="page-intro">', 'industries intro')
-    s = _once(s, note, note + '</div></section></div>', 'industries filter end')
-    s = s.replace('<article class="industry-card"', '<section class="content-section ind-card-screen"><div class="wrap"><article class="industry-card"')
-    s = s.replace('</article><section class="content-section ind-card-screen">', '</article></div></section><section class="content-section ind-card-screen">')
-    s = _once(s, '</article><p class="note">Application images', '</article><p class="note">Application images', 'industries last card')
-    s = s.replace('they are not identified as photographs of the named reference projects.</p></div></section>', 'they are not identified as photographs of the named reference projects.</p></div></section>')
+    s = _once(s, '<section class="page-intro">', '<div class="snap-screen ind-open" id="applications"><section class="page-intro">', 'industries intro')
+    marker = '<section class="content-section ind-card-screen"'
+    s = _once(s, marker, '</div>'+marker, 'industries screens')
     logo = lambda src, alt: '<div class="ref-top"><span class="ref-logo"><img src="assets/clients/' + src + '" alt="' + alt + ' logo"></span><p class="project-kind">DOCUMENTED REFERENCE</p></div>'
     for name, src, alt in (('Tata Steel', 'tatasteel.png', 'Tata Steel'), ('Jindal', 'jindal.png', 'Jindal Steel &amp; Power'), ('African', 'anrm.png', 'African Natural Resources &amp; Mines')):
         s = _once(s, '<p class="project-kind">DOCUMENTED REFERENCE</p><h3>' + name, logo(src, alt) + '<h3>' + name, 'reference logo ' + name)
@@ -212,7 +208,7 @@ def _industries(s):
     i = s.find('<section class="band-enquiry" id="enquiry">'); j = s.find('</section>', i) + 10
     s = s[:j] + '</div>' + s[j:]
     return _head(s, '<link rel="stylesheet" href="page-sections.css?v=20261218a"><link rel="stylesheet" href="industries-screens.css?v=20261214a">'
-                    '<script type="module" src="page-sections.js?v=20261218a"></script><script defer src="industries-screens.js?v=20261212a"></script>')
+                    '<script type="module" src="page-sections.js?v=20261218a"></script>')
 
 
 def _div_block(s, start, frm=0):

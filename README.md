@@ -111,3 +111,11 @@ This handoff is source delivery; it does not configure hosting or deploy a produ
 The first static handoff was prepared on 7 December 2026 from original static-site commit `bafb407e` (see `docs/handoff.json` for the full source revision). The checksums in that file describe the original handoff. Subsequent commits update the website and its assets. Unused experiments, unused duplicate image versions, agent sessions, screenshots, local logs, Python caches and local-only asset-preparation scripts are excluded.
 
 See [asset sources](docs/asset-sources.md) for provenance and font licensing. The source-repository revision is a provenance reference, not a commit in this repository. The previous Next.js implementation remains in the Git history before the first static handoff.
+
+### Search and Documents
+
+The build assembles the shared index from the navigation, plant guides, technical sections and file records in `tools/catalogue.py`. It writes `dist/library-data.js`. PDF previews and project packs use the local PDF.js and JSZip distributions and their license notices in `dist/vendor/library/`.
+
+When updating documents, keep the download originals intact. Update page counts, page topics and certificate dates in `tools/catalogue.py`. For a changed PowerPoint, export a matching static preview PDF as well. Run `python3 -B tools/index-pdfs.py` with Poppler's `pdftotext` installed to refresh `tools/library-terms.json`. A normal build uses the stored terms and needs no Poppler installation.
+
+After building, try `resources.html?doc=lt&page=8` and `resources.html?doc=profile&page=22`. Verify that the page topics match the originals and that the ZIP contains the selected files.

@@ -1,0 +1,113 @@
+/* Shared navigation, document reader and application details */
+html[data-page] body .lib-view,html[data-page] body .lib-dialog {
+  font: 500 15px/1.5 Manrope,Arial,sans-serif; letter-spacing:normal;
+  text-transform:none; color:var(--sw-ink); text-align:left;
+}
+.sw-panel:has(.lib-view:not([hidden])) { max-width:1080px; }
+.sw-panel .lib-view {padding:24px clamp(16px,3vw,44px) 36px}
+.lib-view :is(button,a,select,input),.lib-dialog :is(button,a,select),body button.guide-link {
+  background:transparent; padding:0; margin:0; color:inherit; font:inherit; letter-spacing:inherit;
+  text-align:left; text-decoration:none; text-transform:none; border:0; cursor:pointer; box-shadow:none;
+}
+.lib-view button:disabled,.lib-dialog button:disabled {opacity:.55;cursor:default}
+.lib-view :is(p,small),.lib-dialog p {font:inherit; margin:0; color:var(--sw-muted)}
+.lib-view :is(small,p),.lib-dialog .lib-bar {font-size:13px}
+.lib-view .lib-head,.lib-view .pack,.lib-bar,.lib-controls,.lib-fields,.lib-filters,.doc-actions,.guide-products {
+  display:flex; gap:12px; align-items:center; flex-wrap:wrap;
+}
+.lib-view .lib-head,.lib-bar {justify-content:space-between}
+.lib-view .lib-head label,.guide-body h2 {font:500 clamp(24px,2.4vw,36px)/1.25 Manrope,Arial,sans-serif; letter-spacing:-.045em;text-transform:none}
+.lib-fields {flex-wrap:nowrap}
+html[data-page] .sw-panel .lib-view .lib-input,.lib-fields select,.reader select {
+  padding:10px 14px;min-width:0;flex:1;width:100%;margin:16px 0;
+  background:var(--sw-bg)!important; color:var(--sw-ink)!important;
+  border:1px solid var(--sw-edge)!important; font-size:16px; height:48px; cursor:text
+}
+.lib-input::placeholder {color:var(--sw-muted);opacity:1}
+.lib-fields select,.reader select {flex:0 1 auto; width:auto;cursor:pointer}
+.lib-filters {gap:6px;margin-bottom:16px}
+html[data-page] .sw-panel .lib-filters button,.lib-view .pack button,.lib-controls :is(button,a),.lib-bar button {
+  padding:7px 12px; border:1px solid var(--sw-line); font-size:14px; min-height:36px;
+}
+html[data-page] body .sw-panel .lib-filters button[aria-pressed=true],
+html[data-page] body .sw-panel #export-pack:enabled {
+  border-color:var(--sw-blue)!important;color:var(--sw-blue)!important;background:var(--sw-bg)
+}
+.lib-view .pack {margin-bottom:14px; font-size:13px;gap:8px}
+.lib-view .pack span {margin-right:auto}
+#search-results,#doc-results {display:grid;grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;margin-top:12px}
+html[data-page] .lib-view .lib-hit,.lib-card {
+  display:flex; padding:16px 18px; gap:5px; align-items:flex-start; border:1px solid var(--sw-line);
+  background:var(--sw-bg); flex-direction:column; min-width:0; overflow-wrap:anywhere;
+}
+.lib-view .lib-hit span {font-size:14px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;overflow:hidden}
+.lib-view .lib-hit strong,.lib-view .doc-name {display:block; font-size:17px; font-weight:600; line-height:1.35; margin:2px 0 5px}
+.lib-hit small,.doc-info small,.guide .lib-bar span {font-size:11px; text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.lib-card {flex-direction:row;gap:12px;position:relative}
+.lib-card .doc-info {flex:1;min-width:0}
+.lib-card img {width:68px; position:absolute;right:14px;top:16px; height:auto;max-height:90px;object-fit:contain}
+.lib-card:has(img) :is(.doc-name,p) {max-width:calc(100% - 78px)}
+.lib-card:has(img) .doc-actions {margin-top:max(18px,1.7em)}
+html[data-page] .sw-panel .lib-card input[type=checkbox] {width:19px;height:19px;flex:none;appearance:auto;accent-color:var(--sw-blue);margin:3px 0}
+.doc-actions {margin-top:14px;gap:6px 16px;font-size:13px;font-weight:600}
+html[data-page] body .sw-panel .lib-view :is(.doc-actions a,.doc-actions button,.lib-head a),.guide-body a,body button.guide-link,.enquiry-aside a[download] {
+  color:var(--sw-blue)!important;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px
+}
+body button.guide-link {font-size:15px;font-weight:600;line-height:1.5}
+.industry-card .guide-link {margin:16px 20px 0 0}
+#capability .guide-link {margin-top:8px}
+#main .ind-card-screen[hidden] {display:none!important}
+#main .client-directory-link {display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px 26px}
+#main .co-hero .co-link[download] {margin-left:22px}
+.enquiry-aside a[download] {display:inline-block;margin-top:14px}
+html:has(.lib-dialog[open]) {overflow:hidden}
+html[data-page] body dialog.lib-dialog {
+  background:var(--sw-bg);color:var(--sw-ink); border:1px solid var(--sw-edge);
+  padding:0; width:min(850px,94vw);max-width:100%; max-height:92dvh;
+  margin:auto; overscroll-behavior:contain; overflow:auto; box-sizing:border-box;
+}
+.lib-dialog::backdrop {background:#030616b8}
+.lib-bar {background:var(--sw-surface); padding:12px 20px; flex-wrap:nowrap; position:sticky;top:0;z-index:1}
+.lib-bar button {flex:none}
+.lib-dialog :is(button,a):hover {color:var(--sw-blue);border-color:currentColor}
+.guide-body {padding:clamp(18px,3vw,36px)}
+.guide-body h2 {margin:0 0 22px; color:var(--sw-ink)}
+.guide-body h3 {margin:0; font:600 18px/1.4 Manrope,Arial,sans-serif;letter-spacing:-.02em;color:var(--sw-ink)}
+.guide-body article {display:grid;grid-template-columns:1fr 2.2fr;gap:22px;margin:26px 0;padding:0;border:none;background:transparent}
+.guide-products {margin-top:9px;gap:8px 18px;font-size:14px}
+.guide-body img {display:block;width:100%;height:auto;margin:22px 0}
+.guide-body table {border-collapse:collapse;width:100%;color:var(--sw-ink);font:inherit}
+.guide-body caption {text-align:left;margin-bottom:12px}
+.guide-body :is(th,td) {padding:6px 3px;border-bottom:1px solid var(--sw-line)}
+html[data-page] body dialog.reader[open] {display:flex;flex-direction:column;height:92dvh;width:min(1060px,96vw);overflow:hidden}
+.reader .lib-bar {font-size:17px}
+.lib-controls {padding:10px 16px;gap:6px; font-size:13px}
+.reader select {width:min(200px,32vw);height:36px;font-size:14px;padding:0 6px;margin:0}
+.lib-page {overflow:auto;min-height:0;flex:1;background:var(--sw-surface);overscroll-behavior:contain;padding:16px}
+.lib-page :is(canvas,img) {display:block;max-width:none!important; height:auto; margin:0 auto}
+@media(max-width:830px) {
+  #search-results,#doc-results {grid-template-columns:minmax(0,1fr)}
+  .lib-view .lib-head label {font-size:23px}
+  .lib-fields {gap:6px}
+  .lib-fields select {max-width:119px}
+  .lib-view .pack span {width:100%}
+  .lib-view .lib-filters button,.lib-view .pack button,.lib-controls :is(button,a) {padding:6px 9px;font-size:13px}
+  .lib-card {padding:12px;gap:9px}
+  .lib-card img {width:48px;top:12px;right:10px}
+  .lib-card:has(img) :is(.doc-name,p) {max-width:calc(100% - 50px)}
+  .guide-body article {grid-template-columns:auto;gap:8px}
+  .guide-body table {font-size:12px}
+  .lib-controls,.lib-bar {padding:8px}
+  .reader .lib-bar {font-size:14px}
+  #main .client-directory-link {justify-content:center}
+}
+.lib-more {display:flex;flex-wrap:wrap;gap:12px 22px;font-size:14px;margin-top:24px}
+.lib-more a {text-decoration:underline;text-underline-offset:4px}
+@media(max-width:650px) {
+  .lib-view .lib-head small {display:none}
+  .reader select {width:85px}
+  .lib-fields select {width:100px;padding:0 6px}
+  .lib-view .doc-actions :is(a,button) {padding-block:5px}
+  .lib-view .doc-actions {gap:0 14px}
+  .lib-view .doc-actions a:last-child {white-space:nowrap}
+}

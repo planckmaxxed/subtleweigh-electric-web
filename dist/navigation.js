@@ -7,10 +7,6 @@
   const triggers = [...shell.querySelectorAll('[data-nav-open]')];
   const views = [...shell.querySelectorAll('[data-nav-view]')];
   const input = shell.querySelector('#sw-search-input');
-  const results = shell.querySelector('.sw-search-results');
-  const status = shell.querySelector('.sw-search-status');
-  const entries = JSON.parse(document.querySelector('#sw-search-index').textContent);
-  const index = entries.filter((entry, i) => entries.findIndex(other => other.href === entry.href && other.title === entry.title) === i);
   let open = null, opener = null, previousOverflow = '';
   const inertBefore = new Map();
 
@@ -30,20 +26,6 @@
     if (restore && opener?.getClientRects().length) opener.focus({preventScroll: true});
   }
 
-  function search() {
-    const query = input.value.trim().toLowerCase();
-    const words = query.split(/\s+/);
-    const matches = query ? index.filter(item => words.every(word => `${item.title} ${item.description} ${item.context}`.toLowerCase().includes(word))).slice(0, 16) : index.filter(item => ['Giridhan case study', 'WS-400 belt weighfeeder', 'ABB ArTu K', 'Company profile'].includes(item.title));
-    const found = matches.filter((entry, i) => matches.findIndex(other => other.href === entry.href) === i);
-    results.replaceChildren();
-    found.forEach(item => {
-      const li = document.createElement('li'), a = document.createElement('a'), small = document.createElement('small');
-      a.href = item.href; a.textContent = item.title;
-      small.textContent = item.context; a.append(small); li.append(a); results.append(li);
-    });
-    status.textContent = query ? (found.length ? `${found.length} matching destination${found.length === 1 ? '' : 's'}` : 'No matches. Try a product name, application or document.') : 'Popular destinations';
-  }
-
   function show(button) {
     const key = button.dataset.navOpen;
     if (open === key) { close(); return; }
@@ -58,14 +40,14 @@
     triggers.forEach(trigger => trigger.setAttribute('aria-expanded', String(trigger === button)));
     shell.querySelector('.sw-menu-toggle').setAttribute('aria-label', key === 'mobile' ? 'Close menu' : 'Open menu');
     panel.hidden = false; backdrop.hidden = false;
-    const title = key === 'mobile' ? 'Explore Subtleweigh' : key === 'search' ? 'Search the site' : key === 'documents' ? 'Product information' : button.textContent.trim();
+    const title = key === 'mobile' ? 'Explore Subtleweigh' : key === 'search' ? 'Search the site' : key === 'documents' ? 'Document library' : button.textContent.trim();
     shell.querySelector('#sw-panel-label').textContent = title;
     panel.setAttribute('aria-label', title);
     shell.setAttribute('role', 'dialog');
     shell.setAttribute('aria-modal', 'true');
     shell.setAttribute('aria-label', title);
     panel.scrollTop = 0;
-    if (key === 'search') { search(); input.focus(); }
+    if (key === 'search' || key === 'documents') window.openLibrary(key);
     else if (key.startsWith('category')) shell.querySelector(`[data-nav-view="${key}"] [role="tab"][aria-selected="true"]`).focus();
     else shell.querySelector('[data-nav-close]').focus();
   }
@@ -73,13 +55,20 @@
   triggers.forEach(button => button.addEventListener('click', () => show(button)));
   shell.querySelector('[data-nav-close]').addEventListener('click', () => close());
   backdrop.addEventListener('click', () => close());
-  shell.addEventListener('click', event => { if (event.target.closest('a')) close(false); });
-  input.addEventListener('input', search);
+  shell.addEventListener('click', event => { if (event.target.closest('a:not([download])')) close(false); });
+
   document.addEventListener('keydown', event => {
+    if (document.querySelector('dialog[open]')) return;
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      if (open !== 'search') show(triggers.find(b => b.dataset.navOpen === 'search'));
+      input.select();
+      return;
+    }
     if (!open) return;
     if (event.key === 'Escape') { event.preventDefault(); close(); return; }
     if (event.key !== 'Tab') return;
-    const visible = [...shell.querySelectorAll('a[href], button, input, summary')].filter(element => !element.disabled && element.tabIndex >= 0 && element.getClientRects().length);
+    const visible = [...shell.querySelectorAll('a[href], button, input, select, summary')].filter(element => !element.disabled && element.tabIndex >= 0 && element.getClientRects().length);
     const first = visible[0], last = visible[visible.length - 1];
     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
@@ -112,14 +101,4 @@
   addEventListener('scroll', updateBar, {passive: true}); updateBar();
   const filename = location.pathname.split('/').pop() || 'index.html';
   shell.querySelectorAll('a[href]').forEach(a => { if (a.getAttribute('href') === filename) a.setAttribute('aria-current', 'page'); });
-  function revealIndustry() {
-    let id;
-    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
-    const target = id ? document.getElementById(id) : null;
-    if (target?.matches('[data-industry]') && target.hidden) {
-      document.querySelector('[data-industry-filter="all"]')?.click();
-      target.scrollIntoView({block: 'start'});
-    }
-  }
-  addEventListener('hashchange', revealIndustry); revealIndustry();
 })();

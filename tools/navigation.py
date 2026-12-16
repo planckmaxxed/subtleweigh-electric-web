@@ -66,13 +66,6 @@ CATEGORIES = [
             ('Resources', 'resources.html', 'Product documents and certificates.')], 'assets/site/assembly-access.webp', 'Panel assembly at the Kolkata works')]),
 ]
 
-DOCUMENTS = [
-    ('Company profile', 'assets/downloads/company-profile-supplied.pdf', 'PDF · Company capabilities'),
-    ('ABB ArTu K authorisation', 'assets/artuk-certificate-2026.pdf', 'PDF · System integrator certificate'),
-    ('ISO 9001:2015 certificate', 'assets/downloads/iso-9001-2026-2029.pdf', 'PDF · Management system scope'),
-    ('WS-400 product information', 'assets/downloads/ws400-product-information.pptx', 'PowerPoint · Weighfeeder details'),
-]
-
 def links_html(links):
     return '<ul class="sw-menu-links">'+''.join(f'<li><a href="{esc(url)}"><span>{esc(label)}</span><small>{esc(desc)}</small></a></li>' for label,url,desc in links)+'</ul>'
 
@@ -97,15 +90,23 @@ def header(active='', *, include_theme=True):
         index.append(dict(title=label+' overview',href=url,context='Page',description=''))
     # Discoverable by a deliberate search, without a site-wide promotional link.
     index.append(dict(title='Giridhan case study', href='giridhan.html', context='Automation', description='ABB MOM for Metals'))
-    index.extend(dict(title=t,href=u,context=d,description='') for t,u,d in DOCUMENTS)
     index.append(dict(title='Playground', href='fun.html', context='Interactive 3D plant tour',
                       description='Explore a sponge iron plant, the panel room, control room and Ore Catcher game.'))
-    docs=links_html(DOCUMENTS)
     return '''<div class="sw-header-space"></div><header class="sw-header" data-site-navigation>
 <div class="sw-bar"><a href="index.html" class="global-brand" aria-label="Subtleweigh Electric home"><img src="assets/logo-mark.svg" width="35" height="40" alt=""><span>subtleweigh<small>ELECTRIC</small></span></a>
 <nav class="sw-categories" aria-label="Main navigation">'''+''.join(categories)+'''</nav>
 <div class="sw-tools"><button type="button" class="sw-tool" data-nav-open="search" aria-label="Search" aria-expanded="false" aria-controls="sw-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button><button type="button" class="sw-tool" data-nav-open="documents" aria-label="Documents" aria-expanded="false" aria-controls="sw-documents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg></button>'''+theme_control+'''<a class="button sw-contact" href="contact.html">Discuss a project</a><button type="button" class="sw-tool sw-menu-toggle" data-nav-open="mobile" aria-label="Open menu" aria-expanded="false" aria-controls="sw-mobile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div>
 <div class="sw-panel" id="sw-panel" role="region" aria-label="Site navigation" hidden><div class="sw-panel-top"><span id="sw-panel-label">Explore Subtleweigh</span><button type="button" class="sw-close" data-nav-close aria-label="Close navigation">Close <span aria-hidden="true">×</span></button></div>'''+''.join(panels)+'''
-<section class="sw-view sw-search" id="sw-search" data-nav-view="search" hidden><label for="sw-search-input">What are you looking for?</label><div class="sw-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="sw-search-input" type="search" placeholder="Search products, projects or documents" autocomplete="off"></div><p class="sw-search-status" role="status" aria-live="polite"></p><ul class="sw-search-results"></ul></section>
-<section class="sw-view sw-documents" id="sw-documents" data-nav-view="documents" hidden><h2>Documents &amp; resources</h2>'''+docs+'''<a class="text-link" href="resources.html">Explore all resources</a></section>
+<section class="sw-view lib-view" id="sw-search" data-nav-view="search" hidden>
+<div class="lib-head"><label for="sw-search-input">Search Subtleweigh</label><small>Ctrl / ⌘ K</small></div>
+<input id="sw-search-input" class="lib-input" type="search" placeholder="Try WS-400, pumps or ISO 9001" autocomplete="off">
+<div class="lib-filters" id="search-filters"></div><p id="search-status" role="status"></p><div id="search-results"></div></section>
+<section class="sw-view lib-view" id="sw-documents" data-nav-view="documents" hidden>
+<div class="lib-head"><label for="doc-input">Documents</label><a href="resources.html">All resources</a></div>
+<div class="lib-fields"><input id="doc-input" class="lib-input" type="search" placeholder="Search files" autocomplete="off">
+<select id="doc-format" aria-label="File format"><option value="">Format</option><option>PDF</option><option>PPTX</option><option>Image</option></select></div>
+<div class="lib-filters" id="doc-filters"></div>
+<div class="pack"><span id="doc-status" role="status"></span><button type="button" id="clear-pack" hidden>Clear</button><button type="button" id="export-pack" disabled>Download pack</button></div>
+<div id="doc-results"></div>
+<nav class="lib-more" aria-label="Online resources"><a href="panels.html">Panel catalogue</a><a href="artuk.html#specifications">ArTu K ratings</a><a href="resources.html#evidence">Test evidence</a><a href="contact.html?product=Technical%20documentation">Request documentation</a></nav></section>
 <nav class="sw-view sw-mobile" id="sw-mobile" data-nav-view="mobile" aria-label="Mobile navigation" hidden>'''+''.join(mobile)+'''<a class="button primary" href="contact.html">Discuss a project</a></nav></div></header><button type="button" class="sw-backdrop" data-nav-backdrop aria-label="Close navigation" tabindex="-1" hidden></button><script type="application/json" id="sw-search-index">'''+json.dumps(index).replace('<','\\u003c')+'''</script><noscript><nav class="sw-nojs" aria-label="Site pages">'''+''.join(f'<a href="{u}">{esc(l)}</a>' for l,u,_ in CATEGORIES)+'''<a href="fun.html">Playground</a><a href="resources.html">Resources</a><a href="contact.html">Contact</a></nav></noscript>'''
