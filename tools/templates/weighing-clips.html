@@ -1,0 +1,75 @@
+<!-- The supplied product photos share a 1536 x 1024 studio canvas.
+     The silhouettes separate each product from the studio lighting. -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <!-- Amplify the blue studio light toward indigo at the bright end.
+         The RGB rows sum to about one to preserve the neutral floor. -->
+    <filter id="w-studio-blue" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="
+         .48  .67 -.16  0  .016
+        -.24  .96  .28  0  .014
+          0  -.84 1.84  0 -.044
+          0    0    0   1   0"/>
+    </filter>
+    <!-- Neutral lifting eyes in both modes. In the dark studio, shift only
+         the narrow reflection on the right door frame toward the blue light. -->
+    <filter id="w-studio-metal" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feColorMatrix type="saturate" values="0" y="22%" height="2%" result="metal"/>
+      <feColorMatrix in="SourceGraphic" x="94.1%" width="1.4%" y="24%" height="43%" result="edge" values="
+        0  1.05 -.05  0  0
+        0   .78  .22  0  0
+        0  -.30 1.30  0  0
+        0    0    0   1  0"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="metal"/>
+        <feMergeNode in="edge"/>
+      </feMerge>
+    </filter>
+    <filter id="w-eye-metal" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feColorMatrix type="saturate" values="0" y="22%" height="2%" result="metal"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="metal"/>
+      </feMerge>
+    </filter>
+    <!-- Keep the openings in one even-odd path. Separate SVG use elements
+         can fill the holes when the browser combines the clip shapes. -->
+    <clipPath id="w-lineup-clip" clipPathUnits="objectBoundingBox" transform="scale(.000651041667 .0009765625)">
+      <path clip-rule="evenodd" d="
+        M383 245H1465V688H1463V706L387 709V691H384Z
+        M390.0 245v-1.5a6.5 7 0 1 1 5 0v1.5Z M392.5 232.5a4 4.5 0 1 0 0 9a4 4.5 0 1 0 0-9Z
+        M497.5 245v-1.5a6.5 7 0 1 1 5 0v1.5Z M500 232.5a4 4.5 0 1 0 0 9a4 4.5 0 1 0 0-9Z
+        M635.0 245v-1.5a6.5 7 0 1 1 5 0v1.5Z M637.5 232.5a4 4.5 0 1 0 0 9a4 4.5 0 1 0 0-9Z
+        M772.0 245v-1.5a6.5 7 0 1 1 5 0v1.5Z M774.5 232.5a4 4.5 0 1 0 0 9a4 4.5 0 1 0 0-9Z
+        M908.0 245v-1.5a6.5 7 0 1 1 5 0v1.5Z M910.5 232.5a4 4.5 0 1 0 0 9a4 4.5 0 1 0 0-9Z
+        M1043.5 245v-1.5a6.5 7 0 1 1 5 0v1.5Z M1046 232.5a4 4.5 0 1 0 0 9a4 4.5 0 1 0 0-9Z
+        M1179.0 245v-1.5a6.5 7 0 1 1 5 0v1.5Z M1181.5 232.5a4 4.5 0 1 0 0 9a4 4.5 0 1 0 0-9Z
+        M1317.0 245v-1.5a6.5 7 0 1 1 5 0v1.5Z M1319.5 232.5a4 4.5 0 1 0 0 9a4 4.5 0 1 0 0-9Z
+        M1451.0 245v-1.5a6.5 7 0 1 1 5 0v1.5Z M1453.5 232.5a4 4.5 0 1 0 0 9a4 4.5 0 1 0 0-9Z"/>
+    </clipPath>
+    <clipPath id="w-belt-clip" clipPathUnits="objectBoundingBox" transform="scale(.000651041667 .0009765625)">
+      <path clip-rule="evenodd" d="
+        M470 241L641 227 712 242V245L678 249 680 264 679 293 683 296 679 301V306L715 317V321L685 325V377L704 375V369
+        C679 366 682 351 738 350Q792 349 782 364L803 362V326L814 324V312L938 345 1099 322V281L1170 272 1443 322 1480 398 1476 567 1482 568V572L1376 605 1352 597V592L1249 548 1148 574 1122 565 820 644V664Q812 669 802 664V649
+        L690 679 692 754 687 756 688 782 699 795V798L647 811 546 717 354 768 335 741V720L326 721 324 717 314 718 313 704 324 702 323 695 332 691 330 649 373 639 312 571 267 578 262 567 271 564 271 546 267 547 267 531 270 530 269 497 331 486 355 480 354 467 342 455 341 431 533 402 504 327 472 314V312L508 308 507 299 503 294 508 290 506 265 508 256 470 244Z
+        M822 334V359L885 350Z
+        M1109 296V320L1154 318V345L1185 344 1183 352 1270 370 1343 358 1371 363 1380 414 1380 348Z"/>
+    </clipPath>
+    <clipPath id="w-dose-clip" clipPathUnits="objectBoundingBox" transform="scale(.000651041667 .0009765625)">
+      <path clip-rule="evenodd" d="
+        M751 122L911 72V69Q943 55 979 66V75L1189 109V116L1162 119 1156 141 1175 213Q1175 221 1169 220L1139 217 1127 260 1191 266V288H1181L1180 517 1204 520Q1232 525 1224 558L1258 561V571L1285 574V586L1281 587V609Q1314 606 1318 640L1343 644 1354 654Q1365 654 1358 672V678L1369 680V701L1261 722 1190 710V707L1207 705V668L1179 664 1178 837 1184 858 1200 862V866L1165 872 1128 862V860L1142 856V839L961 874 965 902 982 907V910L939 919 903 908V905L921 902 926 872 804 837V852L817 856V859L770 866 745 858V855L761 852 767 831 764 294 752 293V272L815 262 774 130 751 128Z
+        M797 296L825 297 877 463H868V455H865V463H839V468L854 469V552L833 553 831 582 835 585V605Q812 631 844 651L855 653V710H850V714L925 707V782L798 800Z
+        M1120 295L1148 292 1147 511Q1121 506 1108 517L1095 514V468H1111V463H1094V459H1090V463H1076Z
+        M1180 574L1206 573V611L1180 608Z M1095 558L1102 559V575L1084 574V554Z
+        M1128 657L1147 660 1146 805 1008 774V733L1106 721V717L1095 715V696Z
+        M961 739L978 737V775L961 777Z M961 799L974 797V818L961 820Z
+        M1013 800L1097 819 962 844V823L993 831 1028 824V820L1014 818Z
+        M845 818L925 804V841Z"/>
+    </clipPath>
+    <clipPath id="w-swc-clip" clipPathUnits="objectBoundingBox" transform="scale(.000651041667 .0009765625)">
+      <path d="M242 252Q251 226 283 226L903 232Q940 233 942 267L943 699Q943 728 914 732L280 742Q252 742 240 715L212 700V621Q212 616 233 612V337L212 333V266Q212 259 219 258Z
+        M979 233Q979 213 993 210L1016 206 1038 213 1117 202 1190 222Q1196 224 1196 233V250L1313 285 1368 277 1454 303Q1459 305 1459 312V361Q1459 367 1452 368L1413 378V583L1453 599Q1457 601 1457 607V673Q1457 680 1451 681L1354 709Q1351 740 1307 733L998 603Q979 596 979 573Z"/>
+    </clipPath>
+  </defs>
+</svg>

@@ -21,8 +21,8 @@ html.light .assembly-canvas text{fill:#2a2140}
 
 /* Light heroes: photo bleeds in from the right and dissolves into the page */
 @media (min-width: 1000px) {
-html.light body.panels-page .panel-story .panel-shade,html.light .artuk-hero .hero-shade{display:none}
-html.light body.panels-page .panel-story .panel-image,html.light .artuk-hero .hero-image{left:auto!important;right:0!important;top:0!important;height:100%!important;width:100%!important;max-width:none;object-fit:cover!important;object-position:right center!important;border-radius:0;box-shadow:none;
+html.light body.panels-page .panel-story .panel-shade{display:none}
+html.light body.panels-page .panel-story .panel-image{left:auto!important;right:0!important;top:0!important;height:100%!important;width:100%!important;max-width:none;object-fit:cover!important;object-position:right center!important;border-radius:0;box-shadow:none;
  -webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 36%,#000 62%),linear-gradient(0deg,transparent 0%,#000 18%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,transparent 36%,#000 62%),linear-gradient(0deg,transparent 0%,#000 18%);mask-composite:intersect!important}
 html.light body.panels-page .panel-story .panel-scene,html.light body.panels-page .panel-story .panel-scene::before,html.light body.panels-page .panel-story .panel-scene::after{border:0!important;box-shadow:none!important;outline:0!important}
 html.light body.panels-page .panel-story .panel-intro::before,html.light body.panels-page .panel-story .panel-intro::after,html.light body.panels-page .panel-story .panel-content::before,html.light body.panels-page .panel-story .panel-content::after,html.light body.panels-page .panel-story::before,html.light body.panels-page .panel-story::after{border:0!important;background:none!important;box-shadow:none!important}
@@ -30,8 +30,15 @@ html.light body.panels-page .panel-story .panel-scene{left:0!important;width:100
 html.light body.panels-page .panel-story .panel-intro{background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border:0!important}
 }
 
-/* Home hero (light): photo washes softly into the page, like the Power hero */
-html.light body.home-page .hero-shade{display:block!important;background:linear-gradient(90deg,#f4f3fa 0%,#f4f3fa 26%,#f4f3fae6 36%,#f4f3fa99 50%,#f4f3fa40 66%,#f4f3fa10 82%,transparent 100%),linear-gradient(0deg,#f4f3fa 0%,#f4f3fa00 26%),linear-gradient(180deg,#f4f3fa99 0%,transparent 18%)!important}
+/* Home hero (light): dedicated bright studio artwork, crisp equipment and quiet copy. */
+html.light body.home-page .home-hero{background:#f4f3fa!important}
+html.light body.home-page .hero-equipment{filter:none!important;opacity:1!important;mix-blend-mode:multiply}
+html.light body.home-page .hero-shade{display:block!important;background:linear-gradient(90deg,#f4f3fa 0%,#f4f3fa 20%,#f4f3fa80 31%,transparent 43%),linear-gradient(0deg,#f4f3fa 0%,transparent 12%)!important}
+html.light body.home-page .hero-content h1{color:#202332!important}
+html.light body.home-page .hero-content h1 em{color:#6835c7!important}
+html.light body.home-page .hero-description{color:#555663!important}
+html.light body.home-page .hero-actions .text-link{color:#382753!important;border-color:#86769f!important}
+html.light body.home-page .hero-caption,html.light body.home-page .hero-caption>span{color:#655b73!important}
 
 /* Group containers: no joining frame lines in light mode */
 html.light .w-loop,html.light .w-three,html.light .w-equipment-stage{border-color:transparent!important;outline:0!important;box-shadow:none!important}
@@ -39,7 +46,8 @@ html.light .w-loop,html.light .w-three,html.light .w-equipment-stage{border-colo
 html.light .sw-search-field{background:#fff!important;border:1px solid #d9d2ee!important;box-shadow:0 10px 30px -18px #3f1aa655!important}
 html.light .sw-search-field:focus-within{border-color:#7438ff!important;box-shadow:0 0 0 4px #7438ff1f!important}
 html.light .sw-search-field input,html.light .sw-search-field input:focus,html.light .sw-search-field input:focus-visible{outline:0!important;border:0!important;box-shadow:none!important;background:transparent!important}
-html.light body.automation-page main .panel-image:not(#zz1):not(#zz2):not(#zz3){height:auto!important;max-height:100%;margin-block:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 16%,#000 82%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 16%,#000 82%,transparent 100%)!important;-webkit-mask-composite:source-in!important;mask-composite:intersect!important;border-radius:0!important;box-shadow:none!important}
+html.light body.automation-page main section:not(#hardware) .panel-image:not(#zz1):not(#zz2):not(#zz3){height:auto!important;max-height:100%;margin-block:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 16%,#000 82%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 16%,#000 82%,transparent 100%)!important;-webkit-mask-composite:source-in!important;mask-composite:intersect!important;border-radius:0!important;box-shadow:none!important}
+html.light body.automation-page #hardware .auto-art img{background:#fff!important;border-color:#d2d5dd!important}
 
 /* Give original artwork its own surface while keeping copy on the light page. */
 html.light body.home-page #solutions .solution-stage {
@@ -99,7 +107,8 @@ html.light #material-behaviour option {
   }
 
   html.light body.home-page .hero-equipment {
-    mask-image: linear-gradient(180deg, transparent, #000 18%, #000 75%, transparent);
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
   }
 
   html.light body .company-hero .company-hero-media img.shot-backdrop {
@@ -126,11 +135,69 @@ html.light #material-behaviour option {
   }
 }
 
-/* The finish swatch represents an equipment colour, independent of the palette. */
-html.light .artuk-specs .ral-swatch {
-  background: #c5c7c4;
-  border-color: #a9aca8;
+/* The rainy plant scene remains photographic in both site appearances. */
+html.light body.home-page main>section.site-story{background:#101d21!important;color:#f6f5fa!important}
+html.light body.home-page .site-story-photo{filter:none!important;opacity:1!important}
+html.light body.home-page .site-story-shade{background:linear-gradient(90deg,#071317ba 0%,#07131775 40%,#07131710 78%),linear-gradient(0deg,#061015a6,transparent 27%)!important}
+html.light body.home-page .site-story h2,html.light body.home-page .site-story-link{color:#fbfaff!important}
+html.light body.home-page .site-story .eyebrow,html.light body.home-page .site-story .site-story-description,html.light body.home-page .site-story .site-story-caption{color:#e2e7e9!important}
+html.light body.home-page .site-story-link{border-color:#dce6eb80!important}
+@media(max-width:760px){html.light body.home-page .site-story-shade{background:linear-gradient(180deg,#061317a6,#0613176b 55%,#06131720 80%,#06131791)!important}}
+html.light .home-page .research{background:radial-gradient(ellipse at center,#fff,#eef1f9);color:#161d31}
+html.light .research .chapter-tag{color:#58456d}
+html.light .research .chapter-link{color:#543296}
+html.light .research article p{color:#444a60}
+html.light .product-select button[aria-pressed=true]{color:white;background:#151c31;border-color:#151c31}
+
+/* The daylight exposures have real alpha. Composite the four passes in isolation. */
+html.light .home-page .studio{
+ --violet:#673ab3;color:#16182c;
+ background:radial-gradient(ellipse 72% 61% at 50% 59%,#e8ebf5,transparent 81%),#fff;
+}
+html.light .studio-intro p,html.light .studio-nav small{color:#4f5267}
+html.light .studio-view{mix-blend-mode:normal}
+html.light .studio-scene{background:transparent;mask-image:none}
+html.light .studio-scene img{mix-blend-mode:plus-lighter}
+html.light .studio-view:before{
+ content:"";position:absolute;inset:44% 2% 11%;border-radius:50%;
+ background:#26314e47;filter:blur(clamp(4px,1vw,21px));
+}
+html.light .studio [data-zone="weighing"]{--glow:#12619d}
+html.light .studio [data-zone="power"]{--glow:#965212}
+html.light .studio-nav>div{--glow:var(--violet)}
+html.light .studio-nav button i{background:#fff;border-color:#ada2c1}
+html.light .studio-nav button i:after{background:#716183}
+html.light .studio-nav .is-lit button i{border-color:var(--glow)}
+html.light .studio-nav .is-lit button i:after{background:var(--glow)}
+html.light .studio-tooltip{background:#fff;color:#14172e;border-color:#c3bfd0;box-shadow:0 5px 15px #1722471a}
+html.light .research .product-photo{filter:drop-shadow(0 10px 10px #18223e24)}
+html.light .research #controller img{mix-blend-mode:normal;mask-image:none;clip-path:url(#controller-outline)}
+html.light #feeder img{filter:none}
+html.light .product-select button{border-color:#8e96ae}
+html.light .home-page .power-story{background:radial-gradient(ellipse at 70% 55%,#e2e4ed,transparent 55%),#fff}
+html.light .home-page .power-story>img{
+ aspect-ratio:1659/948;mask-image:none;clip-path:url(#mcc-outline);
+}
+@media(max-width:900px){
+ html.light .home-page .power-story>img{width:141%;max-width:none;margin:-7% 0 -8% -42%}
+}
+html.light #engineering .manufacturing-tabs button{color:#57556b}
+html.light #engineering .manufacturing-tabs button[aria-selected=true]{color:#56289d;border-bottom-color:#7341c6}
+html.light #engineering .manufacturing-main-photo{background:#fafaff}
+html.light #engineering .photo-gallery-overlay{
+ background:linear-gradient(transparent,#fafaffed 128px,#fafaff 100%);color:#16192e;
+}
+html.light #engineering .manufacturing-area>span:first-child{color:#52288d}
+html.light #engineering .manufacturing-area>span:last-child,
+html.light #engineering .manufacturing-description-content>p:last-child,
+html.light #engineering .photo-gallery-caption,html.light #engineering .photo-count{color:#38394e}
+html.light #engineering .gallery-arrow,html.light #engineering .photo-playback{background:#fffffff0;border-color:#847099;color:#322543}
+@media(max-width:760px){
+ html.light #engineering .photo-gallery-overlay{background:linear-gradient(transparent,#fafaffed 102px,#fafaff)}
+}
+html.light.page-snap #main .page-intro .intro-visual.product img[src$="/ws400-study.png"] {
+  background:radial-gradient(ellipse closest-side,#e4e6ee,transparent)!important;
+  filter:drop-shadow(0 12px 12px #25293920);
 }
 
-html.light [fill="#080d12" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#f2f3f8}html.light [fill="#0c111c" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#eaecf2}html.light [fill="#11111c" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#e7e7ee}html.light [fill="#11121e" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#e5e5ed}html.light [fill="#151422" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#deddeb}html.light [fill="#171624" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#dcdbe9}html.light [fill="#181727" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#d9d8e8}html.light [fill="#191726" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#dbd9e8}html.light [fill="#29213c" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#cbc3de}html.light [fill="#29233c" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#c9c3dc}html.light [fill="#352749" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#c4b6d8}html.light [fill="#719f99" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#608e88}html.light [fill="#74b5a5" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#437d6f}html.light [fill="#78c1b5" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#38796f}html.light [fill="#a99faf" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#5a5060}html.light [fill="#b9a9c5" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#4a3a56}html.light [fill="#bc96fa" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#2c056b}html.light [fill="#c4a381" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#715435}html.light [fill="#c7a3ff" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#2c0070}html.light [fill="#eee8f5" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){fill:#36224e}html.light [stroke="#3d405b" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#a4a7c2}html.light [stroke="#46516b" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#949fb9}html.light [stroke="#4c3b68" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#a897c4}html.light [stroke="#544165" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#ad9abe}html.light [stroke="#55515f" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#a4a0ae}html.light [stroke="#5b9d94" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#62a49b}html.light [stroke="#67507f" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#9780af}html.light [stroke="#78c1b5" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#38796f}html.light [stroke="#79717f" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#88808e}html.light [stroke="#7a6a8a" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#857595}html.light [stroke="#8f7ba5" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#6e5a84}html.light [stroke="#9b83b6" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#61497c}html.light [stroke="#9c8cae" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#615173}html.light [stroke="#9f8ab9" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#5b4675}html.light [stroke="#a48fc1" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#533e70}html.light [stroke="#a88cd4" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#402768}html.light [stroke="#a895bd" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#55426a}html.light [stroke="#ad9bc5" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#4c3a64}html.light [stroke="#b59acb" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#472f5b}html.light [stroke="#bd9bd8" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#42235a}html.light [stroke="#bf9fe8" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#34165b}html.light [stroke="#bfa3e5" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#331957}html.light [stroke="#c0a1e8" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#34165a}html.light [stroke="#c4a381" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#715435}html.light [stroke="#c6a4ff" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#2a0070}html.light [stroke="#c7a3ff" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#2c0070}html.light [stroke="#cbb1ef" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#32135d}html.light [stroke="#eee3ff" i]:not(:where(body.home-page #solutions .solution-stage,body.home-page #solutions .solution-stage *)){stroke:#2c0070}
-html.light body.home-page #solutions .solution-stage{--bg:#080813;--ink:#f5f3fb;--muted:#b5aec4;--purple:#7438ff;--line:#ffffff24;--site-bg:#080813;--site-surface:#11111f;--site-line:#ffffff22;--site-muted:#b9b3c9;--site-violet:#b99aef;--site-header:78px;--sw-nav-ground:#0d0b1c;--sw-nav-line:#ffffff20;--sw-nav-lav:#d3b9fa;--z:1;--dl-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11'/%3E%3Cpath d='M7 10.5l5 5 5-5'/%3E%3Cpath d='M5 20h14'/%3E%3C/svg%3E");--night:#080813;--font:'Manrope',Arial,sans-serif;color:#f5f3fb;background-color:#080813;color-scheme:dark}
+html.light [fill="#080d12" i]{fill:#f2f3f8}html.light [stroke="#cbb1ef" i]{stroke:#32135d}

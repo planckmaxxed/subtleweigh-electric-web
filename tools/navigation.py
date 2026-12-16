@@ -13,29 +13,35 @@ CATEGORIES = [
             ('APFC', 'panels.html#apfc', 'Power-factor correction for the load.'),
             ('VFD', 'panels.html#vfd', 'Variable-speed drives and integration.')], 'assets/pcc-hero.webp', 'Subtleweigh electrical panel lineup'),
         group('Systems & engineering', 'power.html', 'Specify the assembly around the electrical duty.', [
-            ('ABB ArTu K', 'artuk.html', 'Construction, separation and system ratings.'),
+            ('ABB ArTu K', 'artuk.html', 'Layouts, ratings and ABB authorisation.'),
             ('Busbar engineering', 'panels.html#busbars', 'The current-carrying spine of the panel.'),
             ('Energy metering', 'power.html#metering', 'Electrical measurement and plant interfaces.'),
-            ('Specifications', 'power.html#specifications', 'Define the duty and supporting evidence.')], 'assets/artuk-lineup-hero.png', 'ABB ArTu K switchboard lineup')]),
+            ('Specifications', 'power.html#specifications', 'Define the duty and supporting evidence.')], 'assets/artuk-exterior.jpg', 'ABB ArTu K switchboard lineup')]),
     ('Weighing', 'weighing.html', [
-        group('Feeders & scales', 'weighing.html', 'Measure material movement. Control the feed.', [
-            ('WS-400 belt weighfeeder', 'ws400.html', 'Components, application and model selection.'),
-            ('Weighing equipment', 'weighing.html#equipment', 'Belt scales, loss-in-weight and hopper weighing.'),
-            ('Feed control loop', 'weighing.html#control-loop', 'How load, speed and control work together.')], 'assets/weighing/belt-studio.webp', 'WS-400 belt weighfeeder'),
+        group('Feeding systems', 'weighing.html#equipment', 'Control bulk material feed rates.', [
+            ('WS-400 belt weigh feeder', 'ws400.html', 'Continuous gravimetric belt feeding.'),
+            ('LIW loss-in-weight feeder', 'liw.html', 'Screw dosing by weight change.'),
+            ('SFF solid flow feeder', 'sff.html', 'Control powder and granule flow.'),
+            ('RVF rotary vane feeder', 'rvf.html', 'Volumetric discharge into conveying lines.')], 'assets/weighing/products/ws400.webp', 'WS-400 belt weigh feeder'),
+        group('Weighing & measurement', 'weighing.html#measurement', 'Measure flow and inventory.', [
+            ('BW multi-idler belt weigher', 'bw.html', 'Belt scales for existing conveyors.'),
+            ('SFM solid flow meter', 'sfm.html', 'Gravity chute flow measurement.'),
+            ('BLMS bin level measuring system', 'blms.html', 'Silo, tank and hopper weighing.')], 'assets/weighing/products/bw.webp', 'Belt weigher'),
         group('Control electronics', 'weighing.html#swc64', 'Our electronics, integrated with the wider process.', [
-            ('SWC-64 controller', 'weighing.html#swc64', 'Measurement and feed-rate control.'),
-            ('Signal acquisition', 'weighing.html#acquisition', 'Panel and field interfaces.'),
+            ('SWC-64-ETH smart weighing controller', 'swc64.html', 'Measurement and feed-rate control.'),
+            ('Weighing brochures', 'weighing.html#downloads', 'Product PDF downloads.'),
+            ('DAS-32 signal acquisition', 'weighing.html#acquisition', 'Panel and field interfaces.'),
             ('Weighing panels', 'weighing.html#panels', 'Controllers, drives and plant communication.')], 'assets/weighing/controller.webp', 'Subtleweigh weighing controller')]),
     ('Automation', 'automation.html', [
         group('Process control', 'automation.html', 'Field instruments to the operator view.', [
             ('DCS', 'automation.html#overview', 'Distributed control systems.'),
+            ('DCS panels', 'automation.html#dcs-panels', 'Cabinet bays and I/O modules.'),
             ('PLC & I/O', 'automation.html#hardware', 'Controllers and field connections.'),
             ('Remote I/O', 'automation.html#remote-io', 'Interfaces close to the process.'),
             ('SCADA & operation', 'automation.html#scada', 'Operator visibility and supervision.'),
             ('Control desks', 'automation.html#configurations', 'Local control and operator stations.')], 'assets/automation/scada-control-room-clean.webp', 'Industrial operator control room'),
         group('Manufacturing operations', 'automation.html#mom', 'Connect the operating record across the plant.', [
             ('ABB MOM for Metals', 'automation.html#mom', 'Production, consumption, conditions and quality.'),
-            ('Giridhan case study', 'giridhan.html', 'A shared operating picture, live since December 2025.'),
             ('Programming & commissioning', 'automation.html#scope', 'Engineering that carries through to operation.')], 'assets/giridhan/production.png', 'Giridhan production screen from the ABB forum presentation')]),
     ('Industries', 'industries.html', [
         group('Applications', 'industries.html', 'Start with the process requirement.', [
@@ -45,7 +51,6 @@ CATEGORIES = [
             ('Power generation', 'industries.html#power-generation', 'Distribution and plant auxiliaries.'),
             ('Cement', 'industries.html#cement', 'Material handling and plant systems.')], 'assets/site/dri.webp', 'Industrial DRI plant'),
         group('Projects', 'industries.html#references', 'See the work in its operating context.', [
-            ('Giridhan · ABB MOM', 'giridhan.html', 'Platform, integration and everyday operation.'),
             ('Selected references', 'industries.html#references', 'Documented projects across industrial sectors.'),
             ('Our clients', 'index.html#projects', 'Power, steel, cement and industrial projects.')], 'assets/giridhan/process-conditions.png', 'Giridhan process trends')]),
     ('Company', 'company.html', [
@@ -63,7 +68,6 @@ CATEGORIES = [
 
 DOCUMENTS = [
     ('Company profile', 'assets/downloads/company-profile-supplied.pdf', 'PDF · Company capabilities'),
-    ('ABB ArTu K technical presentation', 'assets/artuk-technical-presentation.pdf', 'PDF · System construction and ratings'),
     ('ABB ArTu K authorisation', 'assets/artuk-certificate-2026.pdf', 'PDF · System integrator certificate'),
     ('ISO 9001:2015 certificate', 'assets/downloads/iso-9001-2026-2029.pdf', 'PDF · Management-system scope'),
     ('WS-400 product information', 'assets/downloads/ws400-product-information.pptx', 'PowerPoint · Weighfeeder details'),
@@ -91,7 +95,11 @@ def header(active='', *, include_theme=True):
         panels.append(f'<section id="sw-category-{i}" class="sw-mega sw-view" data-nav-view="category-{i}" aria-label="{esc(label)} menu" hidden><div class="sw-sidebar"><p>{esc(label)}</p><div role="tablist" aria-label="{esc(label)}" aria-orientation="vertical">'+''.join(tabs)+f'</div><a class="sw-overview" href="{url}">{esc(label)} overview</a></div>'+''.join(panes)+'</section>')
         mobile.append(f'<details class="sw-mobile-category"><summary>{esc(label)}</summary><a class="sw-overview" href="{url}">{esc(label)} overview</a>'+''.join(mobile_groups)+'</details>')
         index.append(dict(title=label+' overview',href=url,context='Page',description=''))
+    # Discoverable by a deliberate search, without a site-wide promotional link.
+    index.append(dict(title='Giridhan case study', href='giridhan.html', context='Automation', description='ABB MOM for Metals'))
     index.extend(dict(title=t,href=u,context=d,description='') for t,u,d in DOCUMENTS)
+    index.append(dict(title='Fun', href='fun.html', context='Interactive 3D plant tour',
+                      description='Explore a sponge iron plant, the panel room, control room and Ore Catcher game.'))
     docs=links_html(DOCUMENTS)
     return '''<div class="sw-header-space"></div><header class="sw-header" data-site-navigation>
 <div class="sw-bar"><a href="index.html" class="global-brand" aria-label="Subtleweigh Electric home"><img src="assets/logo-mark.svg" width="35" height="40" alt=""><span>subtleweigh<small>ELECTRIC</small></span></a>
@@ -100,4 +108,4 @@ def header(active='', *, include_theme=True):
 <div class="sw-panel" id="sw-panel" role="region" aria-label="Site navigation" hidden><div class="sw-panel-top"><span id="sw-panel-label">Explore Subtleweigh</span><button type="button" class="sw-close" data-nav-close aria-label="Close navigation">Close <span aria-hidden="true">×</span></button></div>'''+''.join(panels)+'''
 <section class="sw-view sw-search" id="sw-search" data-nav-view="search" hidden><label for="sw-search-input">What are you looking for?</label><div class="sw-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="sw-search-input" type="search" placeholder="Search products, projects or documents" autocomplete="off"></div><p class="sw-search-status" role="status" aria-live="polite"></p><ul class="sw-search-results"></ul></section>
 <section class="sw-view sw-documents" id="sw-documents" data-nav-view="documents" hidden><h2>Documents &amp; resources</h2>'''+docs+'''<a class="text-link" href="resources.html">Explore all resources</a></section>
-<nav class="sw-view sw-mobile" id="sw-mobile" data-nav-view="mobile" aria-label="Mobile navigation" hidden>'''+''.join(mobile)+'''<a class="button primary" href="contact.html">Discuss a project</a></nav></div></header><button type="button" class="sw-backdrop" data-nav-backdrop aria-label="Close navigation" tabindex="-1" hidden></button><script type="application/json" id="sw-search-index">'''+json.dumps(index).replace('<','\\u003c')+'''</script><noscript><nav class="sw-nojs" aria-label="Site pages">'''+''.join(f'<a href="{u}">{esc(l)}</a>' for l,u,_ in CATEGORIES)+'''<a href="resources.html">Resources</a><a href="contact.html">Contact</a></nav></noscript>'''
+<nav class="sw-view sw-mobile" id="sw-mobile" data-nav-view="mobile" aria-label="Mobile navigation" hidden>'''+''.join(mobile)+'''<a class="button primary" href="contact.html">Discuss a project</a></nav></div></header><button type="button" class="sw-backdrop" data-nav-backdrop aria-label="Close navigation" tabindex="-1" hidden></button><script type="application/json" id="sw-search-index">'''+json.dumps(index).replace('<','\\u003c')+'''</script><noscript><nav class="sw-nojs" aria-label="Site pages">'''+''.join(f'<a href="{u}">{esc(l)}</a>' for l,u,_ in CATEGORIES)+'''<a href="fun.html">Fun</a><a href="resources.html">Resources</a><a href="contact.html">Contact</a></nav></noscript>'''

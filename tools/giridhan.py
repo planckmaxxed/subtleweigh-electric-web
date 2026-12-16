@@ -9,11 +9,28 @@ SCREENS = [
 def feature():
     return '''<section class="mom-feature" id="giridhan" aria-labelledby="mom-feature-title"><div class="wrap mom-feature-grid"><div class="mom-feature-copy"><p class="eyebrow">GIRIDHAN · ABB MOM FOR METALS</p><h2 id="mom-feature-title">One operating picture.<br><em>Across the plant.</em></h2><p>Subtleweigh integrated ABB’s MOM platform at Giridhan, bringing production, consumption, downtime, process conditions and laboratory results into a shared operating record.</p><a class="button primary" href="giridhan.html">Explore the case study</a><p class="mom-live">Live since December 2025</p></div><figure class="mom-feature-visual"><a href="giridhan.html#operating-record" aria-label="Explore Giridhan’s operating screens"><img src="assets/giridhan/production.png" width="1920" height="1080" loading="lazy" alt="Giridhan production dashboard from the ABB MOM implementation"></a><figcaption><span>Giridhan · Production overview</span><span>ABB platform. Subtleweigh integration.</span></figcaption></figure></div></section>'''
 
-def relationship():
-    return '''<section class="content-section abb-relationship" id="abb"><div class="wrap"><div class="section-head"><div><p class="eyebrow">OUR RELATIONSHIP WITH ABB</p><h2>Built on engineering.<br>Carried through to operation.</h2></div><p class="section-copy">ABB’s automation platforms and Subtleweigh’s engineering, manufacturing and commissioning capabilities come together on the plant floor.</p></div><div class="abb-journey"><article><h3>ABB Freelance</h3><p>The early automation projects that helped build the relationship.</p></article><article><h3>System 800xA</h3><p>Engineering and integration for larger, more complex plants.</p></article><article><h3>MOM for Metals</h3><p>A shared operating record, demonstrated by the Giridhan implementation.</p></article></div><div class="mom-related"><p>Different capabilities, with responsibility for making them work together.</p><a class="text-link" href="giridhan.html">Explore the Giridhan project</a></div></div></section>'''
-
 def automation_feature():
-    return '''<section class="content-section panel-shared mom-intro" id="mom"><div class="wrap"><div class="section-head"><div><p class="eyebrow">MANUFACTURING OPERATIONS</p><h2>Connect the knowledge<br>across your plant.</h2></div><p class="section-copy">Manufacturing Operations Management (MOM) connects the operating record beyond individual control systems. Production, consumption, downtime, process conditions and laboratory results become part of the same review.</p></div><div class="mom-related"><p>At Giridhan, ABB supplied the MOM platform, Subtleweigh integrated it, and the plant made it part of daily operations.</p><a class="button outline" href="giridhan.html">See the Giridhan case study</a></div></div></section>'''
+    return '''<section id="mom" aria-labelledby="mom-title"><div class="au-inner au-layout">
+      <div class="au-copy">
+        <p class="au-label">ABB MOM for Metals</p>
+        <h2 id="mom-title">Where did the shift<br> lose output?</h2>
+        <p class="au-body">Manufacturing Operations Management (MOM) puts production and downtime on one timeline. Teams can check material use, process conditions and lab results for the same run.</p>
+        <p class="au-body">At Giridhan, Subtleweigh integrated ABB’s platform with the plant’s systems.</p>
+        <div class="au-actions"><a class="au-primary" href="giridhan.html">See the Giridhan case study ↗</a></div>
+      </div>
+      <figure class="au-board shift" aria-labelledby="shift-title">
+        <figcaption class="au-board-head"><span id="shift-title">Cumulative output (t)</span><span>Illustrative shift</span></figcaption>
+        <div class="shift-key"><span>Actual</span><span>Plan</span></div>
+        <div class="shift-plot"></div>
+        <div class="shift-times" role="group" aria-label="Inspect shift milestones">
+          <button type="button" aria-pressed="false">10:00 <span>On plan</span></button>
+          <button type="button" aria-pressed="true">12:00 <span>Restart</span></button>
+          <button type="button" aria-pressed="false">16:00 <span>Shift end</span></button>
+        </div>
+        <p class="au-answer" aria-live="polite" aria-atomic="true"></p>
+      </figure>
+    </div></section>'''
+
 
 def case_content():
     tabs=''.join(f'<button type="button" role="tab" id="mom-tab-{key}" aria-controls="mom-screen-{key}" aria-selected="{str(i==0).lower()}" tabindex="{0 if i==0 else -1}">{label}</button>' for i,(key,label,*_) in enumerate(SCREENS))

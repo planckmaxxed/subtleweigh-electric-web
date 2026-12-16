@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#080b0f">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="navigation.css">
-<link rel="stylesheet" href="careers.css">
+<link rel="stylesheet" href="careers.css?v=20261215-apply">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -32,44 +32,19 @@
   </span>Choose your build</h2>
   <div id="classes" role="group" aria-label="Select class"></div>
  </section>
- <section class="art" aria-label="Character portrait">
-  <div id="photo" role="button" tabindex="0" aria-label="Zoom portrait" aria-pressed="false">
-    <canvas id="hero" aria-hidden="true"></canvas>
-  </div>
-  <canvas id="fire" aria-hidden="true"></canvas>
-  <div class="tools">
-   <div id="looks" role="group" aria-label="Avatar. Drag or choose a symbol" aria-keyshortcuts="/">
-    <div class="track" aria-hidden="true"><i></i></div>
-    <button type="button" title="Crescent · Shiva" aria-label="Crescent" data-ascii="(">
-     <svg viewBox="0 0 36 36" aria-hidden="true">
-      <path fill="currentColor" stroke="none" d="M18 2.5A15.5 15.5 0 1 0 33.5 21C19 29 7 13 18 2.5Z"/>
-      <path fill="currentColor" stroke="none" d="M25 3 27 9 33 11 27 13 25 19 23 13 17 11 23 9Z"/>
-     </svg>
-    </button>
-    <button type="button" title="The Source" aria-label="The Source" data-ascii="&lt;*&gt;">
-     <svg viewBox="0 0 36 36" aria-hidden="true">
-      <circle cx="18" cy="18" r="11.8"/>
-      <path d="m18 1 4.4 12.6L35 18l-12.6 4.4L18 35l-4.4-12.6L1 18l12.6-4.4Z" fill="#080d12"/>
-      <path fill="currentColor" stroke="none" d="m18 10 2.1 5.9L26 18l-5.9 2.1L18 26l-2.1-5.9L10 18l5.9-2.1z"/>
-     </svg>
-    </button>
-    <button type="button" title="Flame · Shakti" aria-label="Flame" data-ascii="^">
-     <svg viewBox="0 0 36 36" aria-hidden="true">
-      <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M18 1C21 10 8 12 12 22c-4-2-5-6-5-8C-1 28 11 34 18 34c9 0 17-8 12-21 0 3-2 5-4 6 2-9-4-14-8-18ZM18 32c-9-3 0-9 1-16 1 5 9 12-1 16Z"/>
-     </svg>
-    </button>
-   </div>
-   <span id="avatarName" aria-hidden="true"></span>
-  </div>
- </section>
  <div class="buildPane">
   <section id="profile" aria-live="polite" aria-label="Build profile">
    <div class="eyebrow mono">Class <span id="classIndex"></span> <em>/ 06</em></div>
    <h1><span></span><canvas aria-hidden="true"></canvas></h1>
    <h3 id="role"></h3>
+   <h4 class="statTitle">Your work</h4>
    <p id="mission"></p>
    <h4 class="statTitle">Skill profile</h4>
    <div id="stats"></div>
+   <div class="projectPrompt">
+    <h4 class="statTitle">Application question</h4>
+    <p id="projectQuestion"></p>
+   </div>
   </section>
   <aside class="companion" aria-label="Class companion">
    <button id="buddy" type="button" aria-expanded="false" aria-controls="speech">
@@ -103,7 +78,7 @@
  </div>
 </main>
 <footer class="global-footer"><div class="container">
- <div class="keys"><kbd>←</kbd><kbd>→</kbd> Switch class <kbd class="consoleKey" title="Forward slash"><span aria-hidden="true">&gt;</span>/</kbd> Switch avatar</div>
+ <div class="keys"><kbd>←</kbd><kbd>→</kbd> Switch class</div>
  <div class="careerActions" role="group" aria-label="Careers controls">
   <button id="render" role="switch" aria-label="ASCII mode" aria-checked="false" title="Switch the entire page to ASCII">ASCII<span aria-hidden="true"></span></button>
  <button id="show" aria-label="Compare classes" aria-haspopup="dialog"><svg><use href="#compare"/></svg>Compare<span> classes</span></button>
@@ -118,7 +93,36 @@
 <dialog id="application" aria-labelledby="applicationTitle className">
  <div class="applicationLayout">
   <div class="identity">
-   <div class="thumb"><img alt=""><canvas aria-hidden="true"></canvas></div>
+   <section class="art" aria-label="Character portrait">
+  <div id="photo" role="button" tabindex="0" aria-label="Zoom portrait" aria-pressed="false">
+    <canvas id="hero" aria-hidden="true"></canvas>
+  </div>
+  <canvas id="fire" aria-hidden="true"></canvas>
+  <div class="tools">
+   <div id="looks" role="group" aria-label="Choose your avatar" aria-keyshortcuts="/">
+    <div class="track" aria-hidden="true"><i></i></div>
+    <button type="button" title="Crescent · Shiva" aria-label="Crescent · Male" data-ascii="(">
+     <svg viewBox="0 0 36 36" aria-hidden="true">
+      <path fill="currentColor" stroke="none" d="M18 2.5A15.5 15.5 0 1 0 33.5 21C19 29 7 13 18 2.5Z"/>
+      <path fill="currentColor" stroke="none" d="M25 3 27 9 33 11 27 13 25 19 23 13 17 11 23 9Z"/>
+     </svg>
+    </button>
+    <button type="button" title="The Source" aria-label="The Source" data-ascii="&lt;*&gt;">
+     <svg viewBox="0 0 36 36" aria-hidden="true">
+      <circle cx="18" cy="18" r="11.8"/>
+      <path d="m18 1 4.4 12.6L35 18l-12.6 4.4L18 35l-4.4-12.6L1 18l12.6-4.4Z" fill="#080d12"/>
+      <path fill="currentColor" stroke="none" d="m18 10 2.1 5.9L26 18l-5.9 2.1L18 26l-2.1-5.9L10 18l5.9-2.1z"/>
+     </svg>
+    </button>
+    <button type="button" title="Flame · Shakti" aria-label="Flame · Female" data-ascii="^">
+     <svg viewBox="0 0 36 36" aria-hidden="true">
+      <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M18 1C21 10 8 12 12 22c-4-2-5-6-5-8C-1 28 11 34 18 34c9 0 17-8 12-21 0 3-2 5-4 6 2-9-4-14-8-18ZM18 32c-9-3 0-9 1-16 1 5 9 12-1 16Z"/>
+     </svg>
+    </button>
+   </div>
+   <span id="avatarName" aria-hidden="true"></span>
+  </div>
+ </section>
    <div class="identityText">
     <div class="mono eyebrow" id="classTag"></div>
     <strong id="className"></strong>
@@ -165,5 +169,5 @@
  </div>
 </dialog>
 <script src="navigation.js"></script>
-<script src="careers.js?v=20261214-dark-only"></script>
+<script src="careers.js?v=20261215-apply"></script>
 </body></html>

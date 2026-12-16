@@ -1,0 +1,466 @@
+.power-page main {
+  --paper: #090914;
+  --tint: #0e0e1b;
+  --grid: #aaa3e00b;
+  background: var(--paper);
+  color: var(--pm-fg);
+  --gap: clamp(22px, 3.4vh, 46px);
+}
+html.light .power-page main {
+  --paper: #f7f7fc;
+  --tint: #f0eff7;
+  --grid: #4830690c;
+}
+html body.power-page main > section {
+  box-sizing: border-box;
+  position: relative;
+  background: var(--paper);
+  color: var(--pm-fg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(44px, 8vw, 75px) 0 !important;
+}
+.power-page .pw-anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+html body.power-page main > section > .wrap {
+  width: min(90%, 1440px);
+  max-width: none;
+  margin: auto;
+  display: block;
+  padding: 0;
+}
+.power-page main :is(h1, h2, h3, p, figure) {
+  margin: 0;
+}
+.power-page main .pw-kicker,
+.pw-board-title span {
+  font-size: clamp(11px, 0.86vw, 14px);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  line-height: 1.4;
+}
+.power-page main .pw-kicker {
+  margin-bottom: clamp(14px, 2.2vh, 26px);
+}
+html .power-page main > section h2,
+html body.power-page #overview h2 {
+  margin: 0;
+  max-width: none;
+  color: var(--pm-fg);
+  font-weight: 400;
+  font-size: clamp(36px, min(4.2vw, 6.6vh), 72px);
+  line-height: 1.09;
+  letter-spacing: -0.052em;
+}
+.power-page main > section h3 {
+  font: inherit;
+  font-size: clamp(25px, 2.15vw, 37px);
+  letter-spacing: -0.04em;
+  color: var(--pm-fg);
+  line-height: 1.25;
+}
+.power-page main .pw-copy,
+.power-page main :is(.pw-heading, .section-head) > p,
+.pw-pair p,
+.power-page main .pw-reading {
+  font-size: clamp(16px, 1.23vw, 20px);
+  color: var(--pm-muted);
+  line-height: 1.65;
+  max-width: 43ch;
+  text-wrap: pretty;
+}
+.power-page main .pw-copy {
+  margin: var(--gap) 0;
+}
+.power-page .pw-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px 28px;
+  flex-wrap: wrap;
+}
+.power-page main a.pw-link {
+  display: inline-block;
+  width: fit-content;
+  font-size: clamp(15px, 1.05vw, 17px);
+  line-height: 1.6;
+  text-decoration: none;
+  color: var(--pm-fg);
+  border-bottom: 1px solid var(--accent);
+  padding: 5px 0;
+  transition: color 0.2s;
+}
+.power-page main a.pw-link:hover,
+.power-page main .pw-resources a:hover {
+  color: var(--accent);
+}
+.power-page main :is(a, button):focus-visible {
+  outline: 2px solid var(--active);
+  outline-offset: 4px;
+}
+.power-page main .button.primary {
+  color: #fff;
+  background: var(--pm-fill);
+  padding: 16px 24px;
+  border: 0;
+  border-radius: 60px;
+  font-size: clamp(15px, 1.08vw, 17px);
+}
+.power-page main .button.primary:hover {
+  filter: brightness(1.12);
+}
+html body.power-page main > .power-hero {
+  isolation: isolate;
+  overflow: hidden !important;
+  min-height: calc(100svh - var(--snap-top, 172px));
+}
+.power-hero-bg {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(61%, calc(50% + 175px));
+  z-index: -1;
+}
+.power-hero-bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.power-hero-bg:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--paper), transparent 38%),
+    linear-gradient(0deg, var(--paper), transparent 23% 80%, var(--paper));
+}
+.power-page main .power-hero h1 {
+  font-size: clamp(46px, min(5.6vw, 9vh), 96px);
+  line-height: 1.04;
+  font-weight: 400;
+  letter-spacing: -0.062em;
+  color: var(--pm-fg);
+}
+.power-page .power-hero em {
+  color: var(--accent);
+  font-style: normal;
+}
+.power-page main .power-hero .pw-copy {
+  width: 38%;
+}
+html body.power-page #overview .section-head,
+.pw-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 5%;
+  margin: 0;
+}
+.power-page main :is(.pw-heading, .section-head) > p {
+  width: 35%;
+  max-width: 39ch;
+}
+html body.power-page main > #systems {
+  background: var(--tint);
+}
+.pw-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6%;
+  margin-top: var(--gap);
+}
+.pw-pair article {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  min-width: 0;
+}
+.pw-drawing,
+.pw-instrument {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.pw-drawing {
+  width: 100%;
+  height: clamp(225px, 37vh, 435px);
+  padding-block: 12px;
+  box-sizing: border-box;
+  border-block: 1px solid var(--pm-rule);
+}
+.pw-drawing svg,
+.pw-instrument svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pw-board-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+  margin: clamp(15px, 2.6vh, 36px) 0 12px;
+}
+.pw-board-title span {
+  letter-spacing: 0.08em;
+}
+.pw-pair p {
+  max-width: 58ch;
+  font-size: clamp(15px, 1.11vw, 18px);
+  margin-bottom: 14px;
+}
+.pw-pair .pw-link {
+  margin-top: auto;
+}
+html body.power-page main > section > .pw-meter {
+  display: grid;
+  grid-template-columns: 39fr 55fr;
+  gap: 5%;
+  align-items: center;
+}
+.pw-options:not([hidden]) {
+  display: flex;
+  gap: clamp(14px, 2vw, 35px);
+  border-bottom: 1px solid var(--pm-rule);
+}
+.pw-options button {
+  color: var(--pm-muted);
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  font-size: clamp(16px, 1.23vw, 21px);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 10px 0 14px;
+}
+.pw-options button[aria-pressed='true'],
+.pw-options button:hover {
+  color: var(--accent);
+  border-bottom-color: currentColor;
+}
+.power-page main .pw-reading {
+  margin: 18px 0;
+  min-height: 3.3em;
+  font-size: clamp(15px, 1.12vw, 18px);
+  color: var(--pm-fg);
+}
+.pw-instrument {
+  box-sizing: border-box;
+  padding: clamp(12px, 3vh, 32px) 0;
+  border-block: 1px solid var(--pm-rule);
+}
+.power-page .pw-instrument figcaption {
+  text-align: center;
+  font-size: clamp(13px, 1vw, 16px);
+  margin-top: 20px;
+  letter-spacing: 0.03em;
+  color: var(--pm-muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #pw-curve polyline {
+    stroke-dasharray: 1;
+    animation: pw-line 0.65s ease-out;
+  }
+  @keyframes pw-line {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+html body.power-page main > #enquiry {
+  background: linear-gradient(125deg, var(--tint) 40%, var(--wash));
+}
+html body.power-page main > section > .pw-end {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 10%;
+  align-items: center;
+}
+.pw-resources h3 {
+  margin-bottom: var(--gap) !important;
+}
+.pw-resources a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--pm-fg);
+  border-top: 1px solid var(--pm-rule);
+  text-decoration: none;
+  font-size: clamp(16px, 1.3vw, 22px);
+  padding: clamp(14px, 2.3vh, 26px) 0;
+}
+.pw-resources a span {
+  color: var(--accent);
+}
+@media (min-width: 761px) and (min-height: 560px) {
+  html.page-snap body.power-page main > section {
+    min-height: calc(var(--vh, 100svh) - var(--snap-top, 135px)) !important;
+    padding-block: clamp(16px, 2.2vh, 32px) !important;
+  }
+  html.page-snap body.power-page main > #enquiry {
+    padding-block: 6vh !important;
+  }
+  html.page-snap body.power-page main > #overview > .wrap {
+    max-width: max(1000px, calc(var(--vh, 100svh) * 1.52));
+  }
+}
+@media (min-width: 761px) and (max-width: 975px) {
+  .power-hero-bg {
+    width: 55%;
+  }
+  .power-hero-bg:after {
+    background:
+      linear-gradient(90deg, var(--paper) 6%, transparent 48%),
+      linear-gradient(0deg, var(--paper), transparent 23% 80%, var(--paper));
+  }
+}
+@media (max-width: 900px) {
+  .power-page main .power-hero .pw-copy {
+    width: 43%;
+  }
+  .power-page main .power-hero h1 {
+    font-size: 5.9vw;
+  }
+  .power-page main .pw-actions {
+    gap: 16px;
+  }
+  .power-page main .pm-products a.pw-link {
+    font-size: 14px;
+  }
+  .pw-board-title {
+    align-items: start;
+    flex-direction: column-reverse;
+    gap: 4px;
+  }
+  .pw-drawing {
+    height: 26vw;
+  }
+  .power-page main .pw-kicker {
+    margin-bottom: 13px;
+  }
+  .power-page .pw-heading,
+  html body.power-page #overview .section-head {
+    display: block;
+  }
+  .power-page main :is(.pw-heading, .section-head) > p {
+    margin-top: 12px;
+    width: auto;
+    max-width: 56ch;
+  }
+}
+@media (max-width: 760px) {
+  html.page-snap {
+    scroll-padding-top: var(--snap-top, 172px);
+  }
+  .power-page .about-sections {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .power-page .about-sections a {
+    padding-inline: clamp(4px, 1.5vw, 10px);
+    font-size: clamp(11px, 3.2vw, 13px);
+  }
+  html body.power-page main > #metering {
+    padding-block: 30px !important;
+  }
+  .power-page main .pw-options button {
+    padding-bottom: 10px;
+  }
+  html body.power-page main > section > .pw-meter {
+    gap: 18px;
+  }
+  .power-page main .pw-instrument figcaption {
+    margin: 6px 0;
+  }
+  .power-page main .pw-reading {
+    margin: 10px 0;
+  }
+  html body.power-page main > section > .wrap {
+    width: 89%;
+  }
+  html body.power-page main > .power-hero {
+    justify-content: start;
+    padding-top: 36px !important;
+    padding-bottom: 61vw !important;
+  }
+  .power-hero-bg {
+    inset: auto 0 0;
+    width: 100%;
+    height: 62vw;
+  }
+  .power-hero-bg:after {
+    background: linear-gradient(0deg, var(--paper), transparent 17% 80%, var(--paper));
+  }
+  html body.power-page main > .power-hero > .wrap {
+    margin: auto;
+  }
+  .power-page main .power-hero .pw-copy {
+    width: auto;
+  }
+  .power-page main .power-hero h1 {
+    font-size: clamp(40px, 11vw, 66px);
+  }
+  .power-page main .button.primary {
+    padding: 13px 17px;
+    font-size: 14px;
+  }
+  .power-page main a.pw-link {
+    font-size: 14px;
+  }
+  .power-page .pw-actions {
+    gap: 12px 18px;
+  }
+  .power-page main .pw-copy {
+    margin: 20px 0;
+  }
+  .pw-pair,
+  html body.power-page main > section > .pw-end,
+  html body.power-page main > section > .pw-meter {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .pw-drawing {
+    height: clamp(190px, 55vw, 325px);
+  }
+  .pw-board-title {
+    align-items: center;
+    flex-direction: row;
+  }
+  .pw-board-title span {
+    font-size: 10px;
+  }
+  .pw-instrument {
+    padding: 12px 0;
+  }
+  .power-page .pw-instrument figcaption {
+    margin-top: 12px;
+    font-size: 12px;
+  }
+  .pw-options button {
+    flex: 1;
+  }
+  .power-page main .pm-products a.pw-link {
+    font-size: 13px;
+  }
+}
+@media (max-width: 390px) {
+  .pw-board-title {
+    align-items: start;
+    flex-direction: column-reverse;
+  }
+  .power-page main .power-hero .pw-actions a {
+    font-size: 13px;
+  }
+}

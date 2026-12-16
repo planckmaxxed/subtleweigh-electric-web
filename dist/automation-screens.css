@@ -6,6 +6,12 @@
 @media(min-width:761px){.automation-page.x2 [data-reading-step].on{opacity:1!important;transform:none!important;visibility:visible!important}}
 
 /* Overview: picture fades into the page on every side; pill tags and solid/outline buttons */
+/* Use intrinsic image dimensions inside the centred flex frame. Its lower inset
+   matches the reading column's padding so the cabinets align with the copy. */
+@media(min-width:761px){
+html body.automation-page #overview .auto-art{bottom:70px}
+html body.automation-page #overview .auto-art img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+}
 @media(min-width:761px){html body.automation-page #overview .auto-art img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 86%,transparent 100%),linear-gradient(0deg,transparent 0,#000 18%,#000 84%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 86%,transparent 100%),linear-gradient(0deg,transparent 0,#000 18%,#000 84%,transparent 100%);mask-composite:intersect}
 html body.automation-page #overview .eyebrow{color:#b99aef!important;letter-spacing:2px}
 html body.automation-page #overview .panel-description{font-size:18px!important;line-height:1.65!important;color:#cfc8dc!important}
@@ -34,17 +40,11 @@ html body.automation-page #hardware .panel-highlights span::before,html body.aut
 html body.automation-page #hardware .actions{gap:12px!important}
 html body.automation-page #hardware .actions .panel-enquire{padding:12px 22px;border-radius:30px;background:#7438ff;color:#fff!important;border:0!important;text-decoration:none!important}
 html body.automation-page #hardware .actions .panel-enquire.secondary{background:transparent;border:1px solid #ffffff40!important}}
-/* PLC & I/O: brighter photo with a wider, softer fade on every edge */
-@media(min-width:761px){
-html body.automation-page #hardware .auto-art img{filter:brightness(1.22) contrast(1.05) saturate(1.1)!important;
--webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 98%)!important;-webkit-mask-composite:source-over!important;
-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 98%)!important;mask-composite:add!important}
-}
-@media(min-width:761px){
-html body.automation-page #hardware .auto-art img{
--webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%,#000 80%,transparent 100%),linear-gradient(0deg,transparent 0,#000 32%,#000 70%,transparent 100%)!important;-webkit-mask-composite:source-in!important;
-mask-image:linear-gradient(90deg,transparent 0,#000 24%,#000 80%,transparent 100%),linear-gradient(0deg,transparent 0,#000 32%,#000 70%,transparent 100%)!important;mask-composite:intersect!important}
-}
+/* PLC & I/O: show the complete technical photograph at its original contrast. */
+html body.automation-page #hardware .auto-art::before{content:none}
+html body.automation-page #hardware .auto-art img{width:100%;height:auto;max-height:100%;object-fit:contain;filter:none!important;-webkit-mask-image:none!important;mask-image:none!important;border:1px solid #41424e;border-radius:6px;padding:10px;background:#16161f;box-shadow:none!important}
+@media(min-width:761px){html body.automation-page #hardware .auto-art{left:45%;right:4%;bottom:70px}}
+@media(max-width:760px){html body.automation-page #hardware .auto-art{padding:12px 20px 25px}html body.automation-page #hardware .auto-art img{padding:6px}}
 /* Remote I/O: same treatment as overview and PLC & I/O */
 @media(min-width:761px){
 html body.automation-page #remote-io .eyebrow{color:#b99aef!important;letter-spacing:2px}

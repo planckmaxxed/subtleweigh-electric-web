@@ -1,0 +1,173 @@
+/* Weighing only. Shared navigation and the rest of the site keep their own theme. */
+html:not(.light) body.weighing-page {
+  --graphite: #080b14;
+  --surface: #101729;
+  --ink: #fbfcff;
+  --titanium: #b7ccff;
+  --w-muted: #c4cee4;
+  --w-accent: #84b4ff;
+  --w-crimson: #df0034;
+  --w-crimson-hover: #eb003e;
+  --w-flare: #ff2457;
+  --rule: #ffffff1c;
+  --site-bg: var(--graphite);
+  --site-surface: var(--surface);
+  --site-muted: var(--w-muted);
+  --site-violet: var(--w-accent);
+  --theme-control-ink: var(--ink);
+  --theme-control-border: #717c8c;
+  --theme-control-hover: #ffffff0b;
+  --theme-control-focus: var(--w-accent);
+  --sw-nav-ground: var(--surface);
+  --sw-nav-lav: var(--w-accent);
+  color: var(--ink);
+  background: var(--graphite);
+
+  & :is(#main, #main > section, .global-footer, .sw-header, .route-nav) {
+    background: var(--graphite) !important;
+    color: var(--ink);
+    border-color: var(--rule);
+  }
+  & :is(.sw-review, .sw-sheet) {
+    --active: var(--ink);
+    --muted: var(--titanium);
+    --surface: #101729;
+  }
+  & .sw-header :is(.sw-category, .sw-tool, .sw-contact, .global-brand),
+  & .route-nav .about-tab[aria-current="page"] { color: var(--ink); }
+  & .sw-header .sw-contact { border-color: #717c8c; background: transparent; }
+  & .sw-header .sw-category-link[aria-current="page"]::after {
+    background: var(--w-flare);
+    box-shadow: 0 0 13px #ff064eaa;
+  }
+  & .route-nav .about-tab:not([aria-current]) { color: #97a0ac; }
+  & .route-nav .about-sections a { color: var(--w-muted); }
+  & .route-nav.company-route .about-sections a:is([aria-current],:hover) {
+    background: #ffffff0b !important;
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px #ffffff2b !important;
+  }
+  & .sw-header :is(.sw-category, .sw-tool, .sw-contact):hover,
+  & .sw-header .sw-category[aria-expanded="true"] { color: var(--w-accent); }
+  & .snap-dots button { border-color: #91a2b5; }
+  & .snap-dots button.on {
+    background: var(--w-flare);
+    border-color: #ff6390;
+    box-shadow: 0 0 11px #ff084fbb;
+  }
+  & :focus-visible { outline-color: var(--w-accent); }
+  & #overview .w-hero-layout .w-lineup-stage { background: none !important; }
+  & #main #overview .eyebrow { color: #e3eaff !important; }
+
+  & #main #overview .eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 2em;
+    height: 3px;
+    margin-right: .9em;
+    vertical-align: middle;
+    background: var(--w-flare);
+    box-shadow: 0 0 13px #ff064eaa;
+  }
+
+  /* Keep the cabinets at full opacity. Only the studio light and its
+     reflection fade into the page behind the shared silhouette. */
+  & #main #overview .w-lineup-photo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: url(../assets/weighing/lineup-studio.webp) center / 100% 100% no-repeat;
+    filter: url(#w-studio-blue);
+    mask-image: linear-gradient(90deg, transparent 6%, #000 25% 93%, transparent),
+                linear-gradient(transparent, #000 23% 76%, transparent 98%);
+    mask-composite: intersect;
+  }
+  & #main #overview .w-lineup {
+    position: relative;
+    mask: none !important;
+    clip-path: url(#w-lineup-clip);
+    filter: url(#w-studio-metal) brightness(1.07) contrast(1.02) !important;
+  }
+  & #main .w-hero h1 em {
+    color: var(--titanium);
+    @supports (background-clip: text) {
+      @media (forced-colors: none) {
+        background: linear-gradient(96deg, #e1ecff, #83b0ff 72%, #7795ff);
+        background-clip: text;
+        color: transparent;
+      }
+    }
+  }
+  & #main :is(h1,h2,h3,h4,.w-four span,.w-readings dt) { color: var(--ink) !important; }
+  & #main section :is(.w-lead,.w-product-copy > p,.w-three p,.w-four p,.vs span,.w-architecture-notes p,.w-cabinet-choices small) {
+    color: var(--w-muted) !important;
+  }
+  & #main section :is(.eyebrow,.w-kicker,.text-link,.w-readings dd,.vs-head) {
+    color: var(--w-accent) !important;
+  }
+  & #main .button.primary {
+    color: white;
+    background: linear-gradient(110deg, var(--w-crimson), #d20049);
+    border-color: #ff4163;
+    box-shadow: 0 0 32px #ff004251;
+  }
+  & #main .button.primary:hover {
+    background: var(--w-crimson-hover);
+    box-shadow: 0 0 32px #ff004278;
+  }
+  & #main section.wf-ready {
+    --base: var(--graphite);
+    --fg: var(--ink);
+    --soft: var(--w-muted);
+    --accent: var(--w-accent);
+    --rim: #74869e;
+    --side: #192231;
+    --face: var(--surface);
+    --stroke: #cfdaeb;
+    --top: #253447;
+    --wash: #1d3047;
+    --grid: #84b4ff10;
+  }
+  & #main section :is(.w-readings > div, .w-three article, .w-four article) {
+    background: var(--surface) !important;
+    border-color: #ffffff24 !important;
+  }
+  & #main #acquisition .w-architecture-map { background: var(--surface); }
+  & #main #acquisition .w-switch button { color: var(--titanium); }
+  & #main #acquisition .w-switch button[aria-selected="true"] {
+    color: white;
+    background: var(--w-crimson);
+    border-color: var(--w-flare);
+  }
+  & #main #acquisition .w-switch button span { color: inherit; }
+  & #main #acquisition-compare .vs {
+    background: linear-gradient(90deg,#df003420,#ffffff06 35% 65%,#325dff20);
+  }
+  & #main #acquisition-compare .vs-all { background: var(--surface); }
+  & #main #panels .w-cabinet-stage::before {
+    background: radial-gradient(ellipse closest-side,#325dff3b,transparent);
+  }
+  & #main #panels .w-cabinet-choices button {
+    opacity: 1;
+    color: var(--w-muted);
+  }
+  & #main #panels .w-cabinet-choices button:hover {
+    background: var(--surface);
+  }
+  & #main #panels .w-cabinet-choices button[aria-selected="true"] {
+    background: #325dff25;
+    border-color: var(--w-accent) !important;
+    box-shadow: 0 0 18px #325dff22;
+    color: var(--ink);
+  }
+  & #main #selection .w-resources a {
+    color: var(--ink) !important;
+    background: var(--surface);
+    border-color: #717c8c;
+  }
+  & #main #selection .w-resources a:hover {
+    background: var(--w-crimson);
+    border-color: var(--w-flare);
+  }
+}

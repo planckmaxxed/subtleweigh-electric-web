@@ -1,0 +1,1317 @@
+.artuk-page {
+  --ak-paper: #0d1016;
+  --ak-ink: #f4f6f9;
+  --ak-text: #c2ccd8;
+  --ak-live: #96caff;
+  --ak-red: #de4661;
+  --ak-rule: #ffffff29;
+  --ak-focus: #a3d1ff;
+  --ak-line: #c1cfdf;
+  --ak-dim: #76889d;
+  --ak-face: #202a39;
+  --ak-side: #131c2a;
+  --ak-top: #364455;
+  --ak-glass: #0e1722;
+  --ak-tint: #244a71;
+  --ak-shadow: #03060a;
+  --ak-track: #0b1422;
+  --ak-copper: #d89668;
+}
+html.light .artuk-page {
+  --ak-paper: #faf9f8;
+  --ak-ink: #1d1d21;
+  --ak-text: #4e4e56;
+  --ak-live: #821d3a;
+  --ak-red: #b7223c;
+  --ak-rule: #22222c30;
+  --ak-focus: #a92b48;
+  --ak-line: #343743;
+  --ak-dim: #80848d;
+  --ak-face: #f0f1f3;
+  --ak-side: #dadde1;
+  --ak-top: #fff;
+  --ak-glass: #f9fafb;
+  --ak-tint: #f6d6dd;
+  --ak-shadow: #e3e2e1;
+  --ak-track: #f8ebe7;
+  --ak-copper: #ce875a;
+}
+html body.artuk-page main,
+html body.artuk-page main > section {
+  background: var(--ak-paper);
+  color: var(--ak-ink);
+}
+html body.artuk-page main > section {
+  padding: 60px 0 !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.artuk-page .ak-width {
+  width: min(90%, 1440px);
+  margin-inline: auto;
+}
+.artuk-page main :is(h1, h2, h3, p, dl, dd, figure) {
+  margin: 0;
+  color: inherit;
+}
+.artuk-page main h1,
+.artuk-page main section h2 {
+  font-weight: 450;
+  letter-spacing: -0.061em;
+  line-height: 1.09;
+  text-wrap: balance;
+}
+.artuk-page main h1 {
+  font-size: clamp(58px, 6.5vw, 105px);
+}
+html body.artuk-page main section h2 {
+  font-size: clamp(40px, 4.15vw, 70px);
+  margin: 0;
+}
+.artuk-page main h3,
+.artuk-page main caption {
+  font-size: clamp(20px, 1.65vw, 28px);
+  font-weight: 520;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+.artuk-page main p {
+  font-size: clamp(16px, 1.26vw, 21px);
+  line-height: 1.6;
+  letter-spacing: -0.012em;
+  color: var(--ak-text);
+  text-wrap: pretty;
+}
+.artuk-page main :is(h1, h2, h3) + p {
+  margin-top: 18px;
+}
+.artuk-page main p + p {
+  margin-top: 12px;
+}
+.artuk-page main p.ak-tag {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  color: var(--ak-live);
+  text-transform: uppercase;
+  margin-bottom: 17px;
+}
+.artuk-page main :is(p.ak-note, figcaption) {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ak-text);
+  margin-top: 17px;
+}
+.artuk-page main figcaption {
+  text-align: center;
+}
+.artuk-page main a:not(.ak-primary) {
+  color: var(--ak-live);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--ak-rule);
+}
+.artuk-page main a:not(.ak-primary):hover {
+  text-decoration-color: currentColor;
+}
+.artuk-page main :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--ak-focus);
+  outline-offset: 3px;
+}
+.artuk-page main button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+}
+.artuk-page main .ak-primary {
+  background: #941e3c;
+  color: white;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 13px 21px;
+  min-height: 46px;
+  font-size: 15px;
+  font-weight: 550;
+  gap: 6px;
+  text-decoration: none;
+}
+.artuk-page main .ak-primary:hover {
+  background: #ad2648;
+}
+.ak-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  font-size: 15px;
+  margin-top: 30px;
+}
+.ak-opening,
+.ak-pair,
+.ak-verification,
+.ak-tables,
+.artuk-page main section header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+  align-items: center;
+}
+.ak-opening {
+  grid-template-columns: 39% 57%;
+  gap: 4%;
+}
+.artuk-page main section header {
+  grid-template-columns: 56% 39%;
+  gap: 5%;
+  margin-bottom: clamp(24px, 4vh, 58px);
+  align-items: end;
+}
+.artuk-page main section header p {
+  max-width: 53ch;
+}
+.artuk-page main .ak-lead {
+  max-width: 40ch;
+  font-size: clamp(18px, 1.44vw, 24px);
+  margin-top: 24px;
+}
+.ak-hero-stage {
+  display: grid;
+  align-items: center;
+  aspect-ratio: 1.76;
+}
+/* Frame the complete slide photograph without changing the source image. */
+.artuk-page #top {
+  overflow: clip;
+}
+.ak-studio {
+  --halo: #204aff;
+  --rim: #538aff;
+  --bounce: #5484ff99;
+  --reflection: 0.22;
+  isolation: isolate;
+  position: relative;
+  width: 92%;
+  justify-self: center;
+  aspect-ratio: 1861 / 841;
+  container-type: inline-size;
+}
+html.light .ak-studio {
+  --halo: #6595ff99;
+  --rim: #7899ef80;
+  --bounce: #447aff91;
+  --reflection: 0.15;
+}
+.ak-studio img {
+  display: block;
+  width: 100%;
+  height: auto;
+  clip-path: url(#ak-outline);
+}
+.ak-studio::before,
+.ak-studio::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+.ak-studio::before {
+  inset: 5% 1.2% 2%;
+  background: var(--halo);
+  box-shadow:
+    0 -1cqw 3cqw var(--rim),
+    0 -1cqw 9cqw 1.8cqw var(--halo);
+  filter: blur(1.8cqw);
+}
+.ak-studio::after {
+  inset: 98.45% 0 auto;
+  height: 100%;
+  transform: scaleY(-1);
+  background: url('../assets/artuk-exterior.jpg') center / contain no-repeat;
+  clip-path: url(#ak-outline);
+  filter: blur(0.35cqw);
+  opacity: var(--reflection);
+  mask-image: linear-gradient(to top, #000 0, transparent 18%);
+}
+.ak-studio .ak-floor {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: 92% -10% -7%;
+  background:
+    radial-gradient(ellipse 42% 12% at 50% 50%, #040710cb 82%, transparent),
+    radial-gradient(ellipse 50% 25% at 50% 50%, var(--bounce) 30%, transparent);
+}
+.artuk-page main [hidden] {
+  display: none !important;
+}
+.ak-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: clamp(340px, 47vh, 600px);
+  overflow: visible;
+}
+.ak-art[data-art='lineup'] svg {
+  max-height: clamp(300px, 42vh, 520px);
+}
+.ak-art[data-art='finish'] svg {
+  max-height: clamp(300px, 44vh, 550px);
+}
+.ak-art[data-art='plan'] svg {
+  height: clamp(310px, 45vh, 570px);
+}
+.ak-art[data-art='closing'] svg {
+  max-height: 50vh;
+}
+.artuk-page main .ak-options {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.artuk-page main .ak-options button {
+  min-height: 40px;
+  border-bottom: 2px solid transparent;
+  color: var(--ak-text);
+  font-size: 15px;
+}
+.artuk-page main .ak-options button[aria-pressed='true'],
+.artuk-page main .ak-options button:hover {
+  border-color: currentColor;
+  color: var(--ak-live);
+}
+.artuk-page main .ak-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: clamp(26px, 5vh, 80px);
+  border-top: 1px solid var(--ak-rule);
+  padding-top: clamp(16px, 3vh, 42px);
+}
+.ak-numbers div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 9px;
+  justify-content: flex-end;
+}
+.ak-numbers div + div {
+  border-left: 1px solid var(--ak-rule);
+  padding-left: 12%;
+}
+.ak-numbers dt {
+  font-size: 16px;
+  color: var(--ak-text);
+}
+.ak-numbers dd {
+  font-size: clamp(40px, 3.7vw, 65px);
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.ak-numbers small {
+  font-size: 0.52em;
+  color: var(--ak-live);
+  letter-spacing: -0.03em;
+}
+.ak-choices {
+  border-bottom: 1px solid var(--ak-rule);
+}
+.artuk-page main .ak-choices button {
+  width: 100%;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 44px 1fr auto;
+  text-align: left;
+  min-height: 60px;
+  border-top: 1px solid var(--ak-rule);
+  padding: 16px 0;
+  font-size: clamp(18px, 1.55vw, 26px);
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+.ak-choices button span {
+  font-size: 14px;
+  color: var(--ak-live);
+  font-variant-numeric: tabular-nums;
+}
+.ak-choices button::after {
+  content: '+';
+  grid-column: 3;
+  grid-row: 1;
+  color: var(--ak-live);
+}
+.ak-choices button[aria-pressed='true']::after {
+  content: '−';
+}
+.ak-choices small {
+  display: block;
+  grid-column: 2;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ak-text);
+  letter-spacing: 0;
+  margin: 12px 0 4px;
+}
+.ak-choices button[aria-pressed='false'] small {
+  display: none;
+}
+.artuk-page main .ak-choices button:is(:hover, [aria-pressed='true']) {
+  color: var(--ak-live);
+}
+.ak-layouts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 14px;
+}
+.artuk-page main .ak-layouts button {
+  border-bottom: 1px solid var(--ak-rule);
+  text-align: left;
+  font-size: 17px;
+  padding: 12px 2px;
+}
+.artuk-page main .ak-layouts button:is([aria-pressed='true'], :hover) {
+  box-shadow: inset 0 -2px var(--ak-live);
+  color: var(--ak-live);
+}
+.artuk-page main .ak-caption {
+  display: flex;
+  gap: 26px;
+  align-items: center;
+  text-align: left;
+  border-top: 1px solid var(--ak-rule);
+  padding-top: 18px;
+}
+.artuk-page main .ak-caption p {
+  font-size: 16px;
+}
+.ak-caption a,
+.ak-caption button {
+  flex-shrink: 0;
+}
+.ak-caption a {
+  margin-left: auto;
+}
+.ak-flow {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.ak-ranges > div {
+  display: grid;
+  grid-template-columns: 10% 21% 16% 1fr;
+  align-items: center;
+  gap: 2%;
+  padding: 2vh 0;
+  border-bottom: 1px solid var(--ak-rule);
+}
+.ak-ranges svg {
+  max-height: 74px;
+}
+.ak-ranges span {
+  font-size: clamp(17px, 1.5vw, 26px);
+  letter-spacing: -0.03em;
+}
+.ak-ranges i {
+  position: relative;
+  background: var(--ak-rule);
+  height: 1px;
+}
+.ak-ranges i::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  height: 7px;
+  left: calc(100% * var(--low) / 6300);
+  width: calc(100% * (var(--high) - var(--low)) / 6300);
+  background: var(--ak-live);
+}
+.ak-palette {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 12px 6px;
+  margin: 20px 0;
+}
+.artuk-page main .ak-palette button {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  padding: 3px;
+  line-height: 1.8;
+}
+.ak-palette button::before {
+  display: block;
+  content: '';
+  height: 28px;
+  background: var(--swatch);
+  border: 1px solid var(--ak-rule);
+}
+.ak-palette button:is(:hover, [aria-pressed='true']) {
+  outline: 1px solid var(--ak-live);
+}
+.artuk-page main p + h3 {
+  margin-top: 30px;
+}
+.artuk-page main table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.42;
+}
+.artuk-page main caption {
+  text-align: left;
+  margin-bottom: 16px;
+}
+.artuk-page main p + table {
+  margin-top: 26px;
+}
+.artuk-page main :is(td, th) {
+  border-bottom: 1px solid var(--ak-rule);
+  padding: 12px 6px;
+  text-align: right;
+  font-weight: 500;
+}
+.artuk-page main th:first-child {
+  text-align: left;
+  padding-left: 0;
+  color: var(--ak-text);
+  font-weight: 400;
+}
+.artuk-page main thead th {
+  font-size: 14px;
+  color: var(--ak-text);
+}
+.artuk-page main td {
+  font-variant-numeric: tabular-nums;
+}
+.ak-tables {
+  align-items: start;
+  gap: 6%;
+}
+.ak-tables td {
+  white-space: nowrap;
+}
+.ak-verification {
+  grid-template-columns: 35% 59%;
+  gap: 6%;
+  align-items: start;
+}
+.artuk-page main .ak-tests {
+  margin: 24px 0;
+  font-size: 16px;
+}
+.ak-tests div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--ak-rule);
+  padding: 11px 0;
+}
+.ak-tests dt {
+  color: var(--ak-text);
+}
+.ak-tests dd {
+  text-align: right;
+}
+.ak-matrix details {
+  border-top: 1px solid var(--ak-rule);
+  padding: 0 0 2px;
+}
+.ak-matrix summary {
+  padding: 14px 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: clamp(17px, 1.35vw, 22px);
+  letter-spacing: -0.02em;
+}
+.ak-matrix summary::after {
+  content: '+';
+  float: right;
+  color: var(--ak-live);
+}
+.ak-matrix details[open] summary::after {
+  content: '−';
+}
+.artuk-page main .ak-matrix :is(th, td) {
+  text-align: center;
+  padding: 8px 4px;
+  font-size: 15px;
+}
+.artuk-page main .ak-matrix th:first-child {
+  text-align: left;
+  width: 58%;
+}
+.artuk-page main .ak-matrix caption {
+  position: absolute;
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+}
+.ak-matrix td {
+  color: var(--ak-dim);
+}
+.ak-matrix td.ak-yes {
+  color: var(--ak-live);
+}
+.artuk-page main .ak-preview {
+  justify-self: center;
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  color: var(--ak-live);
+  font-size: 15px;
+  cursor: zoom-in;
+}
+.ak-preview img {
+  max-height: clamp(360px, 59vh, 740px);
+  height: auto;
+  width: auto;
+  max-width: 100%;
+  box-shadow: 0 12px 44px #0002;
+  object-fit: contain;
+}
+.artuk-page dialog {
+  max-width: 96vw;
+  max-height: 94dvh;
+  background: var(--ak-paper);
+  color: var(--ak-ink);
+  border: 1px solid var(--ak-rule);
+  padding: 0 12px 12px;
+}
+.artuk-page dialog::backdrop {
+  background: #040812cf;
+}
+.artuk-page dialog form {
+  position: sticky;
+  top: 0;
+  background: var(--ak-paper);
+  text-align: right;
+}
+.artuk-page main dialog button {
+  padding: 10px;
+}
+.artuk-page dialog img {
+  display: block;
+  width: min(84vw, 800px);
+  height: auto;
+}
+.artuk-page:has(dialog[open]) {
+  overflow: hidden;
+}
+.artuk-page .about-sections {
+  overflow: auto;
+  scrollbar-width: none;
+}
+.artuk-page .about-tabs {
+  flex-shrink: 0;
+}
+.artuk-page .about-sections a {
+  font-size: 13px;
+  padding-inline: 10px;
+}
+.artuk-page .snap-dots button {
+  border-color: var(--ak-live);
+}
+.artuk-page .snap-dots button.on {
+  background: var(--ak-live);
+  box-shadow: none;
+}
+@media (min-width: 761px) and (max-width: 899px) {
+  .artuk-page .ak-width {
+    width: 88%;
+  }
+  .ak-opening,
+  .ak-pair,
+  .ak-verification,
+  .ak-tables,
+  .artuk-page main section header {
+    grid-template-columns: 1fr 1fr;
+    gap: 4%;
+  }
+  .ak-tables,
+  .ak-verification {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .ak-palette {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .artuk-page main h1 {
+    font-size: 49px;
+  }
+  .ak-ranges > div {
+    grid-template-columns: 12% 25% 22% 1fr;
+  }
+}
+@media (max-width: 760px) {
+  html:has(.artuk-page) {
+    scroll-padding-top: var(--snap-top, 172px);
+  }
+  html body.artuk-page main > section {
+    padding: 48px 0 !important;
+  }
+  .artuk-page .ak-width {
+    width: calc(100% - 40px);
+  }
+  .ak-opening,
+  .ak-pair,
+  .ak-verification,
+  .ak-tables,
+  .artuk-page main section header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .artuk-page main h1 {
+    font-size: clamp(42px, 13vw, 74px);
+  }
+  html body.artuk-page main section h2 {
+    font-size: clamp(33px, 8.8vw, 48px);
+  }
+  .artuk-page main section header {
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+  .artuk-page main p,
+  .artuk-page main p.ak-lead,
+  .ak-choices small {
+    font-size: 16px;
+  }
+  .artuk-page main p.ak-tag {
+    font-size: 11px;
+    margin-bottom: 12px;
+  }
+  .ak-actions {
+    gap: 16px;
+    font-size: 14px;
+    margin-top: 20px;
+  }
+  .artuk-page main .ak-primary {
+    font-size: 14px;
+    padding-inline: 14px;
+  }
+  .ak-art svg,
+  .ak-art[data-art='finish'] svg,
+  .ak-art[data-art='closing'] svg {
+    max-height: 275px;
+  }
+  .ak-art[data-art='plan'] svg {
+    height: 240px;
+  }
+  .artuk-page main .ak-numbers {
+    margin-top: 22px;
+  }
+  .ak-numbers dd {
+    font-size: clamp(24px, 6.7vw, 40px);
+  }
+  .ak-numbers div + div {
+    padding-left: 8%;
+  }
+  .ak-numbers dt {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .ak-layouts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .artuk-page main .ak-layouts button {
+    font-size: 14px;
+    min-height: 46px;
+  }
+  .artuk-page main .ak-caption {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 16px;
+  }
+  .artuk-page main .ak-caption p {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  .ak-ranges > div {
+    grid-template-columns: 20% 1fr;
+    gap: 4px 20px;
+    padding: 18px 0;
+  }
+  .ak-ranges .ak-art {
+    grid-row: 1/3;
+  }
+  .ak-ranges i {
+    grid-column: 1/-1;
+    margin: 12px 0;
+  }
+  .ak-palette {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px 4px;
+  }
+  .artuk-page main .ak-choices button {
+    font-size: 18px;
+    grid-template-columns: 34px 1fr auto;
+    min-height: 52px;
+  }
+  .artuk-page main :is(table, .ak-tests) {
+    font-size: 14px;
+  }
+  .artuk-page main .ak-matrix :is(th, td) {
+    font-size: 13px;
+    padding: 8px 3px;
+  }
+  .artuk-page main .ak-matrix th:first-child {
+    width: auto;
+  }
+  .artuk-page main .ak-matrix thead th {
+    font-size: 12px;
+  }
+  .artuk-page main .ak-matrix summary {
+    font-size: 16px;
+  }
+  .artuk-page main .ak-tables :is(th, td) {
+    padding: 10px 3px;
+  }
+  .artuk-page main .ak-tables thead th {
+    font-size: 12px;
+  }
+  .artuk-page main .ak-options button {
+    font-size: 14px;
+    min-height: 44px;
+  }
+  .ak-preview img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+  }
+}
+/* Keep the diagram, controls and caveats together on desktop. */
+@media (min-width: 900px) {
+  html body.artuk-page main > section {
+    padding-block: clamp(18px, calc(var(--vh, 100svh) * 0.028), 48px) !important;
+  }
+  .ak-hero-stage {
+    aspect-ratio: auto;
+    height: clamp(370px, calc(var(--vh, 100svh) * 0.47), 570px);
+  }
+  .artuk-page main .ak-matrix :is(th, td) {
+    padding-block: 6px;
+  }
+  .artuk-page .ak-matrix summary {
+    padding-block: 11px;
+  }
+  .artuk-page main .ak-numbers {
+    margin-top: clamp(24px, 3.8vh, 58px);
+  }
+}
+.artuk-page .route-nav.company-route .about-sections a[aria-current='location'] {
+  box-shadow: none !important;
+  border-radius: 0;
+  color: var(--ak-live) !important;
+  background: var(--ak-tint) !important;
+}
+html.light body.artuk-page .route-nav.company-route .about-sections a[aria-current='location'] {
+  background: #f6e9ed !important;
+}
+.artuk-page .route-nav .about-sections a:focus-visible {
+  outline-offset: -3px;
+}
+.artuk-page .route-nav.company-route {
+  background: var(--ak-paper) !important;
+}
+html.light .artuk-page .snap-dots button.on {
+  background: var(--ak-live) !important;
+}
+html.light .artuk-page .snap-dots button {
+  border-color: var(--ak-live) !important;
+}
+@media (min-width: 761px) and (max-width: 899px) {
+  .artuk-page .route-nav .about-sections {
+    flex-wrap: wrap;
+    justify-content: end;
+  }
+  html body.artuk-page .route-nav .about-sections a {
+    padding: 5px 7px !important;
+  }
+  .artuk-page .route-nav .wrap {
+    height: auto;
+    padding-block: 5px;
+  }
+}
+.ak-choices strong {
+  font-weight: inherit;
+}
+@media (max-width: 760px) {
+  /* The selected label and explanation sit directly below the numbered strip. */
+  .ak-choices {
+    display: flex;
+    position: relative;
+    border: none;
+    padding-bottom: 166px;
+  }
+  .artuk-page main .ak-choices button {
+    display: block;
+    flex: 1;
+    text-align: center;
+    min-height: 44px;
+    padding: 0;
+    border-top: 0;
+    border-bottom: 1px solid var(--ak-rule);
+  }
+  .ak-choices button::after {
+    display: none;
+  }
+  .ak-choices button span {
+    font-size: 16px;
+    color: inherit;
+  }
+  .artuk-page main .ak-choices button[aria-pressed='true'] {
+    border-bottom: 2px solid;
+    background: var(--ak-tint);
+  }
+  .ak-choices button[aria-pressed='false'] strong {
+    display: none;
+  }
+  .ak-choices :is(strong, small) {
+    position: absolute;
+    left: 0;
+    right: 0;
+    text-align: left;
+    top: 62px;
+    margin: 0;
+  }
+  .ak-choices small {
+    top: 94px;
+  }
+  .artuk-page main .ak-choices button:focus-visible {
+    outline-offset: -2px;
+  }
+  .artuk-page main .ak-pair:has(.ak-choices) {
+    gap: 10px;
+  }
+  .artuk-page main :is(#system, #power-path, #footprint) {
+    padding-block: 34px !important;
+  }
+  .artuk-page main :is(#system, #power-path, #footprint) header {
+    margin-bottom: 18px;
+  }
+  .ak-art:is([data-art='route'], [data-art='plan']) svg {
+    height: clamp(156px, 26svh, 240px);
+  }
+  .ak-art[data-art='finish'] svg {
+    height: clamp(156px, 25svh, 240px);
+  }
+  .artuk-page main .ak-pair:has(.ak-choices) figcaption {
+    margin-top: 5px;
+  }
+}
+@media (max-width: 360px) {
+  .ak-choices {
+    padding-bottom: 210px;
+  }
+  .ak-choices strong {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 900px) {
+  html body.artuk-page .route-nav .about-sections a {
+    padding-inline: 10px !important;
+  }
+}
+
+/* Cubicle plan and its four corresponding controls. */
+.ak-zone {
+  cursor: pointer;
+}
+.ak-zone:hover path {
+  stroke: var(--ak-live);
+  stroke-width: 2.5;
+}
+.ak-zone text {
+  letter-spacing: -0.025em;
+  font-weight: 550;
+}
+.artuk-page main .ak-stages button {
+  display: grid;
+  text-align: left;
+  grid-template-columns: 1fr auto;
+  width: 100%;
+  padding: 17px 22px;
+  border-block-start: 1px solid var(--ak-rule);
+  border-inline-start: 3px solid transparent;
+}
+.ak-stages strong {
+  font-size: clamp(20px, 1.5vw, 25px);
+  font-weight: 520;
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+}
+.ak-stages small {
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ak-text);
+  grid-column: 1/-1;
+  margin-top: 5px;
+}
+.artuk-page main .ak-stages button:is(:hover, [aria-pressed='true']) {
+  color: var(--ak-live);
+}
+.artuk-page main .ak-stages button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--ak-tint) 36%, transparent);
+  border-inline-start-color: var(--ak-live);
+}
+.artuk-page main #separation thead th {
+  color: var(--ak-ink);
+  font-weight: 600;
+}
+.artuk-page main #separation td {
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .artuk-page main #system .ak-art svg {
+    height: auto;
+    max-height: clamp(220px, 31svh, 315px);
+  }
+  .artuk-page main #system .ak-pair {
+    gap: 14px;
+  }
+  .artuk-page main #system figcaption {
+    margin-top: 4px;
+  }
+  .ak-stages {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    margin-bottom: 98px;
+  }
+  .artuk-page main .ak-stages button {
+    padding: 12px 4px;
+    display: block;
+    text-align: center;
+    border-inline-start: none;
+  }
+  .ak-stages strong {
+    font-size: 15px;
+  }
+  .ak-stages small {
+    display: none;
+  }
+  .ak-stages button[aria-pressed='true'] small {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    text-align: left;
+    font-size: 16px;
+  }
+  .artuk-page main #separation th {
+    padding-inline: 0 8px;
+  }
+}
+
+/* Keep circuit positions identical across the five schematics. */
+#separation {
+  --ak-wall: #92cdff;
+  --ak-bar: #f2ad76;
+  --ak-term-fill: #154442;
+}
+html.light #separation {
+  --ak-wall: #8c2340;
+  --ak-bar: #ae581b;
+  --ak-term-fill: #cfe7e4;
+}
+.ak-forms {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 34px);
+}
+.artuk-page main .ak-forms button {
+  padding: 12px 0 16px;
+  border-bottom: 2px solid var(--ak-rule);
+  font-size: clamp(17px, 1.5vw, 24px);
+  letter-spacing: -0.025em;
+  font-weight: 520;
+}
+.artuk-page main .ak-forms button:is([aria-pressed='true'], :hover) {
+  color: var(--ak-live);
+  border-color: currentColor;
+}
+.ak-forms svg {
+  display: block;
+  width: 100%;
+  max-height: clamp(130px, 21vh, 226px);
+  margin: 16px auto 0;
+}
+.ak-art[data-art='separation'] {
+  display: none;
+}
+.ak-key {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 36px;
+  margin: 22px 0 clamp(26px, 4vh, 50px);
+  font-size: 16px;
+  color: var(--ak-text);
+}
+.ak-key span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ak-key span::before {
+  content: '';
+  display: block;
+  box-sizing: border-box;
+}
+.ak-key-bar::before {
+  width: 27px;
+  height: 5px;
+  background: var(--ak-bar);
+  border-radius: 3px;
+}
+.ak-key-unit::before {
+  width: 24px;
+  height: 17px;
+  border: 1.5px solid var(--ak-line);
+  background: var(--ak-glass);
+}
+.ak-key-terminal::before {
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--ak-line);
+  border-radius: 50%;
+  background: var(--ak-glass);
+}
+.ak-key-wall::before {
+  width: 3px;
+  height: 19px;
+  background: var(--ak-wall);
+}
+#separation .ak-pair {
+  align-items: start;
+}
+#separation .ak-form-details {
+  padding-top: 8px;
+}
+#separation .ak-form-details p {
+  margin-top: 12px;
+  max-width: 52ch;
+}
+@media (max-width: 760px) {
+  .ak-forms {
+    gap: 4px;
+  }
+  .artuk-page main .ak-forms button {
+    padding: 12px 0;
+    font-size: clamp(13px, 3.6vw, 16px);
+    min-height: 44px;
+  }
+  .ak-forms svg {
+    display: none;
+  }
+  .ak-art[data-art='separation'] {
+    display: block;
+    margin: 18px auto 0;
+    width: min(76%, 320px);
+  }
+  .ak-art[data-art='separation'] svg {
+    height: auto;
+    max-height: 23svh;
+  }
+  .ak-key {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 10px 24px;
+    font-size: 14px;
+    margin: 14px 0 18px;
+  }
+  .ak-key span {
+    display: grid;
+    grid-template-columns: 28px auto;
+    gap: 6px;
+  }
+  .ak-key span::before {
+    justify-self: center;
+  }
+  #separation .ak-form-details {
+    min-height: 165px;
+    padding-top: 0;
+  }
+  .artuk-page main #separation header {
+    margin-bottom: 14px;
+  }
+  html body.artuk-page main > section#separation {
+    padding-block: 32px !important;
+  }
+}
+
+/* IEC 61439 and the earlier IEC 60439 process, catalogue pp. 107–108. */
+.artuk-page main #verification header {
+  display: block;
+  margin-bottom: clamp(12px, 2vh, 24px);
+}
+.ak-topics {
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: clamp(22px, 3.5vh, 42px);
+}
+:is(#iec-today, #iec-before) {
+  grid-template-columns: 42% 52%;
+  row-gap: clamp(18px, 2.8vh, 32px);
+  align-content: center;
+}
+@media (min-width: 900px) {
+  .ak-verification {
+    min-height: clamp(486px, 26vw, 520px);
+  }
+  .ak-flowchart {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: center;
+  }
+  .artuk-page main .ak-matrix :is(th, td) {
+    padding-block: 4px;
+  }
+  .artuk-page main .ak-matrix summary {
+    padding-block: 9px;
+  }
+}
+.artuk-page main .ak-verification p:not(.ak-note) {
+  font-size: clamp(16px, 1.16vw, 19px);
+  line-height: 1.52;
+}
+.artuk-page main .ak-verification p + h3 {
+  margin-top: clamp(18px, 2.8vh, 32px);
+}
+.artuk-page main .ak-verification h3 + p {
+  margin-top: 9px;
+}
+.artuk-page main #iec-tests .ak-tests {
+  margin: 12px 0 0;
+}
+.ak-flowchart {
+  display: grid;
+  grid-template-columns: 31% 38% 31%;
+  align-items: center;
+  text-align: center;
+  font-size: clamp(14px, 1.1vw, 18px);
+}
+.ak-step [data-art] {
+  height: clamp(156px, 20vh, 250px);
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.ak-step svg {
+  width: 96%;
+  height: 100%;
+  position: absolute;
+}
+.ak-step strong, .ak-step span {
+  display: block;
+}
+.ak-step strong {
+  font-weight: 550;
+  margin: 14px 0 5px;
+  letter-spacing: -.025em;
+}
+.ak-step span {
+  font-size: .87em;
+  color: var(--ak-text);
+}
+.ak-branches {
+  --branch-gap: clamp(14px, 2.3vh, 30px);
+  --branch-height: 74px;
+  --reach: calc(var(--branch-height) + var(--branch-gap));
+  display: grid;
+  gap: var(--branch-gap);
+  color: var(--ak-live);
+  position: relative;
+}
+.ak-branches > div {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 6px;
+  position: relative;
+  height: var(--branch-height);
+  font-weight: 550;
+  font-size: .94em;
+}
+.ak-branches svg {
+  width: 44px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.ak-branches b {
+  font-size: 1.5em;
+  font-weight: 500;
+}
+.ak-branches > div::before, .ak-branches > div::after,
+.ak-branches::before, .ak-branches::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 24%;
+  border-top: 1px solid var(--ak-dim);
+}
+.ak-branches > div::before { left: 5%; }
+.ak-branches > div::after { right: 5%; }
+.ak-branches::before { right: 95%; width: 25%; }
+.ak-branches::after { left: 95%; width: 9%; }
+.ak-branches > div:is(:first-child, :last-child)::before,
+.ak-branches > div:is(:first-child, :last-child)::after {
+  height: var(--reach);
+}
+.ak-branches > div:is(:first-child, :last-child)::before {
+  border-left: 1px solid var(--ak-dim);
+  border-top-left-radius: 14px;
+}
+.ak-branches > div:is(:first-child, :last-child)::after {
+  border-right: 1px solid var(--ak-dim);
+  border-top-right-radius: 14px;
+}
+.ak-branches > div:last-child::before, .ak-branches > div:last-child::after {
+  top: auto;
+  bottom: 50%;
+  transform: scaleY(-1);
+}
+#iec-before .ak-branches {
+  --reach: calc((var(--branch-height) + var(--branch-gap)) / 2);
+}
+#iec-before .ak-branches > div::before, #iec-before .ak-branches > div::after {
+  width: 11%;
+}
+#iec-before .ak-branches > div {
+  padding-inline: 16%;
+}
+.artuk-page main .ak-flowchart figcaption {
+  grid-column: 1 / -1;
+  max-width: 56ch;
+  margin: 30px auto 0;
+}
+@media (max-width: 899px) {
+  :is(#iec-today, #iec-before) {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .ak-flowchart {
+    grid-row: 2;
+    width: min(100%, 640px);
+    justify-self: center;
+  }
+}
+@media (max-width: 600px) {
+  .artuk-page main .ak-topics button {
+    text-align: center;
+    font-size: clamp(12px, 3.2vw, 14px);
+  }
+  .ak-flowchart { font-size: 13px; }
+  .ak-step [data-art] { height: 120px; }
+  .ak-branches { --branch-height: 58px; }
+  .ak-branches > div { font-size: 12px; }
+  .ak-branches svg { width: 34px; }
+  .ak-branches > div::before, .ak-branches > div::after { width: 19%; }
+  #iec-before .ak-branches > div { font-size: 11px; }
+  .artuk-page main .ak-flowchart figcaption { margin-top: 18px; }
+}

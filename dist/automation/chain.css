@@ -1,0 +1,339 @@
+#architecture button {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.traceline,
+.steps,
+#trace {
+  display: flex;
+  align-items: center;
+}
+#architecture p {
+  margin: 0;
+}
+#architecture .chain-intro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 5%;
+}
+#architecture .kicker {
+  display: block;
+  font-size: clamp(12px, 1vw, 15px);
+  font-weight: 550;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+#architecture h2 {
+  font-weight: 400;
+  font-size: clamp(40px, min(4.6vw, 7vh), 78px);
+  line-height: 1.08;
+  letter-spacing: -0.052em;
+  margin: 18px 0 0;
+  color: var(--fg);
+}
+#architecture .chain-intro > p {
+  width: 36%;
+  max-width: 475px;
+  font-size: clamp(16px, 1.26vw, 20px);
+  line-height: 1.6;
+  color: var(--soft);
+}
+.machines {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: clamp(20px, 4vh, 60px) 0 clamp(30px, 5vh, 65px);
+}
+#architecture .unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  text-align: center;
+}
+.unit svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+  stroke-width: 1.08;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  stroke: var(--stroke);
+}
+.unit .name {
+  font-size: clamp(21px, 1.95vw, 32px);
+  letter-spacing: -0.04em;
+  line-height: 1.28;
+  margin: 8px 0 10px;
+  transition: color 0.25s;
+}
+#architecture .unit .kicker {
+  letter-spacing: 0.11em;
+  font-size: clamp(11px, 0.9vw, 13px);
+  margin-top: 8px;
+}
+.unit .explain {
+  display: block;
+  font-size: clamp(14px, 1.1vw, 17px);
+  line-height: 1.55;
+  color: var(--soft);
+  max-width: 29ch;
+  width: 89%;
+}
+.unit[aria-pressed='true'] .name,
+.unit:hover .name {
+  color: var(--accent);
+}
+.unit .wire {
+  stroke: var(--rim);
+  stroke-dasharray: 3 5;
+  stroke-width: 1.25;
+}
+.unit .hot {
+  stroke: var(--active);
+  stroke-width: 2.1;
+}
+.unit .accent {
+  stroke: var(--accent);
+}
+.unit .lamp {
+  fill: var(--accent);
+  stroke: none;
+}
+.unit .little {
+  stroke-width: 0.8;
+  stroke: var(--rim);
+}
+.unit .highlight {
+  stroke: var(--active);
+  fill: var(--wash);
+}
+.unit .glint {
+  fill: var(--active);
+  stroke: none;
+}
+.unit g.floating {
+  transition: color 0.28s;
+  color: var(--rim);
+}
+.unit[aria-pressed='true'] g.floating {
+  color: var(--active);
+}
+.traceline {
+  border-top: 1px solid var(--rule);
+  padding-top: clamp(20px, 3vh, 34px);
+  gap: clamp(18px, 2.5vw, 42px);
+}
+#architecture #trace {
+  gap: 10px;
+  background: var(--button);
+  font-size: 15px;
+  color: white;
+  font-weight: 550;
+  justify-content: center;
+  border-radius: 40px;
+  min-width: 164px;
+  padding: 13px 20px;
+  white-space: nowrap;
+}
+#trace:hover {
+  filter: brightness(1.12);
+}
+#readout {
+  font-size: clamp(14px, 1.1vw, 17px);
+  color: var(--soft);
+  line-height: 1.6;
+}
+#readout strong {
+  color: var(--fg);
+  font-weight: 600;
+  margin-right: 0.55em;
+}
+.steps {
+  gap: 5px;
+  margin-left: auto;
+}
+.steps i {
+  width: 20px;
+  height: 3px;
+  background: var(--rule);
+  border-radius: 5px;
+}
+.steps .lit {
+  background: var(--active);
+}
+@media (min-width: 901px) and (max-aspect-ratio: 3/2) {
+  .machines {
+    margin-block: 5vh 6vh;
+  }
+}
+@media (min-width: 901px) and (min-aspect-ratio: 17/9) {
+  #architecture .au-inner {
+    max-width: max(1000px, 165vh);
+  }
+  .machines {
+    margin-block: 12px 25px;
+  }
+  #architecture .chain-intro > p {
+    font-size: 16px;
+  }
+  #architecture .unit .explain {
+    font-size: 14px;
+  }
+  html body #architecture {
+    padding: 25px 0;
+  }
+}
+@media (max-width: 1100px) {
+  #architecture .au-inner {
+    width: 92%;
+  }
+  .steps {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  #architecture .au-inner {
+    width: 90%;
+    max-width: 650px;
+  }
+  #architecture .chain-intro {
+    display: block;
+  }
+  #architecture .chain-intro > p {
+    width: auto;
+    font-size: 15px;
+    margin-top: 12px;
+  }
+  #architecture h2 {
+    font-size: clamp(32px, 7.7vw, 47px);
+    margin-top: 10px;
+  }
+  .machines {
+    grid-template-columns: 1fr;
+    margin: 22px 0 16px;
+  }
+  #architecture .unit {
+    display: grid;
+    text-align: left;
+    grid-template-columns: 40% 1fr;
+    grid-template-rows: auto auto auto;
+    align-content: center;
+    column-gap: 4%;
+    padding: 16px 0;
+  }
+  #architecture .unit + .unit {
+    border-top: 1px solid var(--rule);
+  }
+  .unit svg {
+    grid-row: 1/4;
+    grid-column: 1;
+  }
+  .unit .links {
+    display: none;
+  }
+  #architecture .unit .kicker {
+    margin: 0;
+    font-size: 10px;
+  }
+  .unit .name {
+    font-size: 20px;
+    margin: 4px 0;
+  }
+  .unit .explain {
+    font-size: 13px;
+    width: 100%;
+    max-width: 38ch;
+  }
+  .traceline {
+    flex-wrap: wrap;
+    padding: 14px 0;
+    gap: 10px;
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    background: var(--base);
+  }
+  #readout {
+    font-size: 13px;
+    min-height: 3.2em;
+    flex: 1 0 100%;
+  }
+  #architecture #trace {
+    font-size: 13px;
+    padding: 9px 14px;
+    min-width: 140px;
+  }
+  .steps {
+    display: flex;
+  }
+  html body #architecture {
+    padding: 28px 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .unit .name,
+  .unit g.floating {
+    transition: none;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 800px) {
+  .machines {
+    margin: 14px 0 24px;
+  }
+  #architecture .chain-intro > p {
+    font-size: 15px;
+    width: 42%;
+  }
+  #architecture h2 {
+    margin-top: 10px;
+  }
+  html body #architecture {
+    padding-block: 18px;
+  }
+  .traceline {
+    padding-top: 16px;
+  }
+  .unit .name {
+    margin: 4px 0 6px;
+  }
+}
+@media (max-width: 900px) {
+  .traceline {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+  #trace {
+    width: max-content;
+  }
+  #readout {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .steps {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .unit svg {
+    stroke-width: 1.5;
+  }
+  .unit[aria-pressed='true']::before {
+    content: '';
+    position: absolute;
+    left: -3%;
+    height: 68%;
+    top: 16%;
+    border-left: 2px solid var(--active);
+  }
+}

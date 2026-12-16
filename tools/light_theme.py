@@ -9,8 +9,9 @@ from shutil import copyfile
 from pathlib import Path
 
 DIST = Path(__file__).resolve().parent.parent / 'dist'
-VERSION = '20261214-themes-5'
-SKIP = {'light.css', 'fonts.css', 'theme.css', 'careers.css'}
+VERSION = '20261216-daylight'
+# record.css defines its own light palette for the Giridhan diagram.
+SKIP = {'light.css', 'fonts.css', 'theme.css', 'careers.css', 'record.css'}
 IMAGE_EXTENSIONS = {'.webp', '.png', '.jpg', '.jpeg', '.svg', '.gif', '.avif', '.ico'}
 IMAGE_URL = re.compile(r'''url\(\s*(['"]?)(assets/[\w./-]+\.(?:webp|png|jpe?g|svg|gif|avif|ico)(?:\?[^'")\s]*)?)\1\s*\)''', re.I)
 
@@ -27,6 +28,18 @@ def light_image_path(dist, path):
     return dist / 'assets' / 'light' / path.relative_to(dist / 'assets')
 
 
+# Signal schematics retain the same paths and labels in both themes.
+WEIGHING_INK = {
+    '#080813': '#ffffff', '#10101c': '#f7f7fc', '#111b2b': '#e8f0fc',
+    '#20172f': '#eee9fc', '#443d4e': '#a39cb4', '#494255': '#858198',
+    '#686071': '#797388', '#7997bb': '#416595', '#9690a6': '#646079',
+    '#9d7cc3': '#7242bc', '#a89db9': '#494059', '#b5a4ce': '#4b4165',
+    '#b6acc7': '#504561', '#c1a0ee': '#6b32ca', '#c4adb9': '#673d52',
+    '#c9b0e9': '#5b2c9e', '#d6baf7': '#562ca1', '#dcd6e8': '#211938',
+    '#e3d9ee': '#211938',
+}
+
+
 def prepare_image_pairs(dist):
     for source in image_paths(dist):
         alternate = light_image_path(dist, source)
@@ -34,7 +47,13 @@ def prepare_image_pairs(dist):
         # An approved light-mode version can replace a copy without modifying the original.
         approved = dist.parent / 'tools' / 'light-artwork' / source.relative_to(dist / 'assets')
         artwork = approved if approved.is_file() else source
-        if not alternate.exists() or artwork.read_bytes() != alternate.read_bytes():
+        if artwork == source and source.match('weighing/architecture-*.svg'):
+            diagram = source.read_text()
+            for dark, light in WEIGHING_INK.items():
+                diagram = diagram.replace(dark, light)
+            if not alternate.exists() or alternate.read_text() != diagram:
+                alternate.write_text(diagram)
+        elif not alternate.exists() or artwork.read_bytes() != alternate.read_bytes():
             copyfile(artwork, alternate)
 
 
@@ -140,18 +159,6 @@ def mapval(prop, val):
     return COLOR_RE.sub(lambda m: mapc(m.group(), shadow), val)
 
 
-KEEP_DARK = ['body.home-page #solutions .solution-stage']
-_KD = ','.join(KEEP_DARK + [k + ' *' for k in KEEP_DARK])
-ROOT_VARS = []
-
-
-def exclude(s):
-    m = re.search(r'::?(before|after|placeholder|marker|selection|-webkit-[\w-]+)$', s)
-    if m and m.group(0).startswith('::') or (m and m.group(1) in ('before', 'after')):
-        return s[:m.start()] + f':not(:where({_KD}))' + s[m.start():]
-    return s + f':not(:where({_KD}))'
-
-
 def scope(sel):
     out = []
     for s in split_selectors(sel):
@@ -160,14 +167,10 @@ def scope(sel):
             continue
         if s.startswith(':root'):
             out.append('html.light' + s[5:])
-        elif re.match(r'html(?![\w-])', s) and ' ' not in s.strip():
-            out.append('html.light' + s[4:])
         elif re.match(r'html(?![\w-])', s):
-            out.append(exclude('html.light' + s[4:]))
-        elif re.match(r'body(?![\w-])[^ ]*$', s):
-            out.append('html.light ' + s)
+            out.append('html.light' + s[4:])
         else:
-            out.append(exclude('html.light ' + s))
+            out.append('html.light ' + s)
     return ','.join(out)
 
 
@@ -242,7 +245,6 @@ def decls(body, head=''):
 
 
 ACCENT_SELS = []
-_ctx = []
 
 
 def walk(css):
@@ -259,9 +261,7 @@ def walk(css):
             k += 1
         inner = css[j + 1:k - 1]
         if head.startswith('@media') or head.startswith('@supports'):
-            _ctx.append('media')
             sub = walk(inner)
-            _ctx.pop()
             if sub:
                 out.append(head + '{' + sub + '}')
         elif head.startswith('@'):
@@ -269,8 +269,6 @@ def walk(css):
         elif '{' in inner:
             pass
         else:
-            if not head.startswith('@') and re.fullmatch(r'\s*(:root|html|body)[\w.:-]*\s*', head) and 'media' not in ''.join(_ctx):
-                ROOT_VARS.extend(x.strip() for x in inner.split(';') if x.strip().startswith('--'))
             d = decls(inner, head)
             if re.search(r'(^|;)background', d):
                 BG_HEADS.add(head)
@@ -286,7 +284,6 @@ def walk(css):
 
 
 def build():
-    ROOT_VARS.clear()
     BG_HEADS.clear()
     prepare_image_pairs(DIST)
     out = DIST / 'light'
@@ -315,14 +312,8 @@ def build():
     for a, c in sorted(attrs):
         m = mapc(c)
         if m.lower() != c.lower():
-            svg_rules.append(exclude(f'html.light [{a}="{c}" i]') + f'{{{a}:{m}}}')
+            svg_rules.append(f'html.light [{a}="{c}" i]' + f'{{{a}:{m}}}')
     tail += '\n' + ''.join(svg_rules)
-    seen = {}
-    for v in ROOT_VARS:
-        seen.setdefault(v.split(':', 1)[0].strip(), v)
-    restore = ';'.join(seen.values())
-    kd = ','.join('html.light ' + k for k in KEEP_DARK)
-    tail += f'\n{kd}{{{restore};color:#f5f3fb;background-color:#080813;color-scheme:dark}}'
     (DIST / 'light.css').write_text(tail, encoding='utf8')
     link = re.compile(r'<link(?=[^>]*rel="stylesheet")[^>]*href="([\w.-]+\.css)(\?[^"]*)?"[^>]*>')
     for page in DIST.glob('*.html'):

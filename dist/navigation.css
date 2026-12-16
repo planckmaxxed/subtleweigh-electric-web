@@ -135,7 +135,6 @@ html.page-snap body main>section:not(#zz1):not(#zz2):not(#zz3),html.page-snap bo
 }
 @media (min-width:900px){
 html body.home-page{--fit-h:calc(var(--vh,100svh) - var(--site-header,80px))!important}
-html body.home-page main>section:not(#zz1):not(#zz2):not(#zz3){min-height:calc(var(--vh,100svh) - var(--site-header,80px))!important}
 html body.panels-page #busbars:not(#zz1),html body.panels-page .x-close:not(#zz1){min-height:calc(var(--vh,100svh) - var(--panel-header,135px))!important}
 html body.panels-page.x2 .panel-story:not(#zz1){height:calc(var(--vh,100svh) - var(--panel-header,135px))!important}
 }

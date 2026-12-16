@@ -1,55 +1,123 @@
-"""Customer-facing delivery journey; original inline SVG illustrations."""
+"""Build the How we deliver page with a single material-feed example."""
 
-def svg(content, view='0 0 320 180', cls='delivery-illustration'):
- return f'<svg class="{cls}" viewBox="{view}" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">{content}</svg>'
+from html import escape
+from pathlib import Path
 
-def equipment():
- return svg('''<path d="M28 153h264" stroke="#4c3b68"/><g stroke="#ad9bc5" stroke-width="1.5"><path d="M44 27h228v126H44z" fill="#181727"/><path d="M120 27v126M196 27v126M44 110h228"/><path d="M52 36h60v65H52zM128 36h60v65h-60zM204 36h60v65h-60z" fill="#11121e"/><path d="M53 119h58v24H53zM129 119h58v24h-58zM205 119h58v24h-58z"/><path d="M63 48h36v18H63zM139 48h36v18h-36zM215 48h36v18h-36z" fill="#29233c"/></g><g fill="#c7a3ff"><circle cx="66" cy="82" r="3"/><circle cx="142" cy="82" r="3"/><circle cx="218" cy="82" r="3"/></g><g fill="#719f99"><circle cx="80" cy="82" r="3"/><circle cx="156" cy="82" r="3"/><circle cx="232" cy="82" r="3"/></g><path d="M107 74v15M183 74v15M259 74v15" stroke="#eee3ff" stroke-width="2"/>''')
+STAGES = [
+    ('requirements', 'Requirements', 'Agree the scope', 'We identify the loads, measurements and operating conditions.'),
+    ('design', 'Engineering', 'Map the connections', 'We coordinate layouts, schematics, I/O lists and control sequences for review.'),
+    ('build', 'Build', 'Bring the parts together', 'Our teams build the panels and develop the control software in parallel.'),
+    ('testing', 'Testing', 'Verify the response', 'We check that signals, commands and indications agree across the system.'),
+    ('commissioning', 'Commissioning', 'Run at site', 'We verify operation on site and hand over the records.'),
+]
 
-def logic():
- return svg('''<rect x="37" y="20" width="246" height="140" rx="5" fill="#151422" stroke="#67507f"/><path d="M37 44h246" stroke="#67507f"/><circle cx="50" cy="33" r="3" fill="#bc96fa"/><path d="M63 33h64" stroke="#9b83b6"/><g stroke="#8f7ba5" stroke-width="1.5"><path d="M59 60v79M260 60v79M59 77h30m15 0h43m15 0h70M59 110h30m15 0h128"/><path d="M89 68v18M104 68v18M147 68v18M162 68v18M89 101v18M104 101v18"/><path d="M232 68c-10 0-10 18 0 18m12-18c10 0 10 18 0 18M244 77h16M232 101c-10 0-10 18 0 18m12-18c10 0 10 18 0 18M244 110h16"/></g><path d="M59 77h29M105 77h41M163 77h59" stroke="#c7a3ff" stroke-width="2"/><path d="M65 144h81" stroke="#5b9d94" stroke-width="2"/>''')
 
-def screen():
- return svg('''<rect x="36" y="18" width="248" height="134" rx="5" fill="#171624" stroke="#9f8ab9"/><rect x="46" y="28" width="228" height="112" rx="2" fill="#0c111c"/><path d="M137 153v12h46v-12M109 167h102" stroke="#9f8ab9" stroke-width="2"/><path d="M46 45h228M194 45v95M46 113h148" stroke="#3d405b"/><path d="M58 37h73M222 37h39" stroke="#a48fc1" stroke-width="2"/><path d="M61 61h35v17l-12 13v10H73V91L61 78zM105 94h61v10h-61z" stroke="#a88cd4" fill="#29213c"/><path d="M84 101v7h61V91" stroke="#78c1b5" stroke-width="2"/><circle cx="169" cy="99" r="9" stroke="#78c1b5"/><path d="M167 94l5 5-5 5M203 72h58M203 88h58M203 104h58" stroke="#46516b"/><path d="M59 132l15-6 17 3 16-10 17 5 18-4 17 6 21-4" stroke="#c6a4ff" stroke-width="1.8"/><circle cx="207" cy="58" r="3" fill="#78c1b5"/><path d="M216 58h45M203 119h37M203 130h53" stroke="#9f8ab9"/>''')
+def hero():
+    choices = ''.join(
+        f'<button type="button" data-stage="{key}" data-description="{description}" '
+        f'aria-pressed="{str(i == 5).lower()}"><small>0{i}</small>'
+        f'<strong>{label}</strong><b>{short}</b><span>{subtitle}</span></button>'
+        for i, ((key, label, subtitle, description), short) in enumerate(
+            zip(STAGES, ("Scope", "Design", "Build", "Test", "Site")), 1
+        )
+    )
+    return f'''<section class="journey" id="delivery">
+    <div class="journey-inner">
+      <div class="plant-row">
+        <div class="plant-intro">
+          <p class="j-label">How we deliver</p>
+          <h1>From your process <br>to a <em>working system.</em></h1>
+          <p class="j-lead">Follow a material-feed system from the first plant requirement to commissioning.</p>
+          <a class="j-primary" href="#requirements">Explore the process <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="plant-figure"><div class="plant-model"></div>
+          <figcaption aria-live="polite"><strong>05 / Commissioning</strong> <span>{STAGES[-1][3]}</span></figcaption>
+        </figure>
+      </div>
+      <div class="journey-steps" role="group" aria-label="Preview a delivery stage">{choices}</div>
+    </div></section>'''
 
-def controller():
- return svg('''<path d="M32 143h256" stroke="#544165"/><rect x="48" y="57" width="224" height="74" rx="3" fill="#191726" stroke="#a895bd"/><path d="M111 57v74M155 57v74M199 57v74M243 57v74" stroke="#a895bd"/><rect x="62" y="72" width="34" height="22" fill="#352749" stroke="#bfa3e5"/><path d="M65 105h27" stroke="#c0a1e8"/><g fill="#74b5a5"><circle cx="122" cy="72" r="2"/><circle cx="166" cy="72" r="2"/><circle cx="210" cy="72" r="2"/><circle cx="254" cy="72" r="2"/></g><path d="M120 88h25m-25 8h25m-25 8h25m19-16h25m-25 8h25m-25 8h25m19-16h25m-25 8h25m-25 8h25" stroke="#7a6a8a"/><path d="M66 43v14m18-14v14m43-14v14m44-14v14m44-14v14M127 131v12m44-12v12m44-12v12" stroke="#bf9fe8"/>''')
 
-def receive(text):
- return f'<p class="delivery-receive"><span>Deliverable</span>{text}</p>' if text else ''
+def heading(number, title, lead):
+    return f'''<div class="j-heading"><div><p class="j-label">0{number} &nbsp; / &nbsp; {STAGES[number-1][1]}</p>
+    <h2>{title}</h2></div><p class="j-lead">{lead}</p></div>'''
 
-def stage(num,id,title,copy,body,outcome=''):
- return f'<section class="delivery-stage" id="{id}"><div class="wrap"><div class="delivery-stage-head"><span class="stage-number">{num}</span><div><h2>{title}</h2><p>{copy}</p></div></div>{body}{receive(outcome)}</div></section>'
 
-def architecture():
- desc='Illustrative material-feed system. Distribution supplies power to the drive and motor. PLC or DCS exchanges commands and status with the drive, setpoints and status with the weighing controller, and operator commands and status with HMI or SCADA. Instruments send process measurements to PLC or DCS. Load and speed inputs enter the weighing controller, which sends a speed reference to the drive and receives its status.'
- desktop=svg('''<defs><marker id="delivery-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0l8 4-8 4z" fill="context-stroke" stroke="none"/></marker></defs>
-<g fill="#11111c" stroke="#55515f"><rect x="0" y="36" width="220" height="76" rx="14"/><rect x="410" y="36" width="220" height="76" rx="3"/><rect x="820" y="36" width="220" height="76" rx="3"/><rect x="0" y="264" width="220" height="76" rx="3"/><rect x="410" y="264" width="220" height="76" rx="3"/><rect x="820" y="264" width="220" height="76" rx="3"/></g>
-<g fill="#eee8f5" font-family="Manrope,Arial,sans-serif" font-size="21" text-anchor="middle"><text x="110" y="68">Distribution</text><text x="520" y="68">PLC / DCS</text><text x="930" y="68">HMI / SCADA</text><text x="110" y="296">Drive &amp; motor</text><text x="520" y="296">Weighing controller</text><text x="930" y="296">Field instruments</text></g>
-<g fill="#a99faf" font-family="Manrope,Arial,sans-serif" font-size="14" text-anchor="middle"><text x="110" y="93">Protection &amp; feeders</text><text x="520" y="93">Sequences &amp; interlocks</text><text x="930" y="93">Operator functions</text><text x="110" y="321">Motor circuits</text><text x="520" y="321">Load &amp; speed inputs</text><text x="930" y="321">Process measurements</text></g>
-<path d="M110 112v152" stroke="#c4a381" stroke-width="2" marker-end="url(#delivery-arrow)"/>
-<g stroke="#b59acb" marker-start="url(#delivery-arrow)" marker-end="url(#delivery-arrow)"><path d="M630 74h190"/><path d="M520 112v152"/><path d="M410 74h-90v228H220"/></g>
-<path d="M930 264v-36H620V112" stroke="#b59acb" marker-end="url(#delivery-arrow)"/>
-<g fill="#b9a9c5" font-family="Manrope,Arial,sans-serif" font-size="17"><text x="128" y="194" fill="#c4a381">Power</text><text x="725" y="20" text-anchor="middle">Commands / status</text><text x="538" y="174">Setpoint</text><text x="538" y="198">/ status</text><text x="338" y="164">Motor commands</text><text x="338" y="188">/ status</text><text x="735" y="214" text-anchor="middle">Process signals via I/O</text></g>''','0 0 1040 350','delivery-architecture-svg')
- desktop=desktop.replace('aria-hidden="true"',f'role="img" aria-label="{desc}"')
- mobile='''<div class="architecture-mobile"><div class="mobile-arch-node">HMI / SCADA<small>Operator functions</small></div><div class="mobile-arch-link">↕ <span>Commands / status</span></div><div class="mobile-arch-node mobile-plc">PLC / DCS<small>Sequences &amp; interlocks</small></div><div class="mobile-arch-branches"><div class="mobile-arch-branch"><p class="mobile-connection">↑ Process signals via I/O</p><div class="mobile-arch-node">Field instruments<small>Process measurements</small></div></div><div class="mobile-arch-branch"><p class="mobile-connection">↕ Setpoint / status</p><div class="mobile-arch-node">Weighing controller<small>Load &amp; speed inputs</small></div></div><div class="mobile-loop-link"><span>↓ Speed reference</span><span>↑ Drive status</span></div><div class="mobile-arch-branch"><p class="mobile-connection">↕ Motor commands / status</p><div class="mobile-arch-node">Drive &amp; motor<small>Motor circuits</small></div></div></div><div class="mobile-power-feed"><div class="mobile-power-link">↑ <span>Power</span></div><div class="mobile-arch-node">Distribution<small>Protection &amp; feeders</small></div></div><p class="mobile-arch-note">The left-hand branch connects each field device to PLC / DCS. The weighing controller also exchanges speed reference and status with the drive.</p></div>'''
- return '<figure class="delivery-diagram architecture-figure"><div class="diagram-heading"><span>Example · material-feed system</span><span class="diagram-key"><i></i> Power <i></i> Signals &amp; control</span></div>'+desktop+mobile+'<figcaption>Functional connections shown; I/O, protocols and control ownership are selected for the application.</figcaption></figure>'
+def controls(items, label):
+    buttons = ''.join(
+        f'<button type="button" aria-pressed="{str(i==1).lower()}"><small>0{i}</small>'
+        f'<span>{escape(title)}</span></button>' for i, title in enumerate(items, 1)
+    )
+    return f'<div class="j-controls" role="group" aria-label="{label}">{buttons}</div>'
 
-def documents():
- docs=[('Layout','<path d="M20 24h76v46H20zM20 82h30v38H20zM62 82h34v38H62zM28 33h20v27H28zM58 33h28v27H58z"/>'),('Schematic','<path d="M20 24h76M37 24v22m-8 0h16m-8 0v18m-8 0h16m-8 0v38h42V24M37 102v18m42-18v18"/><circle cx="37" cy="92" r="7"/>'),('I/O list','<path d="M20 24h76v96H20zM20 43h76M20 62h76M20 81h76M20 100h76M42 24v96M68 24v96"/>')]
- previews=''.join('<figure>'+svg('<rect x="7" y="7" width="102" height="130" rx="2" fill="#11111c" stroke="#55515f"/><g stroke="#9c8cae">'+drawing+'</g>','0 0 116 144')+f'<figcaption>{label}</figcaption></figure>' for label,drawing in docs)
- return '<div class="delivery-documents"><div class="document-sheets">'+previews+'</div><div><ol class="review-loop"><li>Design</li><li>Customer review</li><li>Approved design</li></ol><p>Review comments return to the design team before drawings and software requirements are released.</p></div></div>'
+
+def choices(items):
+    return ''.join(
+        f'<div class="j-choice"><button type="button" aria-expanded="{str(i==1).lower()}" '
+        f'aria-controls="{key}"><span>{escape(title)}</span><i aria-hidden="true"></i></button>'
+        f'<div id="{key}"><p>{copy}</p></div></div>'
+        for i, (key, title, copy) in enumerate(items, 1)
+    )
+
+
+def requirements():
+    questions = [
+        ('power-duty', 'What needs to run?', 'We check the supply, motor loads, starting duties and existing distribution equipment against the demands of the feeder.'),
+        ('measurement-duty', 'What needs to be measured?', 'We define instrument ranges, accuracy and installation conditions for weighing, belt speed, process signals and energy metering.'),
+        ('control-duty', 'How should it operate?', 'We agree on the feed-rate target, operating sequence, interlocks and what the operator needs to see on screen.'),
+    ]
+    return f'''<section class="journey" id="requirements"><div class="journey-inner">
+    {heading(1, 'Define the requirement.', 'We start with the material, the plant and the people who run it. Three questions define the project scope.')}
+    <div class="j-split">
+      <div class="j-choices">{choices(questions)}</div>
+      <figure class="plant-figure"><div class="plant-model"></div><figcaption aria-live="polite"></figcaption></figure>
+    </div>
+    <div class="j-foot"><span>Agreed project scope</span><div><a href="weighing.html#swc64">Weighing &amp; controllers ↗</a><a href="power.html#metering">Energy metering ↗</a></div></div>
+    </div></section>'''
+
+
+def build():
+    branches = [
+        ('Panel assembly', 'We fabricate the enclosures, fit the busbars and devices, then wire each circuit to the released drawings.'),
+        ('PLC / DCS programming', 'We translate the approved sequence into controller logic, including equipment commands, permissives and interlocks.'),
+        ('SCADA development', 'We build the operator screens, alarms, trends and reports around the signals in the approved I/O list.'),
+    ]
+    cards = ''.join(f'''<article><div class="j-art" aria-hidden="true"></div>
+        <h3><small>0{i}</small>{title}</h3><p>{copy}</p></article>''' for i, (title, copy) in enumerate(branches, 1))
+    return f'''<section class="journey" id="build"><div class="journey-inner">
+    {heading(3, 'Build and integrate.', 'Once the design is approved, our panel builders and software engineers work in parallel. Their work comes together in one system test.')}
+    <div class="j-branches">{cards}</div>
+    <div class="j-foot"><a href="index.html#engineering">Explore our manufacturing facility ↗</a><a href="#testing">See the integrated test ↓</a></div>
+    </div></section>'''
+
+
+def testing():
+    return f'''<section class="journey" id="testing"><div class="journey-inner">
+    {heading(4, 'Test the complete system.', 'After electrical inspection, we test signals and commands across the equipment, controller and operator screen.')}
+    <div class="j-test-menu">{controls(['Start motor', 'Simulate fault', 'Verify measurement'], 'Select a simulated factory test')}<span>Illustrative simulation</span></div>
+    <div class="j-test"><noscript>We check the signal mapping, commands, interlocks, alarms and operator indications.</noscript></div>
+    <div class="j-outcome"><div aria-live="polite"><h3></h3><p></p></div><button type="button" class="j-replay">Replay test ↻</button></div>
+    <div class="j-foot"><span>Test records</span><span>Inspection results, functional checks and outstanding items</span></div>
+    </div></section>'''
+
+
+def commissioning():
+    steps = [
+        ('site-integration', 'Site integration', 'We check site readiness and connect the supplied equipment to the existing power, instrumentation and control systems.'),
+        ('site-checks', 'Commissioning', 'We verify the installed signals and equipment response, then check the operating sequence with the plant team.'),
+        ('handover', 'Handover', 'We review operation with the customer and hand over final drawings, operating information and system records.'),
+        ('support', 'Ongoing support', 'We agree on a support contact and provide technical assistance for the delivered equipment and software.'),
+    ]
+    return f'''<section class="journey" id="commissioning"><div class="journey-inner">
+    {heading(5, 'Commission and hand over.', 'We verify operation with your team and hand over the records and support contacts agreed in the project scope.')}
+    <div class="j-split"><div class="j-choices">{choices(steps)}</div>
+    <figure class="plant-figure"><div class="plant-model"></div><figcaption aria-live="polite"></figcaption></figure></div>
+    <div class="j-enquiry"><div><h3>Tell us what your plant needs to do.</h3>
+    <p>Share your process requirements, load schedule or existing system details.</p></div>
+    <a class="j-primary" href="contact.html?area=Complete%20project">Discuss your project ↗</a></div>
+    </div></section>'''
+
 
 def content():
- hero='''<section class="delivery-hero"><div class="wrap"><p class="delivery-breadcrumb"><a href="index.html">Home</a> / Engineering &amp; Delivery</p><div class="delivery-hero-grid"><div><p class="eyebrow">SINGLE-SOURCE TURNKEY DELIVERY</p><h1>From your process<br>to a <em>working system.</em></h1><p class="lead">Electrical, weighing and automation engineering from the first requirement through commissioning.</p><a class="button primary" href="#requirements">Explore the process</a></div><figure class="delivery-journey"><figcaption>From requirement to handover.</figcaption><ol><li><span>01</span><div>Define the requirement<small>Plant duty · measurement · operating needs</small></div></li><li><span>02</span><div>Engineer the system<small>Layouts · circuits · control sequences</small></div></li><li><span>03</span><div>Build equipment &amp; software<small>Panels · PLC/DCS · SCADA</small></div></li><li><span>04</span><div>Test the complete system<small>Electrical checks · signals · functions</small></div></li><li><span>05</span><div>Commission &amp; hand over<small>Site checks · documentation · support</small></div></li></ol></figure></div></div></section>'''
- requirements='''<figure class="delivery-inputs"><div class="requirement-streams"><div><span>POWER</span><h3>What needs to run?</h3><p>Loads, starting duties, supply conditions and distribution requirements.</p></div><div><span>INSTRUMENTATION &amp; MEASUREMENT</span><h3>What needs to be measured?</h3><p>Weighing, process signals and electrical measurement: ranges, accuracy and installation needs.</p></div><div><span>PROCESS &amp; CONTROL</span><h3>How should it operate?</h3><p>Sequences, existing equipment, operator functions and system connections.</p></div></div><div class="scope-convergence" aria-hidden="true">'''+svg('<path d="M15 0v20h470m0-20v42M955 0v20H485" stroke="#79717f"/><path d="m480 37 5 5 5-5" stroke="#bd9bd8"/>','0 0 970 44')+'''</div><figcaption class="agreed-scope">Agreed project scope.</figcaption></figure><div class="requirement-product-links"><span>Related products</span><a href="weighing.html#swc64">Weighing &amp; controllers ↗</a><a href="power.html#metering">Energy metering ↗</a></div>'''
- branches=[]
- for name,sub,label,art,detail in [
- ('Panel manufacturing<br>&amp; integration','Fabrication, assembly and wiring','Manufacturing scope',equipment(),'Enclosures, busbars, devices and wiring are built from the released drawings. <a href="index.html#engineering">Explore our manufacturing facility ↗</a>'),
- ('PLC / DCS<br>programming','Sequences, permissives and interlocks','Control software',logic(),'The application implements equipment commands, interlocks, I/O handling and operating sequences.'),
- ('SCADA<br>development','Screens, alarms, trends and reports','Operator functions',screen(),'Process displays, operating commands, alarm handling and reporting follow the control specification.')]:
-  branches.append(f'<article class="delivery-branch"><div class="illustration-well">{art}</div><h3>{name}</h3><p>{sub}</p><details><summary>{label}</summary><p>{detail}</p></details></article>')
- build='''<figure class="delivery-build"><div class="build-source">Approved design</div><div class="delivery-branches">'''+''.join(branches)+'''</div><figcaption class="build-result">Integrated testing</figcaption></figure>'''
- test='''<figure class="delivery-diagram delivery-test"><div class="test-chain"><div>'''+equipment()+'''<h3>Equipment</h3></div><span aria-hidden="true">↔</span><div>'''+controller()+'''<h3>Controller &amp; I/O</h3></div><span aria-hidden="true">↔</span><div>'''+screen()+'''<h3>Operator system</h3></div></div><figcaption class="delivery-sr-only">Equipment, controller and operator system exchange signals and commands during functional testing.</figcaption></figure><div class="verification-points"><p><strong>Electrical</strong>Inspect the assembly and perform the applicable routine electrical checks.</p><p><strong>Signals</strong>Verify I/O mapping, measured values and equipment status.</p><p><strong>Operation</strong>Check interlocks, sequences, commands, alarms and indication.</p></div>'''
- commission='''<ol class="commissioning-path"><li><span>01</span><h3>Site integration</h3><p>Connect the supplied equipment to site systems and check installation readiness.</p></li><li><span>02</span><h3>Commissioning</h3><p>Verify installed signals, equipment responses and operating sequences.</p></li><li><span>03</span><h3>Handover</h3><p>Review the operating information and confirm the handover documents.</p></li><li><span>04</span><h3>Support</h3><p>Provide technical assistance for the delivered equipment and software.</p></li></ol>'''
- return hero+stage('01','requirements','Define the requirement.','We review plant loads, measurement duties, material behaviour and existing equipment before defining the work.',requirements)+stage('02','design','Engineer the system.','We develop the layouts, schematics, I/O lists and control sequences together, then issue them for customer review.',architecture()+documents())+stage('03','build','Build equipment and software together.','Panel manufacture, PLC/DCS programming and SCADA development proceed in parallel from the approved design.',build)+stage('04','testing','Test the complete system.','We check the assembly, then verify signals and operating functions across equipment, controllers and operator systems.',test,'Inspection and functional test records, with outstanding items identified.')+stage('05','commissioning','Commission and hand over.','At the plant, we verify site connections and operation, then hand over the documentation and support route.',commission,'Final drawings, operating information and system records.')+'''<section class="delivery-cta"><div class="wrap"><div><p class="eyebrow">LET’S DEFINE YOUR PROJECT</p><h2>Tell us what your<br>plant needs to do.</h2></div><div><p>Share your process requirements, load schedule or existing-system details.</p><a class="button primary" href="contact.html?area=Complete%20project">Discuss your project</a><p class="delivery-scope-note">Deliverables and site responsibilities are defined in the project scope.</p></div></div></section>'''
+    design = (Path(__file__).parent / 'templates' / 'engineering-design.html').read_text()
+    return hero() + requirements() + design + build() + testing() + commissioning()

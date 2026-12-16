@@ -1,0 +1,258 @@
+.weighing-page .w-lineup-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+}
+html.light body.weighing-page #main #overview .w-lineup-stage {
+  background: none !important;
+  filter: none !important;
+}
+html.light body.weighing-page #main #overview .w-lineup-stage::after {
+  display: none !important;
+}
+/* Keep the blue reflection under the cabinet feet as the layout stacks. */
+html.light body.weighing-page #main #overview .w-lineup-stage::before {
+  display: block !important;
+  content: '';
+  position: absolute;
+  inset: 0 -42%;
+  background: radial-gradient(ellipse 35% 35% at 56% 61%, #bfcbe475, transparent);
+  pointer-events: none;
+}
+html.light body.weighing-page #main .w-lineup-photo {
+  --subject: url(#w-lineup-clip);
+  --photo: url(../assets/light/weighing/lineup-studio.webp);
+  --floor: 69.1%;
+  --fade: 51%;
+  --x: 0;
+  --y: 0;
+  --width: 100%;
+  isolation: isolate;
+  filter: drop-shadow(0 3px 4px #201c1b12) drop-shadow(0 10px 13px #201c1b14);
+}
+html.light body.weighing-page #main #overview .w-lineup {
+  clip-path: var(--subject);
+  box-shadow: none !important;
+  mask: none !important;
+  filter: url(#w-eye-metal) !important;
+}
+/* Pilot light on the first door. Keep a dim lens between pulses. */
+.weighing-page .w-lineup-lamp {
+  position: absolute;
+  z-index: 1;
+  left: calc(100% * 406 / 1536);
+  top: calc(100% * 297 / 1024);
+  width: calc(100% * 8 / 1536);
+  aspect-ratio: 8 / 9;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  border-radius: 25% 25% 45% 45%;
+  background: radial-gradient(ellipse, #9f092f, #380919);
+}
+.weighing-page .w-lineup-lamp::after {
+  content: '';
+  position: absolute;
+  inset: -240%;
+  background: radial-gradient(ellipse,
+    #fff1f4 1%, color-mix(in srgb, var(--w-flare), white 35%) 5%,
+    var(--w-flare) 10% 13%,
+    color-mix(in srgb, var(--w-flare) 50%, transparent) 19%,
+    color-mix(in srgb, var(--w-flare) 15%, transparent) 32%,
+    transparent 57%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .weighing-page .w-lineup-lamp::after {
+    animation: w-lamp-blink 1.8s ease-in-out infinite;
+  }
+}
+@keyframes w-lamp-blink {
+  0%, 38%, 100% { opacity: 1; }
+  46%, 92% { opacity: 0; }
+}
+html.light body.weighing-page #main .w-lineup-photo::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 68.3% 4% auto 24.5%;
+  height: 2.4%;
+  filter: blur(6px);
+  background: linear-gradient(90deg, transparent, #241e1d66 6% 94%, transparent);
+}
+/* Reflect the clipped silhouette, not the rectangular studio backdrop.
+   The pivot and fade are measured on the original 1536 × 1024 photo. */
+html.light body.weighing-page #main :is(.w-lineup-photo, .w-equipment-stage)::after {
+  content: '';
+  display: block !important;
+  position: absolute;
+  z-index: -1;
+  inset: var(--y) auto auto var(--x);
+  width: var(--width);
+  height: auto;
+  aspect-ratio: 3/2;
+  background: var(--photo) center / 100% 100% no-repeat;
+  clip-path: var(--subject);
+  transform-origin: var(--pivot, 50%) var(--floor);
+  transform: skewY(var(--slope, 0deg)) scaleY(-0.72);
+  mask-image: linear-gradient(var(--angle, 180deg), transparent var(--fade), #000 var(--edge, var(--floor)));
+  opacity: 0.2;
+  filter: blur(1.2px);
+  pointer-events: none;
+}
+html:not(.light) body.weighing-page {
+  & #main #overview .w-lineup-photo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: url(../assets/weighing/lineup-studio.webp) center / 100% 100% no-repeat;
+    filter: url(#w-studio-blue);
+    mask-image: linear-gradient(90deg, transparent 6%, #000 25% 93%, transparent),
+                linear-gradient(transparent, #000 23% 76%, transparent 98%);
+    mask-composite: intersect;
+  }
+  & #main #overview .w-lineup {
+    position: relative;
+    mask: none !important;
+    clip-path: url(#w-lineup-clip);
+    filter: url(#w-studio-metal) brightness(1.07) contrast(1.02) !important;
+  }
+  & #main .w-hero h1 em {
+    color: var(--titanium);
+    @supports (background-clip: text) {
+      @media (forced-colors: none) {
+        background: linear-gradient(96deg, #e1ecff, #83b0ff 72%, #7795ff);
+        background-clip: text;
+        color: transparent;
+      }
+    }
+  }
+}
+body.weighing-page {--w-flare:#ff2457;--w-crimson:var(--red);--titanium:#b7ccff;--rule:var(--line)}
+html.light body.weighing-page {--ground:#faf9f8;--ink:#211e20;--muted:#544f52;--accent:#8b213d;--red:#891b39;--line:#24162522;--panel:#f3eff0}
+.weighing-page .snap-dots button {border-color:var(--muted)}
+.weighing-page .snap-dots button.on {background:var(--red);border-color:var(--red);box-shadow:0 0 12px #e116473d}
+.weighing-page #main .wc-primary {border-radius:40px;padding:.97em 1.55em;font-size:.96rem;font-weight:550}
+.weighing-page #main .wc-band {background:var(--ground);padding:clamp(44px,6vw,96px) 0}
+.weighing-page #main .wc-wrap {width:min(88%,1320px)}
+.weighing-page #main .wc-kicker {font-weight:600;letter-spacing:.105em}
+html.light .weighing-page #main .wc-kicker:before {display:none}
+.weighing-page #main .w-hero {position:relative;isolation:isolate;overflow:clip!important}
+.weighing-page #main .w-hero-layout {position:relative;width:min(91.5%,1320px);display:flex;align-items:center;min-height:calc(var(--vh,100svh) - var(--snap-top,135px))}
+.weighing-page #main .w-hero-copy {position:relative;z-index:2;width:47%}
+.weighing-page #main .w-hero h1 {font-size:clamp(50px,5.32vw,80px);font-weight:450;letter-spacing:-.066em;line-height:1.08}
+html.light .weighing-page #main .w-hero h1 em {color:#423e40}
+.weighing-page #main .w-hero .w-lead {max-width:24em;font-size:clamp(17px,1.4vw,21px);margin:1.35em 0 0}
+.w-lineup-stage {position:absolute;inset:auto -2% auto 31%;pointer-events:none}
+.w-lineup {width:100%;height:auto;display:block}
+.weighing-page #main .wc-band h2 {font-weight:480;letter-spacing:-.055em}
+.weighing-page #main [hidden] {display:none!important}
+.weighing-page #main .chooser {display:grid;grid-template-columns:minmax(0,39fr) minmax(0,56fr);grid-template-rows:auto 1fr;column-gap:5%;margin-top:2rem}
+.weighing-page #main #measurement .chooser {grid-template-columns:minmax(0,56fr) minmax(0,39fr)}
+.weighing-page #main #measurement .pick-tabs,.weighing-page #main #measurement .pick-info {grid-column:2}
+.weighing-page #main #measurement .showpiece {grid-column:1}
+.pick-tabs {grid-column:1;grid-row:1}
+.weighing-page #main .pick-tabs button {display:flex;align-items:center;width:100%;font-size:clamp(1.07rem,1.45vw,1.42rem);font-weight:480;letter-spacing:-.025em;padding:.72em 0;gap:1.2rem;text-align:left;border-bottom:1px solid var(--line)}
+.weighing-page #main .pick-tabs button small {font-size:.76rem;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.weighing-page #main .pick-tabs button[aria-selected=true] {color:var(--ink);font-weight:620;border-color:var(--red)}
+.weighing-page #main .pick-tabs button[aria-selected=true] small {color:var(--accent)}
+.weighing-page #main .pick-tabs button[aria-selected=true]:after {content:"→";color:var(--accent);margin-left:auto}
+.pick {display:contents}
+.weighing-page #main .pick-info {grid-column:1;grid-row:2;min-height:200px}
+.weighing-page #main .pick-info .wc-links {margin-top:1.25rem}
+.pick .showpiece {grid-column:2;grid-row:1/3}
+.showpiece {position:relative;min-width:0;grid-template-columns:minmax(0,1fr);isolation:isolate;display:grid;align-content:center;justify-items:center;min-height:420px}
+.showpiece::before,.controller-view::before {content:"";position:absolute;inset:0;background:radial-gradient(ellipse closest-side,#273e65 0%,transparent 100%);z-index:-1}
+html.light .showpiece:before,html.light .controller-view:before {background:radial-gradient(ellipse closest-side,#dfdfdf93,transparent)}
+.showpiece img {width:100%;height:clamp(355px,31vw,490px);object-fit:contain;filter:drop-shadow(0 18px 15px #02091a4d)}
+.controller-view {position:relative;display:block;isolation:isolate}
+.controller-view img {width:115%;max-width:none;margin-left:-8%;height:auto;clip-path:url(#w-swc-clip);filter:url(#w-studio-metal)}
+.controller-view:after {content:"";position:absolute;inset:69% 6% 24%;filter:blur(13px);background:#0b122449;border-radius:50%;z-index:-1}
+#main .sheet {overflow-x:auto;max-width:100%;margin:1.65rem 0;scrollbar-width:thin}
+#main .sheet table {width:100%;border-collapse:collapse;font:inherit;text-align:left;font-size:clamp(.94rem,1.1vw,1.09rem);font-variant-numeric:tabular-nums}
+#main .sheet :is(td,th) {padding:.81em .9em;border-bottom:1px solid var(--line);color:var(--muted);font-weight:480}
+#main .sheet th {color:var(--ink);font-weight:600}
+#main .sheet thead th {background:var(--panel);color:var(--accent);font-size:.9em;letter-spacing:.01em}
+#main .sheet thead th:first-child {border-radius:10px 0 0}
+#main .sheet thead th:last-child {border-radius:0 10px 0 0}
+#main .sheet tbody tr:hover {background:var(--panel)}
+#main .technical {display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);align-items:center;gap:6%;margin-top:1rem}
+#main .considerations {display:grid;gap:1.5rem}
+#main .considerations h3 {font-size:1.32rem}
+#main .considerations p {font-size:1rem;margin-top:.45rem}
+#main #acquisition .w-switch {margin:1.45rem 0 1rem}
+body.weighing-page #main #acquisition picture {max-width:976px;margin:1rem auto}
+#main #acquisition [role=tabpanel] {min-height:0}
+#main #selection .wc-docs {display:block;margin:1.1rem 0}
+#main #selection .wc-docs a {padding-block:.85em}
+#main #selection .wc-specs {margin:1rem 0 2rem}
+#main #selection .wc-specs div {padding-block:1rem}
+#main #references .wc-compare {gap:4%}
+#main #references .wc-compare article {padding:2rem 0}
+#main .sheet-note {font-size:.98rem;max-width:85ch}
+#main .model-tables h2 {font-size:clamp(1.85rem,3vw,3.3rem)}
+#main .model-tables .sheet table {min-width:660px}
+#main .model-tables .sheet tbody th {white-space:nowrap}
+#main .model-tables .sheet {margin-bottom:1.15rem}
+@media(min-width:761px) {
+ html.page-snap .weighing-page #main>section {min-height:calc(var(--vh,100svh) - var(--snap-top,135px))!important;padding-block:clamp(30px,4vh,58px)!important;display:flex;flex-direction:column;justify-content:center}
+ html.page-snap .weighing-page #main>section#overview {padding:0!important}
+}
+@media(max-width:999px){
+ .weighing-page #main .w-hero-layout {display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - var(--snap-top,121px));padding-top:2.4rem;width:min(88%,640px)}
+ .weighing-page #main .w-hero-copy {width:100%}
+ .weighing-page #main .w-hero h1 {font-size:clamp(33px,10.5vw,65px)}
+ .w-lineup-stage {position:relative;inset:auto;width:140%;margin:-6% 0 -5% -33%}
+ .weighing-page #main .chooser,.weighing-page #main #measurement .chooser,#main .technical {grid-template-columns:minmax(0,1fr);gap:1.25rem}
+ .weighing-page #main :is(#equipment,#measurement) :is(.pick-tabs,.pick-info,.showpiece) {grid-column:1;grid-row:auto}
+ .weighing-page #main .pick-info {min-height:0}
+ .showpiece {min-height:0}
+ .showpiece img {height:clamp(205px,62vw,335px)}
+ .showpiece:is(.sff,.sfm,.liw,.rvf) img {height:clamp(268px,76vw,380px)}
+ .wc-detail .showpiece {width:100%}
+ #main .technical .sheet {margin-block:.5rem}
+ #main .sheet th,#main .sheet td {padding:.74em .55em}
+ #main .sheet table {font-size:.89rem}
+ #main .controller-view img {width:100%;margin:0}
+}
+@media(max-width:760px){
+ body.weighing-page #main #acquisition picture {max-width:380px;margin-inline:auto}
+ #main #references .wc-compare {gap:1rem}
+ #main #references .wc-compare article {padding:1.15rem 0}
+ #main .technical .sheet table {font-size:clamp(.72rem,3.15vw,.94rem)}
+ #main .sheet {margin-top:1.3rem}
+ #main .wc-kicker {font-size:.7rem}
+ #main .wc-split {grid-template-columns:minmax(0,1fr)}
+ #main .technical .sheet th, #main .technical .sheet td {padding:.85em .4em;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:no-preference){
+ .pick:not([hidden]) .showpiece,.pick:not([hidden]) .pick-info {animation:show-item .32s ease-out}
+ @keyframes show-item {from {opacity:.1;transform:translateY(6px)}}
+}
+
+@media(min-width:1000px){
+ html.light body.weighing-page #main #overview .w-lineup-stage {left:31%!important;right:-2%!important}
+}
+#main .model-tables .sheet thead th {white-space:nowrap}
+#main .model-tables .sheet-note {margin-bottom:1.2rem}
+@media(max-width:740px){
+ #main .model-tables .sheet table {min-width:100%}
+ #main .model-tables .sheet tbody th {position:sticky;left:0;background:var(--ground)}
+ #main .model-tables .sheet thead th:first-child {position:sticky;left:0}
+}
+#main .model-tables .sheet.scrollable::before {content:"Scroll for more columns  →";position:sticky;left:0;display:block;color:var(--accent);font-size:.84rem;margin-bottom:.7rem}
+@media(max-width:600px){
+ .weighing-page #main :is(#equipment,#measurement) {padding-top:2rem}
+ .weighing-page #main .chooser {margin-top:1rem;gap:1rem}
+ .weighing-page #main .pick-tabs button {padding-block:.6em}
+}
+
+/* Preserve the original controller image while letting the section show around it. */
+.weighing-page #main .wc-detail .wc-swc64 {
+  background:radial-gradient(ellipse closest-side,#283d6c,transparent);
+  filter:drop-shadow(0 12px 12px #0509244d);
+}
+html.light .weighing-page #main .wc-detail .wc-swc64 {background:none}
+.weighing-page #main .wc-detail .wc-swc64 img {
+  height:auto;mix-blend-mode:normal;
+  clip-path:polygon(11.8% 6%,15% 4.6%,16.5% 1.7%,19.2% .5%,87% 3.1%,89.5% 5%,90.6% 8%,90.6% 80%,89.5% 83.5%,87% 85%,19% 88.3%,16% 87%,14% 83%,11.8% 81%,11.8% 66%,14.3% 65%,14.3% 19.5%,11.8% 19%);
+}

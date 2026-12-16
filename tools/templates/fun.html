@@ -1,0 +1,29 @@
+<iframe id="campus" title="Interactive 3D plant tour" src="fun/plant.html" allowfullscreen></iframe>
+<style>
+  #campus {
+    position: fixed;
+    inset: var(--site-header) 0 0;
+    width: 100%;
+    height: calc(var(--vh, 100dvh) - var(--site-header));
+    border: 0;
+    background: #fcf9ef;
+  }
+</style>
+<script>
+  // Keep the site's own brand link and give the tour a separate overview shortcut.
+  const campus = document.getElementById('campus');
+  campus.addEventListener('load', () => {
+    const tour = campus.contentDocument;
+    const overview = tour.getElementById('brand');
+    if (!overview) return;
+    overview.className = 'pill';
+    overview.textContent = '← Overview';
+    const style = tour.createElement('style');
+    style.textContent = `
+      #brand {font: 600 14px Archivo, sans-serif; letter-spacing: 0}
+      main[data-at="0"] #brand {visibility: hidden}
+      @media(max-width: 480px) { #brand {padding: 0 10px; font-size: 12px} }
+    `;
+    tour.head.append(style);
+  });
+</script>

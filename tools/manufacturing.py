@@ -6,7 +6,7 @@ ASSETS = {
  'assembly-hall': ('prem-electrical-shop-floor-1.jpg', 13, 'Assembly hall. Multiple panel lineups under construction simultaneously.'),
  'assembly-full-floor': ('prem-electrical-shop-floor-0.jpg', 13, 'Full-floor view of the electrical assembly bays.'),
  'assembly-lineups': ('prem-electrical-shop-floor-5.jpg', 13, 'Completed lineups staged for testing before dispatch.'),
- 'assembly-access': ('prem-electrical-shop-floor-3.jpg', 13, 'Working aisles. Access maintained on both faces throughout build.'),
+ 'assembly-access': ('prem-electrical-shop-floor-3.jpg', 13, 'Technicians wire the panels along the assembly aisle.'),
  'cnc-floor': ('prem-cnc-3.jpg', 15, 'CNC machine floor for sheet-metal cutting, punching and forming.'),
  'cnc-turret-punch': ('prem-cnc-2.jpg', 14, 'Amada AE2510-NT CNC turret punch press.'),
  'cnc-punch': ('prem-cnc-0.jpg', 14, 'Amada ARIES 255 CNC punching machine.'),
@@ -14,7 +14,7 @@ ASSETS = {
  'enclosure-fabrication': ('prem-fab-0.jpg', 15, 'Enclosure structures assembled and welded before electrical fit-out.'),
  'material-store': ('prem-cnc-5.jpg', 15, 'Material and output store for sheet stock and fabricated parts.'),
  'busbar-preparation': ('prem-bus-bar-0.jpg', 14, 'Busbar preparation. Copper flats cut, punched and bent on dedicated machines.'),
- 'busbar-bay': ('prem-bus-bar-1.jpg', 14, 'Busbar bay. Prepared bars staged for assembly against the panel drawing.'),
+ 'busbar-bay': ('prem-bus-bar-1.jpg', 14, 'The busbar team prepares copper bars to match the panel drawings.'),
  'busbar-terminations': ('bus-ai-0.jpg', 18, 'Bolted terminations with colour-coded busbars.'),
  'busbar-risers': ('bus-ai-1.jpg', 18, 'Vertical busbar risers and formed connections through the lineup.'),
  'busbar-phase-drops': ('bus-ai-3.jpg', 18, 'Sleeved phase drops at the connection block.'),
@@ -25,9 +25,9 @@ ASSETS = {
 }
 
 SHOWCASE = [
- {'id':'assembly','label':'Electrical assembly','asset':'assembly-access','assets':['assembly-access','assembly-lineups','busbar-bay'],'area':'~12,000','areaLabel':'sq ft · electrical assembly','title':'Complete lineups. Parallel assembly.','copy':'A dedicated electrical shop floor brings complete panel lineups together, with several projects progressing side by side. Working access is maintained throughout the build.'},
- {'id':'fabrication','label':'CNC & fabrication','asset':'cnc-floor','assets':['cnc-floor','cnc-turret-punch','cnc-punch','cnc-press-brake','enclosure-fabrication','material-store'],'area':'~10,000','areaLabel':'sq ft · CNC & fabrication','title':'From sheet metal to enclosure.','copy':'Cutting, punching and bending are supported by a dedicated machine floor, enclosure fabrication and material storage. Amada CNC equipment prepares parts for the next stage of manufacture.'},
- {'id':'surface','label':'Surface treatment','asset':'surface-pretreatment','assets':['surface-pretreatment','powder-booth','coating-line','coating-lab'],'area':'~6,000','areaLabel':'sq ft · paint shop','title':'Prepare the steel. Build the finish.','copy':'Nine-tank pretreatment prepares the metal before powder application. The powder spray booth, coating line and paint-test laboratory support a consistent, checked finish.'},
+ {'id':'assembly','label':'Electrical assembly','asset':'assembly-access','assets':['assembly-access','assembly-lineups','busbar-bay'],'area':'~12,000','areaLabel':'sq ft · electrical assembly','title':'Complete lineups. Parallel assembly.','copy':'Our teams wire several panel lineups at once, with room to work on both sides of each panel.'},
+ {'id':'fabrication','label':'CNC & fabrication','asset':'cnc-floor','assets':['cnc-floor','cnc-turret-punch','cnc-punch','cnc-press-brake','enclosure-fabrication','material-store'],'area':'~10,000','areaLabel':'sq ft · CNC & fabrication','title':'From sheet metal to enclosure.','copy':'We cut, punch and bend sheet steel on Amada machines, then weld the parts into panel enclosures.'},
+ {'id':'surface','label':'Surface treatment','asset':'surface-pretreatment','assets':['surface-pretreatment','powder-booth','coating-line','coating-lab'],'area':'~6,000','areaLabel':'sq ft · paint shop','title':'Prepare the steel. Build the finish.','copy':'We prepare steel in nine tanks, apply the powder coating and check the finish in our paint lab.'},
 ]
 
 def photo(asset, caption=None, cls='', eager=False):
@@ -38,14 +38,14 @@ def photo(asset, caption=None, cls='', eager=False):
 def slide_data(asset):
  return {'src':'assets/site/'+asset+'.webp','alt':ASSETS[asset][2],'caption':ASSETS[asset][2]}
 
-def gallery(assets, label, id, cls=''):
+def gallery(assets, label, id, cls='', description=''):
  slides=[slide_data(asset) for asset in assets]
  first=slides[0]
  dots=''.join(f'<button class="photo-dot" type="button" data-photo-index="{i}" aria-label="Show photo {i+1}: {escape(slide["caption"],quote=True)}"'+(' aria-current="true"' if i==0 else '')+'><span></span></button>' for i,slide in enumerate(slides))
  return f'''<figure class="manufacturing-photo photo-gallery {cls}" data-photo-gallery="{id}" role="group" aria-roledescription="carousel" aria-label="{escape(label,quote=True)}">
 <div class="photo-gallery-frame"><img id="{id}-image" class="photo-gallery-image is-visible" src="{first["src"]}" alt="{escape(first["alt"],quote=True)}" width="1448" height="1086" loading="lazy"><img class="photo-gallery-image" src="{first["src"]}" alt="" aria-hidden="true" width="1448" height="1086" loading="lazy"></div>
 <script type="application/json" class="photo-gallery-data">{json.dumps(slides,ensure_ascii=False)}</script>
-<figcaption class="photo-gallery-overlay"><div class="photo-gallery-caption" id="{id}-caption" aria-live="off" aria-atomic="true"><span>{escape(first["caption"])}</span></div><div class="photo-gallery-controls"{" hidden" if len(slides)<2 else ""}><div class="photo-dots" role="group" aria-label="Choose a photograph">{dots}</div><div class="photo-gallery-actions"><span class="photo-count" aria-live="off">1 / {len(slides)}</span><button class="photo-playback" type="button" aria-label="Pause photo rotation"><span class="playback-symbol" aria-hidden="true">Ⅱ</span><span class="playback-label">Pause</span></button></div></div><p class="photo-gallery-error" role="status" hidden></p></figcaption>
+<figcaption class="photo-gallery-overlay">{description}<div class="photo-gallery-caption" id="{id}-caption" aria-live="off" aria-atomic="true"><span>{escape(first["caption"])}</span></div><div class="photo-gallery-controls"{" hidden" if len(slides)<2 else ""}><div class="photo-dots" role="group" aria-label="Choose a photograph">{dots}</div><div class="photo-gallery-actions"><span class="photo-count" aria-live="off">1 / {len(slides)}</span><button class="photo-playback" type="button" aria-label="Pause photo rotation"><span class="playback-symbol" aria-hidden="true">Ⅱ</span><span class="playback-label">Pause</span></button></div></div><p class="photo-gallery-error" role="status" hidden></p></figcaption>
 </figure>'''
 
 
@@ -65,7 +65,7 @@ def showcase():
  first=data[0]
  tabs=''.join(f'<button type="button" role="tab" id="manufacturing-tab-{d["id"]}" aria-controls="manufacturing-panel" aria-selected="{str(i==0).lower()}" tabindex="{0 if i==0 else -1}" data-manufacturing-tab="{d["id"]}">{escape(d["label"])}</button>' for i,d in enumerate(data))
  description='<div class="manufacturing-description" aria-live="polite" aria-atomic="true">'+showcase_description(first,True)+''.join(showcase_description(item) for item in data)+'</div>'
- return f'''<section class="content-section manufacturing-showcase" id="engineering" aria-labelledby="manufacturing-title"><div class="wrap"><div class="section-head"><div><p class="eyebrow">OUR KOLKATA WORKS</p><h2 id="manufacturing-title">Inside our manufacturing facility.</h2></div><p class="section-copy">Precision fabrication, dedicated surface treatment and complete panel assembly at our Kolkata works.</p></div><div data-manufacturing-showcase><div class="manufacturing-tabs" role="tablist" aria-label="Explore our manufacturing areas">{tabs}</div><div id="manufacturing-panel" class="manufacturing-panel" role="tabpanel" aria-labelledby="manufacturing-tab-assembly" tabindex="0">{gallery(first['assets'],'Electrical assembly photographs','manufacturing','manufacturing-main-photo')}{description}</div><script type="application/json" class="manufacturing-data">{json.dumps(data,ensure_ascii=False)}</script></div><div class="manufacturing-followup"><a class="text-link" href="engineering.html#build">Explore engineering &amp; delivery</a><span>Approximate areas · Kolkata facility</span></div></div></section>'''
+ return f'''<section class="content-section manufacturing-showcase" id="engineering" aria-labelledby="manufacturing-title"><div class="wrap"><div class="section-head"><div><p class="eyebrow">OUR KOLKATA WORKS</p><h2 id="manufacturing-title">Inside our manufacturing facility.</h2></div><p class="section-copy"><a class="text-link" href="engineering.html#build">See how we build panels <span aria-hidden="true">↗</span></a></p></div><div data-manufacturing-showcase><div class="manufacturing-tabs" role="tablist" aria-label="Explore our manufacturing areas">{tabs}</div><div id="manufacturing-panel" class="manufacturing-panel" role="tabpanel" aria-labelledby="manufacturing-tab-assembly" tabindex="0">{gallery(first['assets'],'Electrical assembly photographs','manufacturing','manufacturing-main-photo',description)}</div><script type="application/json" class="manufacturing-data">{json.dumps(data,ensure_ascii=False)}</script></div></div></section>'''
 
 def areas():
  return '''<figure class="facility-areas" aria-labelledby="facility-areas-title"><figcaption id="facility-areas-title">Three dedicated manufacturing areas</figcaption><div class="facility-area-grid"><div><span>Electrical assembly</span><strong>~12,000 <small>sq ft</small></strong><p>Complete lineups, device installation and wiring</p></div><div><span>CNC &amp; fabrication</span><strong>~10,000 <small>sq ft</small></strong><p>Sheet processing and enclosure fabrication</p></div><div><span>Surface treatment</span><strong>~6,000 <small>sq ft</small></strong><p>Pretreatment, powder coating and coating checks</p></div></div><p class="facility-area-note">Approximate dedicated floor areas. This graphic shows capabilities, not the physical layout of the works.</p></figure>'''

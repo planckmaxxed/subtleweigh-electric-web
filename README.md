@@ -1,15 +1,15 @@
-# Subtleweigh website — Codex version
+# Subtleweigh website
 
 The working static website, including the Giridhan ABB MOM case study, shared Arm/CoLab-inspired navigation, product pages, supplied artwork, local fonts and downloadable documents.
 
-This branch is a separate implementation from `claude-version`. It uses HTML, CSS, browser JavaScript and a small Python page generator. There are no npm dependencies, Next.js runtime, environment variables or API credentials needed to run it.
+The `main` branch contains the static site. It uses HTML, CSS, browser JavaScript and a small Python page generator. The browser libraries are served locally.
 
 ## Run locally
 
 Requirements: Python 3.10 or newer; Node.js 18 or newer for the existing automated tests. npm is only a convenience for the commands below. No `npm install` is necessary.
 
 ```sh
-git clone --branch codex-version --single-branch git@gitlab.com:subtleweigh-electric/website.git
+git clone --branch main --single-branch git@gitlab.com:subtleweigh-electric/website.git
 cd website
 npm run dev
 ```
@@ -20,7 +20,7 @@ Open **http://localhost:4173/**. The preview server binds to localhost and is fo
 python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 ```
 
-Use an HTTP server rather than opening HTML files directly: browser modules require HTTP. The 15 generated pages are already committed, so a build is not required just to preview the handoff.
+Use an HTTP server rather than opening HTML files directly: browser modules require HTTP. The generated pages in `dist/` are ready to preview.
 
 ## Edit, build and verify
 
@@ -52,10 +52,11 @@ The header theme switch remembers the selected appearance across pages. Careers 
 | Area | Source |
 | --- | --- |
 | Page generation, shared footer and most page copy | `tools/build-concept.py` |
+| Fun page and local WebGL tour | `tools/templates/fun.html` and `dist/fun/plant.html` (standalone flat-campus build) |
 | Main navigation, menu hierarchy and search entries | `tools/navigation.py` |
 | Giridhan case study, homepage feature and ABB relationship | `tools/giridhan.py` |
 | Automation catalogue | `tools/automation.py` |
-| Weighing page | `tools/weighing.py`, `tools/templates/weighing-content.html` |
+| Weighing catalogue and product pages | `tools/weighing.py`, `tools/templates/weighing-content.html`, `dist/weighing/catalogue.css`. The existing WS-400 detail page is in `tools/build-concept.py`. |
 | Engineering and manufacturing content | `tools/delivery.py`, `tools/manufacturing.py` |
 | Homepage, panel and ArTu K starting templates | `tools/templates/` |
 | Official symbol and generated logo framing | `tools/brand/logo.svg`, `tools/branding.py` |
@@ -64,7 +65,8 @@ The header theme switch remembers the selected appearance across pages. Careers 
 | Menu/search interactions | `dist/navigation.js` |
 | Panel and automation chapter scrolling | `dist/panels.js`, `dist/panel-navigation.js`, `dist/automation.js` |
 | Gallery controls and playback | `dist/photo-gallery.js`, `dist/gallery-playback.js` |
-| Weighing, ArTu K and Giridhan interactions | `dist/weighing.js`, `dist/artuk.js`, `dist/giridhan.js` |
+| Weighing, ArTu K and Giridhan interactions | `dist/weighing.js`, `dist/artuk/guide.js`, `dist/giridhan.js` |
+| ArTu K content, diagrams and themes | `tools/templates/artuk.html`, `dist/artuk/drawings.js`, `dist/artuk/guide.css` |
 | Images, local fonts, PDF/PPTX downloads | `dist/assets/` |
 | Direct menu links, page bars, company hero, client strip, download links (applied after generation) | `tools/site_updates.py` |
 | Page bars, company hero, client strip, download symbols | `dist/section-nav.*`, `dist/company-hero.*`, `dist/client-marquee.*`, `dist/download-icons.css` |
@@ -78,7 +80,7 @@ Edit page sources rather than generated `dist/*.html`, because the next build re
 
 ## Pages
 
-`index.html`, `solutions.html`, `power.html`, `panels.html`, `artuk.html`, `weighing.html`, `ws400.html`, `automation.html`, `engineering.html`, `industries.html`, `giridhan.html`, `company.html`, `resources.html`, `contact.html`, `careers.html`.
+`index.html`, `solutions.html`, `power.html`, `panels.html`, `artuk.html`, `weighing.html`, `ws400.html`, `liw.html`, `sff.html`, `rvf.html`, `bw.html`, `sfm.html`, `blms.html`, `swc64.html`, `automation.html`, `engineering.html`, `industries.html`, `giridhan.html`, `company.html`, `resources.html`, `contact.html`, `careers.html`, `fun.html`.
 
 All routes are real `.html` files, including deep links such as `panels.html#mcc` and `giridhan.html#operating-record`. Preserve those paths and fragment IDs when moving to another framework.
 
@@ -86,7 +88,9 @@ All routes are real `.html` files, including deep links such as `panels.html#mcc
 
 Publish the **contents of `dist/`** on a static web host, preserving filenames and directory structure. Optional build command: `python3 -B tools/build-concept.py`; publish directory: `dist`. No server application or SPA fallback is required. Serve JavaScript modules with the correct MIME type and preserve the PDF/PPTX downloads. The repository root, build tools and documentation are not the public web root.
 
-This handoff is source delivery; it does not configure hosting or deploy a production site. The legacy Next.js build settings from other branches do not apply here.
+When replacing an older release, remove the retired ABB partner PDF and internal ArTu K artwork from the host and any asset cache. Use a clean release of the current dist tree.
+
+This handoff is source delivery; it does not configure hosting or deploy a production site. Use static hosting settings for this version.
 
 ## Existing behavior to preserve
 
@@ -99,6 +103,6 @@ This handoff is source delivery; it does not configure hosting or deploy a produ
 
 ## Handoff provenance
 
-Prepared on 7 December 2026 from original static-site commit `bafb407e` (see `docs/handoff.json` for the full source revision). Copied runtime files are byte-identical to that working preview. Unused experiments, unused duplicate image versions, agent sessions, screenshots, local logs, Python caches and local-only asset-preparation scripts are excluded.
+The first static handoff was prepared on 7 December 2026 from original static-site commit `bafb407e` (see `docs/handoff.json` for the full source revision). The checksums in that file describe the original handoff. Subsequent commits update the website and its assets. Unused experiments, unused duplicate image versions, agent sessions, screenshots, local logs, Python caches and local-only asset-preparation scripts are excluded.
 
-See [asset sources](docs/asset-sources.md) for provenance and font licensing. The source-repository revision is a provenance reference, not a commit in this repository. The Git parent of the handoff commit preserves the previous implementation, while `claude-version` remains a separate branch.
+See [asset sources](docs/asset-sources.md) for provenance and font licensing. The source-repository revision is a provenance reference, not a commit in this repository. The previous Next.js implementation remains in the Git history before the first static handoff.

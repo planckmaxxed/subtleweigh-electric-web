@@ -109,9 +109,9 @@ html body.weighing-page #swc64 .w-equipment-stage img{height:auto!important;max-
 html body.weighing-page #swc64 .w-three{flex:none}
 }
 @media(min-width:761px) and (min-height:560px){html body.weighing-page #swc64{padding-block:4px!important}html body.weighing-page #swc64>.wrap{height:calc(100svh - var(--snap-top,135px) - 8px)!important}html body.weighing-page #swc64 .w-product{grid-template-columns:.75fr 1.4fr!important}html body.weighing-page #swc64 .w-equipment-stage{margin-right:-5vw!important}html body.weighing-page #swc64 .w-three{margin:1.4vh 0 1vh!important}}
-/* all product pictures fade softly into the page on every side (no hard rectangle edges) */
+/* Studio equipment images have spare background around the product. */
 @media(min-width:761px){
-html body.weighing-page .w-equipment-stage img,html body.weighing-page .w-cabinet-stage img{
+html body.weighing-page .w-equipment-stage img{
 -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(0deg,transparent 0,#000 14%,#000 88%,transparent 100%)!important;-webkit-mask-composite:source-in!important;
 mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(0deg,transparent 0,#000 14%,#000 88%,transparent 100%)!important;mask-composite:intersect!important}
 html body.weighing-page .w-equipment-stage::before,html body.weighing-page .w-equipment-stage::after{display:none!important}
@@ -154,9 +154,25 @@ html body.weighing-page #acquisition-compare .w-specs{border:0!important;padding
 html body.weighing-page #acquisition-compare .vs,html body.weighing-page #acquisition-compare .vs-all{border:1px solid #ffffff14!important}
 }
 
-/* Weighing panels: brighter cabinet photo; views as glass cards, active one highlighted */
-@media(min-width:761px){html body.weighing-page #panels .w-cabinet-stage img{filter:brightness(1.18) contrast(1.05) saturate(1.08)}
-html body.weighing-page #panels #cabinet-image.fade-in{animation:cabfade .5s ease}@keyframes cabfade{from{opacity:.3}to{opacity:1}}
+/* Light the space behind the cabinet details, leaving the photographs unmasked. */
+.weighing-page .w-cabinet-stage::before{
+ content:"";
+ position:absolute;
+ inset:-9% -32%;
+ z-index:-1;
+ pointer-events:none;
+ background:radial-gradient(ellipse 33% 34% at 67% 34%,#6534ea70,transparent),
+            radial-gradient(ellipse 32% 37% at 32% 63%,#244df34d,transparent);
+}
+html.light .weighing-page .w-cabinet-stage::before{content:none}
+@media(max-width:760px){
+ html.page-snap body.weighing-page main>#panels>.wrap{width:calc(100% - 40px)!important}
+}
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){
+ #cabinet-image.fade-in{animation:cabfade .22s ease}
+ @keyframes cabfade{from{opacity:.78}to{opacity:1}}
+}
+@media(min-width:761px){
 html body.weighing-page #panels .eyebrow{color:#b99aef!important;letter-spacing:2px}
 html body.weighing-page #panels .w-cabinet-choices button{transition:opacity .3s,background .3s,color .3s}
 html body.weighing-page #panels .w-cabinet-choices{gap:8px}

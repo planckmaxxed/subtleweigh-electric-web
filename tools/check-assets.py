@@ -40,13 +40,7 @@ for base in re.findall(r"art:'(assets/careers/[\w-]+)'", careers):
         for suffix in ('', '-thumb'):
             add(ROOT / 'careers.html', f'{base}-{look}{suffix}.webp')
 
-# These two existing components concatenate filenames at runtime. Read their
-# current selectors/data rather than assuming that the initial image is enough.
-artuk = (ROOT / 'artuk.js').read_text()
-for name in re.findall(r'[\'"](artuk-[\w-]+\.png)[\'"]', artuk):
-    add(ROOT / 'artuk.html', 'assets/' + name)
-for route in re.findall(r'data-route=[\'"]([\w-]+)[\'"]', (ROOT / 'artuk.html').read_text()):
-    add(ROOT / 'artuk.html', f'assets/artuk-routes/{route}.svg')
+# Weighing concatenates equipment filenames at runtime.
 weighing = (ROOT / 'weighing.js').read_text()
 views = re.search(r'const views=\[(.*?)\n\];', weighing, re.S)
 if not views:

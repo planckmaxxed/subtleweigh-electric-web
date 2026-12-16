@@ -1,21 +1,110 @@
-<section class="w-hero" id="overview">
- <div class="wrap w-hero-layout"><div class="w-hero-copy"><p class="eyebrow">INDUSTRIAL WEIGHING &amp; FEED CONTROL</p><h1>Measured flow.<br><em>Controlled feed.</em></h1><p class="w-lead">From the feeder to the control panel. Equipment, weighing electronics and drive control, engineered around your process.</p><a class="button primary" href="#equipment">Explore the systems</a></div><div class="w-lineup-stage"><img class="w-lineup" src="assets/weighing/lineup-studio.webp" width="1536" height="1024" fetchpriority="high" alt="Subtleweigh weighing and drive panel lineup with individual controller bays"></div></div>
- <div class="wrap w-hero-foot"><span>SUBTLEWEIGH ELECTRIC</span><p>Mechanics. Measurement. Control.</p><a href="#panels">Inside the panel</a></div>
+<section class="wc-intro w-hero" id="overview">
+  <div class="wc-wrap w-hero-layout">
+    <div class="w-hero-copy">
+      <p class="wc-kicker">Industrial weighing &amp; feed control</p>
+      <h1>Measured flow.<br><em>Controlled feed.</em></h1>
+      <p class="w-lead">From the feeder to the control panel. Equipment, weighing electronics and drive control, engineered around your process.</p>
+      <a class="wc-primary" href="#equipment">Explore the systems</a>
+    </div>
+    <div class="w-lineup-stage"><div class="w-lineup-photo">
+      <img class="w-lineup" src="assets/weighing/lineup-studio.webp" alt="Subtleweigh weighing and drive panels" width="1536" height="1024" fetchpriority="high">
+      <span aria-hidden="true" class="w-lineup-lamp"></span></div></div>
+  </div>
 </section>
-<section class="w-section" id="equipment"><div class="wrap">
- <div class="w-heading"><div><p class="eyebrow">EQUIPMENT</p><h2>Start with the material.</h2></div><p>Continuous feeding, controlled dosing or weighing on an existing process. Choose the measurement task first.</p></div>
- <div class="w-product w-belt"><div class="w-product-copy"><p class="w-kicker">WS-400 · BELT WEIGH FEEDER</p><h3>Measure the load.<br>Regulate the rate.</h3><p>Load and belt speed determine material flow. The controller compares that flow with the set point and adjusts the drive to maintain the required feed rate.</p><a class="text-link" href="ws400.html">Explore WS-400 specifications</a></div><div class="w-equipment-stage"><img class="w-keyed" src="assets/weighing/belt-studio.webp" width="1585" height="989" loading="lazy" alt="Blue belt weigh feeder with inlet hopper, conveyor and geared motor"></div></div>
- <figure class="w-loop" id="control-loop"><figcaption><span>THE FEEDING LOOP</span><span>Mass flow = belt load × belt speed</span></figcaption><ol><li><strong>Measure</strong><span>Load cell + tachometer</span></li><li><strong>Compare</strong><span>Actual flow + set point</span></li><li><strong>Adjust</strong><span>Drive + motor speed</span></li><li><strong>Feed</strong><span>Controlled material flow</span></li></ol><p class="w-feedback"><span aria-hidden="true">↶</span> Continuous load and speed feedback returns to the controller.</p></figure>
- <div class="w-product w-liw"><div class="w-equipment-stage"><img class="w-keyed" src="assets/weighing/liw-studio.webp" width="1024" height="1536" loading="lazy" alt="Loss-in-weight feeding assembly with hopper, support frame and discharge drive"></div><div class="w-product-copy"><p class="w-kicker">LOSS-IN-WEIGHT FEEDING</p><h3>Dosing, measured<br>by weight change.</h3><p>The reduction in weight of the feeding assembly determines the discharge rate. Material behaviour, refill sequence and process duty guide the configuration.</p><a class="text-link" href="contact.html?area=Weighing&amp;product=Loss-in-weight%20feeder">Discuss your dosing requirement</a><div class="w-related"><article><h4>Belt scales</h4><p>Measure flow and total material on an existing conveyor.</p><a href="contact.html?area=Weighing&amp;product=Belt%20scale">Conveyor measurement</a></article><article><h4>Hopper weighing</h4><p>Load-cell based weighing for bins and hoppers.</p><a href="contact.html?area=Weighing&amp;product=Hopper%20weighing">Static weighing</a></article></div></div></div>
+<section class="wc-band" id="equipment">
+  <div class="wc-wrap">
+    <span id="control-loop"></span><span id="equipment-dosing"></span>
+    <p class="wc-kicker">Feeding systems</p><h2>Control the feed rate.</h2>
+    $feeders
+  </div>
+</section>
+<section class="wc-band" id="measurement">
+  <div class="wc-wrap">
+    <p class="wc-kicker">Weighing &amp; measurement</p><h2>Measure flow and inventory.</h2>
+    $measurement
+  </div>
+</section>
+<section class="wc-band" id="swc64">
+  <div class="wc-wrap wc-split">
+    <div><p class="wc-kicker">Weighing electronics</p>
+      <h2>SWC-64-ETH</h2><h3>Smart Weighing Controller</h3>
+      <p>$description</p>$readings $links
+    </div>
+    <a class="controller-view" href="swc64.html"><img src="assets/weighing/controller-studio.webp" alt="SWC-64-ETH controller, front and side views" loading="lazy"></a>
+  </div>
+</section>
+<section class="wc-band" id="acquisition">
+  <div class="wc-wrap">
+    <p class="wc-kicker">Signal acquisition</p>
+    <h2>Panel or field acquisition</h2>
+    <div class="w-switch" role="tablist" aria-label="Signal acquisition layout">
+      <button id="tab-panel" role="tab" aria-selected="true" aria-controls="architecture-panel" data-architecture="panel">Panel Series</button>
+      <button id="tab-field" role="tab" aria-selected="false" aria-controls="architecture-field" tabindex="-1" data-architecture="field">Fieldbus Series</button>
+    </div>
+    <div id="architecture-panel" role="tabpanel" aria-labelledby="tab-panel" tabindex="0">
+      <p>Each sensor has its own cable to the DAS-32 in the electrical panel. This suits installations where the panel is close to the feeder.</p>
+      <picture><source media="(max-width: 760px)" srcset="assets/weighing/architecture-panel-mobile.svg"><img loading="lazy" src="assets/weighing/architecture-panel.svg" alt="Separate cables connect load cells, tachometers and digital I/O to the panel DAS-32, which links to the SWC-64-ETH over Ethernet."></picture>
+    </div>
+    <div id="architecture-field" role="tabpanel" aria-labelledby="tab-field" tabindex="0" hidden>
+      <p>The DAS-32 sits near the feeder. Short cables connect the sensors to the field unit, and one digital link carries their signals back to the panel.</p>
+      <picture><source media="(max-width: 760px)" srcset="assets/weighing/architecture-field-mobile.svg"><img loading="lazy" src="assets/weighing/architecture-field.svg" alt="Local sensor wiring runs to the field DAS-32. A single digital link connects the field enclosure to the panel controller."></picture>
+    </div>
+    <a class="wc-link" href="#acquisition-compare">Compare inputs and cabling</a>
+  </div>
+</section>
+<section class="wc-band" id="acquisition-compare">
+  <div class="wc-wrap"><p class="wc-kicker">DAS-32 signal acquisition</p><h2>Panel or fieldbus?</h2>
+  <div class="technical">$comparison
+    <div class="considerations">
+      <article><h3>Cable routing</h3><p>Individual cables suit a nearby panel. For longer distances, one digital link can carry the signals from a field unit.</p></article>
+      <article><h3>Installation</h3><p>Compare the number of cable runs, panel entries and terminations with the space required for a local enclosure.</p></article>
+      <article><h3>Maintenance access</h3><p>Choose where technicians can most easily check signals and trace faults.</p></article>
+      <a class="wc-link" href="swc64.html#inputs">Controller specifications</a>
+    </div>
+  </div></div>
+</section>
+<section class="wc-band" id="panels">
+  <div class="wc-wrap wc-split">
+    <div>
+      <p class="wc-kicker">System integration</p><h2>Integrated weighing panels</h2>
+      <p>See how the controller, drive and field wiring fit together in a panel assembly.</p>
+      <div class="wc-choices" role="tablist" aria-label="Weighing panel views" aria-orientation="vertical">
+        <button id="cab-tab-0" role="tab" aria-selected="true" aria-controls="cab-view" data-cabinet="0">Inside the cabinet</button>
+        <button id="cab-tab-1" role="tab" aria-selected="false" aria-controls="cab-view" data-cabinet="1" tabindex="-1">Front access</button>
+        <button id="cab-tab-2" role="tab" aria-selected="false" aria-controls="cab-view" data-cabinet="2" tabindex="-1">Assembly detail</button>
+        <button id="cab-tab-3" role="tab" aria-selected="false" aria-controls="cab-view" data-cabinet="3" tabindex="-1">Operator panel</button>
+      </div>
+      <a class="wc-link" href="engineering.html">Engineering and delivery</a>
+    </div>
+    <figure id="cab-view" role="tabpanel" aria-labelledby="cab-tab-0" tabindex="0">
+      <img id="cabinet-image" src="assets/weighing/cabinet-open.webp" width="1024" height="1536" loading="lazy" alt="Open weighing cabinet with controller display, drive and terminal wiring">
+      <figcaption id="cabinet-caption">Inside the cabinet · representative assembly</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="wc-band" id="references">
+  <div class="wc-wrap">
+    <p class="wc-kicker">Applications &amp; references</p><h2>Weighfeeders in steel plants</h2>
+    <div class="wc-compare">
+      <article><h3>Tata Steel · Kalinganagar</h3><p>Retractable weighfeeders for the 1.5 MTPA coke oven project through L&amp;T Construction.</p></article>
+      <article><h3>Jindal Steel &amp; Power · Angul</h3><p>Weighfeeders for coke oven duty at the Angul plant.</p></article>
+    </div>
+    <a class="wc-link" href="industries.html#references">View project references</a>
+  </div>
+</section>
+<section class="wc-band" id="selection">
+  <div class="wc-wrap wc-split">
+    <div><p class="wc-kicker">Your application</p><h2>Discuss your application</h2>
+      <p>Tell us what you handle and what you need to measure or control.</p>
+      <dl class="wc-specs">
+      <div><dt>Material</dt><dd>Density, particle size, moisture and temperature</dd></div>
+      <div><dt>Capacity</dt><dd>Flow or weight range and accuracy</dd></div>
+      <div><dt>Installation</dt><dd>Available space and cable distances</dd></div>
+      <div><dt>Integration</dt><dd>Drives, controls and reporting</dd></div>
+    </dl><a class="wc-primary" href="contact.html?area=Weighing">Discuss your weighing requirement</a>
+    </div>
+    <div id="downloads"><h3>Product brochures</h3>
+    <div class="wc-docs">$brochures</div>
+    <a class="wc-link" href="resources.html#weighing">More weighing resources</a>
+  </div>
 </div></section>
-<section class="w-section" id="swc64"><div class="wrap"><div class="w-product w-controller"><div class="w-product-copy"><p class="eyebrow">SWC-64-ETH</p><h2>The operator’s view<br>of the process.</h2><p>Set the required feed rate and see the measured response. Subtleweigh’s controller brings weighing, local operation and process communication together.</p><dl class="w-readings"><div><dt>Set point</dt><dd>Required feed rate</dd></div><div><dt>Flow rate</dt><dd>Measured material flow</dd></div><div><dt>Linear weight</dt><dd>Material load per metre</dd></div><div><dt>Belt speed</dt><dd>Measured belt movement</dd></div></dl></div><div class="w-equipment-stage"><img class="w-keyed" src="assets/weighing/controller-studio.webp" width="1536" height="1024" loading="lazy" alt="SWC-64-ETH weighing controller, front display and angled enclosure"></div></div><div class="w-three"><article><h3>Static &amp; dynamic weighing</h3><p>A controller platform supporting both measurement tasks.</p></article><article><h3>Reporting &amp; access</h3><p>Report generation and web-server connectivity.</p></article><article><h3>Plant communication</h3><p>Modbus RTU / TCP, Profibus and Profinet options, selected for the project.</p></article></div></div></section>
-<section class="w-section" id="acquisition"><div class="wrap">
- <div class="w-heading"><div><p class="eyebrow">SIGNAL ACQUISITION</p><h2>Two layouts.<br>The same control platform.</h2></div><p>The DAS-32 acquires field signals. Its position determines how those signals travel to the SWC-64-ETH.</p></div>
- <div class="w-switch" role="tablist" aria-label="Signal acquisition architecture"><button id="tab-panel" role="tab" aria-selected="true" aria-controls="architecture-panel" data-architecture="panel">Panel Series<span>Acquisition in the panel</span></button><button id="tab-field" role="tab" aria-selected="false" aria-controls="architecture-field" tabindex="-1" data-architecture="field">Fieldbus Series<span>Acquisition near the feeder</span></button></div>
- <div id="architecture-panel" role="tabpanel" aria-labelledby="tab-panel" class="w-architecture" tabindex="0"><figure class="w-architecture-map"><picture><source media="(max-width: 760px)" srcset="assets/weighing/architecture-panel-mobile.svg?v=4"><img src="assets/weighing/architecture-panel.svg?v=4" width="1240" height="450" alt="Separate load-cell, tachometer and digital I/O cables run to the panel DAS-32; HSDC Ethernet links it to SWC-64-ETH. Long field runs are exposed to EMI."></picture><figcaption><span><i class="w-wire-key" aria-hidden="true"></i>Sensor &amp; I/O wiring</span><span><i class="w-digital-key" aria-hidden="true"></i>HSDC over Ethernet</span><small>Signal routing and equipment locations · schematic</small></figcaption></figure><div class="w-architecture-notes"><h3>Centralised and familiar.</h3><p>Each signal travels to the panel DAS-32 on its own copper run. Longer routes add cable and termination work and can pick up electrical noise from motors, VFDs and power cables. HSDC over Ethernet connects the DAS-32 to the controller inside the panel.</p></div></div>
- <div id="architecture-field" role="tabpanel" aria-labelledby="tab-field" class="w-architecture" tabindex="0" hidden><figure class="w-architecture-map"><picture><source media="(max-width: 760px)" srcset="assets/weighing/architecture-field-mobile.svg?v=4"><img src="assets/weighing/architecture-field.svg?v=4" width="1240" height="450" alt="Separate short sensor and digital I/O runs connect to DAS-32 in a field enclosure. Optical fibre, or shielded RJ45 under 100 m, links it to SWC-64-ETH in the electrical panel."></picture><figcaption><span><i class="w-wire-key" aria-hidden="true"></i>Sensor &amp; I/O wiring</span><span><i class="w-digital-key" aria-hidden="true"></i>Digital communication</span><small>Signal routing and equipment locations · schematic</small></figcaption></figure><div class="w-architecture-notes"><h3>Digitise close to the measurement.</h3><p>The DAS-32 sits in a field enclosure close to the feeder. Separate short sensor and I/O runs reach the field unit; one digital link continues to the panel controller. Optical fibre is preferred; shielded RJ45 copper Ethernet is an alternative for runs under 100 m.</p></div></div>
- <div class="w-three w-cost"><article><span>01</span><h3>Cable routing</h3><p>Compare individual sensor runs with short local wiring and a digital link.</p></article><article><span>02</span><h3>Installation effort</h3><p>Review cable pulling, terminations, panel entries and loop checkout.</p></article><article><span>03</span><h3>Maintenance access</h3><p>Locate acquisition where the team can inspect signals and trace faults.</p></article></div>
- <details class="w-specs"><summary>Compare inputs &amp; capabilities <span aria-hidden="true">+</span></summary><div class="w-table-scroll"><table><caption>SWC-64-ETH architecture guide · stated configurations</caption><thead><tr><th scope="col">Capability</th><th scope="col">Panel Series</th><th scope="col">Fieldbus Series</th></tr></thead><tbody><tr><th scope="row">Load-cell inputs</th><td>Up to 2</td><td>Up to 4</td></tr><tr><th scope="row">Tacho inputs</th><td>Up to 2</td><td>Up to 2</td></tr><tr><th scope="row">AI / AO / DI / DO status view</th><td>Not listed</td><td>Available</td></tr><tr><th scope="row">Static &amp; dynamic weighing</th><td>Supported</td><td>Supported</td></tr><tr><th scope="row">Web-server connectivity</th><td>Supported</td><td>Supported</td></tr><tr><th scope="row">Report generation</th><td>Supported</td><td>Supported</td></tr><tr><th scope="row">Plant interfaces</th><td colspan="2">Modbus RTU, Modbus TCP/IP, Profibus, Profinet</td></tr></tbody></table></div><p class="w-small">Final I/O, interfaces and communication hardware are confirmed for the selected configuration. Future analytics and expansion are reviewed separately from supplied functions.</p></details>
-</div></section>
-<section class="w-section w-cabinet-section" id="panels"><div class="wrap w-cabinet-grid"><div class="w-cabinet-copy"><p class="eyebrow">INTEGRATED WEIGHING PANELS</p><h2>Control, down<br>to the connections.</h2><p class="w-lead">The weighing interface, drive and control wiring, brought together in a coordinated panel assembly.</p><div class="w-cabinet-choices" role="tablist" aria-label="Weighing panel views" aria-orientation="vertical"><button id="cab-tab-0" role="tab" aria-selected="true" aria-controls="cab-view" data-cabinet="0"><div>Inside the cabinet<small>Controller, drive and field connections</small></div></button><button id="cab-tab-1" role="tab" aria-selected="false" aria-controls="cab-view" data-cabinet="1" tabindex="-1"><div>Front access<small>Glazed door and local operation</small></div></button><button id="cab-tab-2" role="tab" aria-selected="false" aria-controls="cab-view" data-cabinet="2" tabindex="-1"><div>Assembly detail<small>Equipment arrangement and wiring</small></div></button><button id="cab-tab-3" role="tab" aria-selected="false" aria-controls="cab-view" data-cabinet="3" tabindex="-1"><div>Operator panel<small>Indicators and local controls</small></div></button></div><a class="text-link" href="engineering.html">How we engineer &amp; deliver the system</a></div><figure class="w-cabinet-stage" id="cab-view" role="tabpanel" aria-labelledby="cab-tab-0" tabindex="0"><img id="cabinet-image" data-view="cabinet-open" src="assets/weighing/cabinet-open.webp" width="1024" height="1536" loading="lazy" alt="Open weighing cabinet showing controller display, ABB drive and terminal wiring"><figcaption id="cabinet-caption">Inside the cabinet · representative assembly</figcaption></figure></div></section>
-<section class="w-section" id="selection"><div class="wrap"><div class="w-heading"><div><p class="eyebrow">YOUR APPLICATION</p><h2>Define the duty.<br>We’ll work through the system.</h2></div><a class="button primary" href="contact.html?area=Weighing">Discuss your weighing requirement</a></div><div class="w-four"><article><span>Material</span><p>Density, particle size, moisture, abrasiveness and temperature.</p></article><article><span>Feed rate</span><p>Minimum, normal and maximum flow; required accuracy.</p></article><article><span>Installation</span><p>Available space, inlet conditions and distance to the control panel.</p></article><article><span>Integration</span><p>Set-point source, drives, PLC/DCS interfaces and reporting.</p></article></div><div id="downloads" class="w-resources"><a href="ws400.html#selection">WS-400 selection guide</a><a href="resources.html#weighing">Weighing documentation</a><a href="industries.html#references">Project references</a></div></div></section>

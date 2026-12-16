@@ -1,0 +1,748 @@
+/* Use the same equipment at its original aspect ratio. Each stage is sized
+   to the subject bounds, independent of the original studio margins. */
+html.light body.weighing-page {
+  --studio: #fafbff;
+  --ink: #0b0e18;
+  --charcoal: #293149;
+  --muted: #424e64;
+  --w-crimson: #cc0036;
+  --w-flare: #ff1748;
+  --w-crimson-hover: #ae0036;
+  --rose: #fff0f4;
+  --rule: #dce0ec;
+  --w-muted: var(--muted);
+  --w-accent: var(--w-crimson);
+  --theme-control-ink: var(--w-crimson);
+  --theme-control-border: #e94068;
+  --theme-control-hover: var(--rose);
+  --theme-control-focus: var(--w-crimson);
+  --sw-nav-ground: #fff;
+  --sw-nav-line: var(--rule);
+  --sw-nav-lav: var(--w-crimson);
+  color: var(--ink);
+  background: var(--studio);
+}
+html.light body.weighing-page #main {
+  color: var(--ink);
+  background: var(--studio);
+}
+html.light body.weighing-page #main > section {
+  background: var(--studio) !important;
+  color: var(--ink);
+  border: 0;
+}
+html.light body.weighing-page #main > section > .wrap {
+  border-block: 0 !important;
+}
+html.light body.weighing-page #main .w-product {
+  display: grid !important;
+  grid-template-columns: minmax(0, 40fr) minmax(0, 56fr) !important;
+  gap: 4% !important;
+  align-items: center;
+  min-height: 0 !important;
+}
+html.light body.weighing-page #main .w-product-copy {
+  width: 100%;
+  max-width: none;
+  grid-area: 1/1;
+  min-width: 0;
+  padding-block: 0 !important;
+}
+html.light body.weighing-page #main .w-equipment-stage {
+  position: relative !important;
+  grid-area: 1/2;
+  display: block !important;
+  inset: auto !important;
+  transform: none !important;
+  align-self: center;
+  justify-self: center;
+  z-index: 1;
+  isolation: isolate;
+  overflow: visible !important;
+  mask: none !important;
+  border: 0 !important;
+  width: 100% !important;
+  max-width: none;
+  aspect-ratio: var(--ratio);
+  height: auto !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 3px 4px #201c1b12) drop-shadow(0 10px 13px #201c1b14) !important;
+  border-radius: 0 !important;
+  background: none !important;
+}
+html.light body.weighing-page #main .w-equipment-stage img {
+  position: absolute !important;
+  display: block;
+  top: var(--y) !important;
+  left: var(--x) !important;
+  width: var(--width) !important;
+  height: auto !important;
+  max-height: none !important;
+  max-width: none !important;
+  aspect-ratio: 3/2;
+  object-fit: fill !important;
+  clip-path: var(--subject) !important;
+  mask: none !important;
+  filter: none !important;
+  transform: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+}
+html.light body.weighing-page #main .w-equipment-stage::before {
+  display: block !important;
+  content: '';
+  position: absolute;
+  inset: auto 0 -2%;
+  height: 7%;
+  z-index: -1;
+  background: radial-gradient(ellipse closest-side, #251e1c55, transparent);
+  filter: blur(6px);
+  pointer-events: none;
+}
+html.light body.weighing-page #main #overview {
+  background: linear-gradient(177deg, #fff 20%, #f4f7ff 65%, #fdfdff) !important;
+}
+/* The same frame positions the image, lamp and reflection in both themes.
+   Percentages below refer to the full 1536 × 1024 photograph. */
+.weighing-page .w-lineup-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+}
+html.light body.weighing-page #main #overview .w-lineup-stage {
+  background: none !important;
+  filter: none !important;
+}
+html.light body.weighing-page #main #overview .w-lineup-stage::after {
+  display: none !important;
+}
+/* Keep the blue reflection under the cabinet feet as the layout stacks. */
+html.light body.weighing-page #main #overview .w-lineup-stage::before {
+  display: block !important;
+  content: '';
+  position: absolute;
+  inset: 0 -42%;
+  background: radial-gradient(ellipse 35% 35% at 56% 61%, #a7bcff, transparent);
+  pointer-events: none;
+}
+html.light body.weighing-page #main .w-lineup-photo {
+  --subject: url(#w-lineup-clip);
+  --photo: url(../assets/light/weighing/lineup-studio.webp);
+  --floor: 69.1%;
+  --fade: 51%;
+  --x: 0;
+  --y: 0;
+  --width: 100%;
+  isolation: isolate;
+  filter: drop-shadow(0 3px 4px #201c1b12) drop-shadow(0 10px 13px #201c1b14);
+}
+html.light body.weighing-page #main #overview .w-lineup {
+  clip-path: var(--subject);
+  box-shadow: none !important;
+  mask: none !important;
+  filter: url(#w-eye-metal) !important;
+}
+/* Pilot light on the first door. Keep a dim lens between pulses. */
+.weighing-page .w-lineup-lamp {
+  position: absolute;
+  z-index: 1;
+  left: calc(100% * 406 / 1536);
+  top: calc(100% * 297 / 1024);
+  width: calc(100% * 8 / 1536);
+  aspect-ratio: 8 / 9;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  border-radius: 25% 25% 45% 45%;
+  background: radial-gradient(ellipse, #9f092f, #380919);
+}
+.weighing-page .w-lineup-lamp::after {
+  content: '';
+  position: absolute;
+  inset: -240%;
+  background: radial-gradient(ellipse,
+    #fff1f4 1%, color-mix(in srgb, var(--w-flare), white 35%) 5%,
+    var(--w-flare) 10% 13%,
+    color-mix(in srgb, var(--w-flare) 50%, transparent) 19%,
+    color-mix(in srgb, var(--w-flare) 15%, transparent) 32%,
+    transparent 57%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .weighing-page .w-lineup-lamp::after {
+    animation: w-lamp-blink 1.8s ease-in-out infinite;
+  }
+}
+@keyframes w-lamp-blink {
+  0%, 38%, 100% { opacity: 1; }
+  46%, 92% { opacity: 0; }
+}
+html.light body.weighing-page #main .w-lineup-photo::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 68.3% 4% auto 24.5%;
+  height: 2.4%;
+  filter: blur(6px);
+  background: linear-gradient(90deg, transparent, #241e1d66 6% 94%, transparent);
+}
+/* Reflect the clipped silhouette, not the rectangular studio backdrop.
+   The pivot and fade are measured on the original 1536 × 1024 photo. */
+html.light body.weighing-page #main :is(.w-lineup-photo, .w-equipment-stage)::after {
+  content: '';
+  display: block !important;
+  position: absolute;
+  z-index: -1;
+  inset: var(--y) auto auto var(--x);
+  width: var(--width);
+  height: auto;
+  aspect-ratio: 3/2;
+  background: var(--photo) center / 100% 100% no-repeat;
+  clip-path: var(--subject);
+  transform-origin: var(--pivot, 50%) var(--floor);
+  transform: skewY(var(--slope, 0deg)) scaleY(-0.72);
+  mask-image: linear-gradient(var(--angle, 180deg), transparent var(--fade), #000 var(--edge, var(--floor)));
+  opacity: 0.2;
+  filter: blur(1.2px);
+  pointer-events: none;
+}
+html.light body.weighing-page #main .w-hero h1 {
+  color: var(--ink);
+}
+html.light body.weighing-page #main .w-hero h1 em {
+  color: var(--charcoal);
+}
+html.light body.weighing-page #main .w-hero .w-lead {
+  color: var(--muted);
+}
+html.light body.weighing-page #main #equipment .w-belt {
+  padding-block: 0 !important;
+  margin-bottom: 5vh;
+}
+html.light body.weighing-page #main #equipment .w-equipment-stage {
+  --ratio: 1220/584;
+  --width: 125.9%;
+  --x: -21.48%;
+  --y: -38.87%;
+  --subject: url(#w-belt-clip);
+  --photo: url(../assets/light/weighing/belt-studio.webp);
+  /* The two feet recede toward the right. Tilt the mirror to meet both. */
+  --pivot: 42.1%;
+  --floor: 79.2%;
+  --slope: -25.9deg;
+  --angle: 164.2deg;
+  --fade: 56%;
+  --edge: 68%;
+}
+html.light body.weighing-page #main #equipment .w-equipment-stage::before {
+  inset: 55% -3% -8% -3%;
+  height: auto;
+  filter: blur(4px);
+  opacity: 0.85;
+  background:
+    radial-gradient(ellipse 10% 7% at 34% 83%, #211c1b5c, transparent),
+    radial-gradient(ellipse 11% 9% at 92% 16%, #211c1b4c, transparent),
+    linear-gradient(166deg, transparent 40%, #2c262421 54%, transparent 69%);
+  mask-image: linear-gradient(90deg, transparent 4%, #000 30% 90%, transparent);
+}
+html.light body.weighing-page #main #equipment-dosing .w-equipment-stage {
+  width: 100% !important;
+  inset: auto !important;
+  --ratio: 624/858;
+  --width: 246.15%;
+  --x: -119.39%;
+  --y: -7.1%;
+  --subject: url(#w-dose-clip);
+  --photo: url(../assets/light/weighing/liw-studio.webp);
+  --floor: 89.7%;
+  --fade: 80%;
+  max-width: min(78%, calc(var(--vh, 100svh) * 0.49), 510px);
+}
+html.light body.weighing-page #main #equipment-dosing .w-equipment-stage::before {
+  inset: 86% 25% -2% -8%;
+  height: auto;
+  filter: blur(12px);
+}
+html.light body.weighing-page #main #swc64 .w-equipment-stage {
+  --ratio: 1247/540;
+  --width: 123.18%;
+  --x: -17%;
+  --y: -37.4%;
+  --subject: url(#w-swc-clip);
+  --photo: url(../assets/light/weighing/controller-studio.webp);
+  --floor: 72%;
+  --fade: 54%;
+}
+html.light body.weighing-page #main #swc64 .w-equipment-stage::before {
+  height: 13%;
+  bottom: -5%;
+  background:
+    radial-gradient(ellipse 33% 40% at 30% 50%, #24212059, transparent),
+    radial-gradient(ellipse 16% 54% at 83% 22%, #24212055, transparent);
+}
+html.light body.weighing-page #main #swc64 > .wrap {
+  height: auto !important;
+}
+html.light body.weighing-page #main #swc64 {
+  justify-content: center !important;
+}
+html.light body.weighing-page #main #swc64 .w-three {
+  background: none !important;
+  box-shadow: none !important;
+}
+html.light body.weighing-page #main #equipment .w-product.w-belt {
+  grid-template-columns: minmax(0, 36fr) minmax(0, 60fr) !important;
+}
+html.light body.weighing-page #main #swc64 .w-three {
+  margin-top: 5vh !important;
+}
+html.light body.weighing-page #main section :is(.w-kicker, .eyebrow) {
+  color: var(--w-crimson) !important;
+}
+html.light body.weighing-page #main :is(h2, h3, h4) {
+  color: var(--ink) !important;
+}
+html.light body.weighing-page #main :is(.w-product-copy, .w-cabinet-copy) > p:not(.eyebrow, .w-kicker) {
+  color: var(--muted) !important;
+}
+html.light
+  body.weighing-page
+  #main
+  :is(#equipment, #equipment-dosing, #swc64, #acquisition-compare, #selection)
+  :is(.w-loop li, .w-related article, .w-three article, .w-four article, .w-readings > div) {
+  background: #fff !important;
+  border: 1px solid var(--rule) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 5px 14px #1a151405;
+  color: var(--ink);
+  padding: 16px 20px !important;
+}
+html.light body.weighing-page #main #equipment .w-loop ol::before,
+html.light body.weighing-page #main #equipment .w-loop ol::after,
+html.light body.weighing-page #main #swc64 .w-three article::before {
+  display: none !important;
+}
+html.light body.weighing-page #main #swc64 .w-readings > div {
+  padding: 10px 14px !important;
+}
+html.light
+  body.weighing-page
+  #main
+  :is(.w-readings dd, .w-architecture-notes p, .w-three p, .w-related p, .w-loop li span, .w-four p) {
+  color: var(--muted) !important;
+}
+html.light body.weighing-page #main .w-architecture-map {
+  background: #fff !important;
+  border: 1px solid var(--rule) !important;
+  padding: 14px !important;
+  border-radius: 12px;
+}
+html.light body.weighing-page #main #acquisition .w-architecture-map img {
+  max-height: calc(var(--vh, 100svh) - var(--snap-top, 135px) - 420px) !important;
+}
+html.light body.weighing-page #main #acquisition .w-switch {
+  background: #edf0fc;
+}
+html.light body.weighing-page #main #acquisition .w-switch button {
+  color: var(--muted);
+}
+html.light body.weighing-page #main #acquisition .w-switch button[aria-selected='true'] {
+  color: var(--w-crimson);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+html.light body.weighing-page #main #acquisition-compare .vs {
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid var(--rule) !important;
+}
+html.light body.weighing-page #main #acquisition-compare .vs span {
+  color: var(--muted);
+}
+html.light body.weighing-page #main #acquisition-compare .vs-all {
+  background: #edf0fc;
+}
+html.light body.weighing-page #main #panels .w-cabinet-choices button {
+  opacity: 1 !important;
+  background: #fff;
+  box-shadow: none;
+  border: 1px solid var(--rule) !important;
+  color: var(--ink) !important;
+}
+html.light body.weighing-page #main #panels .w-cabinet-choices small {
+  color: var(--muted) !important;
+  opacity: 1;
+}
+html.light body.weighing-page #main #panels .w-cabinet-choices button[aria-selected='true'] {
+  color: var(--w-crimson) !important;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px currentColor;
+  border-color: var(--w-crimson) !important;
+}
+html.light body.weighing-page #main #panels .w-cabinet-choices button[aria-selected='true'] small {
+  color: var(--w-crimson) !important;
+}
+html.light body.weighing-page #main #panels .w-cabinet-choices button:not([aria-selected='true']):hover {
+  background: var(--rose);
+  border-color: #dd5376 !important;
+}
+html.light body.weighing-page #main #equipment-dosing .w-related a {
+  color: var(--w-crimson) !important;
+}
+@media (min-width: 761px) {
+  html.light body.weighing-page #main #acquisition .w-architecture-map img {
+    height: auto;
+    width: 100% !important;
+    object-fit: contain;
+  }
+  html.light body.weighing-page #main #acquisition .w-architecture-map picture {
+    display: flex;
+    justify-content: center;
+  }
+  html.light body.weighing-page #main #acquisition .w-heading h2 {
+    font-size: clamp(36px, 3.2vw, 56px) !important;
+    line-height: 1.08;
+  }
+  html.light body.weighing-page #main #acquisition .w-architecture-notes h3 {
+    font-size: clamp(20px, 1.5vw, 26px);
+  }
+  html.light body.weighing-page #main #acquisition .w-switch button {
+    text-align: center;
+    min-width: 156px;
+  }
+}
+@media (max-width: 1000px) and (min-width: 761px) {
+  html.light body.weighing-page #main > section:not(#overview) > .wrap {
+    width: 89% !important;
+  }
+  html.light body.weighing-page #main #acquisition .w-switch button {
+    min-width: 0;
+  }
+  html.light body.weighing-page #main #acquisition .w-switch {
+    grid-area: auto;
+    justify-self: start;
+  }
+  html.light body.weighing-page #main #acquisition .w-heading {
+    grid-column: 1/-1;
+  }
+  html.light body.weighing-page #main #acquisition .w-architecture-notes {
+    display: block !important;
+  }
+  html.light body.weighing-page #main #panels .w-cabinet-copy h2 {
+    font-size: 36px !important;
+  }
+  html.light body.weighing-page #main #equipment .w-product.w-belt {
+    grid-template-columns: 40fr 56fr !important;
+  }
+  html.light body.weighing-page #main :is(.w-product h3, .w-product h2) {
+    font-size: 34px !important;
+  }
+}
+@media (max-width: 760px) {
+  html.light body.weighing-page #main > section:not(#overview) > .wrap {
+    width: calc(100% - 40px) !important;
+  }
+  html.light body.weighing-page #main > section:not(#overview) {
+    padding: 40px 0 !important;
+  }
+  html.light body.weighing-page #main .w-product {
+    display: flex !important;
+    flex-direction: column;
+    gap: 34px !important;
+    margin-top: 0;
+  }
+  html.light body.weighing-page #main #equipment-dosing .w-equipment-stage {
+    order: 1;
+    max-width: min(78%, 355px);
+  }
+  html.light body.weighing-page #main #acquisition .w-architecture-map img {
+    max-height: none !important;
+  }
+  html.light body.weighing-page #main #acquisition .w-switch {
+    background: none;
+  }
+  html.light body.weighing-page #main #acquisition .w-switch button {
+    padding: 12px 8px;
+    border: 1px solid var(--rule);
+  }
+  html.light body.weighing-page #main #acquisition .w-switch button span {
+    color: inherit;
+  }
+  html.light body.weighing-page #main #panels .w-cabinet-choices button {
+    padding: 12px;
+  }
+  html.light body.weighing-page #main :is(.w-related, .w-four, .w-three, .w-cost) {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  html.light body.weighing-page #main .w-cost article > span {
+    display: none;
+  }
+  html.light body.weighing-page #main .w-cost article {
+    display: block;
+  }
+  html.light body.weighing-page #main .w-loop li {
+    display: flex;
+    flex-direction: column;
+  }
+  .weighing-page .cmp2 :is(.vs, .vs-head) {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 1fr;
+    align-items: center;
+    text-align: center;
+    font-size: clamp(12px, 3.5vw, 15px);
+    padding: 10px 4px;
+    gap: 3px;
+    margin-bottom: 6px;
+  }
+  .weighing-page .cmp2 .vs-all {
+    display: block;
+  }
+  .weighing-page .cmp2 .vs b {
+    font-weight: 550;
+    overflow-wrap: anywhere;
+  }
+  .weighing-page .cmp2 .vs span {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Framed cabinet photos share a baseline, including the narrow operator panel. */
+html.light body.weighing-page #cabinet-image {
+  box-shadow: 0 0 0 1px #241d1d12, 0 4px 8px #241d1d0e, 0 15px 28px #241d1d1c;
+}
+html.light body.weighing-page #cab-view:has([data-view='cabinet-open']) {
+  --photo: url(../assets/light/weighing/cabinet-open.webp);
+}
+html.light body.weighing-page #cab-view:has([data-view='cabinet-front']) {
+  --photo: url(../assets/light/weighing/cabinet-front.webp);
+}
+html.light body.weighing-page #cab-view:has([data-view='cabinet-detail']) {
+  --photo: url(../assets/light/weighing/cabinet-detail.webp);
+}
+html.light body.weighing-page #cab-view:has([data-view='operator-panel']) {
+  --photo: url(../assets/light/weighing/operator-panel.webp);
+}
+html.light body.weighing-page #cab-view::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 8%;
+  background: var(--photo) center bottom / auto 1250% no-repeat;
+  transform: scaleY(-1);
+  mask-image: linear-gradient(transparent, #000);
+  opacity: 0.18;
+  filter: blur(1.1px);
+  pointer-events: none;
+}
+
+/* Page actions and section navigation. */
+html.light body.weighing-page .sw-header :is(.button, .site-theme-switch),
+html.light body.weighing-page .route-nav.company-route .about-sections a,
+html.light body.weighing-page #main :is(.button, button, .wf-switch, .w-switch, .w-resources a) {
+  border-radius: 0;
+}
+html.light body.weighing-page .skip {
+  color: #fff !important;
+  background: var(--w-crimson);
+}
+html.light body.weighing-page :is(.button.primary, .sw-header .sw-contact),
+html.light body.weighing-page #main #selection .w-resources a {
+  color: var(--w-crimson) !important;
+  background: transparent;
+  border: 1px solid currentColor;
+  box-shadow: none;
+}
+html.light body.weighing-page :is(.button.primary, .sw-header .sw-contact, .wf button.wf-play) {
+  min-height: 38px;
+  padding: 6px 18px;
+}
+@media (min-width: 761px) {
+  html.light body.weighing-page #main #selection .w-resources a {
+    padding: 6px 16px;
+  }
+}
+@media (max-width: 760px), (pointer: coarse) {
+  html.light body.weighing-page :is(.button.primary, .sw-header .sw-contact, .wf button.wf-play) {
+    min-height: 44px;
+    padding-inline: 14px;
+  }
+}
+html.light body.weighing-page :is(.button.primary, .sw-header .sw-contact):hover,
+html.light body.weighing-page #main #selection .w-resources a:hover {
+  color: var(--w-crimson-hover) !important;
+  background: transparent;
+  border-color: currentColor;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+html.light body.weighing-page :focus-visible {
+  outline-color: var(--w-crimson);
+}
+html.light body.weighing-page #main section :is(.text-link, .w-resources, .vs-head) {
+  color: var(--w-crimson);
+  border-color: #dd5376;
+}
+html.light body.weighing-page #main #selection .w-four span {
+  color: var(--ink) !important;
+}
+html.light body.weighing-page .snap-dots button {
+  border-color: var(--w-crimson);
+}
+html.light body.weighing-page .snap-dots button.on {
+  background: var(--w-crimson);
+  box-shadow: 0 0 0 4px #cc003614;
+}
+html.light body.weighing-page .snap-dots span {
+  background: var(--charcoal);
+  color: white;
+}
+html.light body.weighing-page .sw-header,
+html.light body.weighing-page .sw-header.is-scrolled {
+  background: #fff;
+  color: var(--ink);
+  border-color: var(--rule);
+  box-shadow: none;
+}
+html.light body.weighing-page :is(.global-brand, .global-footer h3, .about-tab[aria-current='page']) {
+  color: var(--ink);
+}
+html.light body.weighing-page .sw-header .global-brand img {
+  filter: none;
+}
+html.light body.weighing-page .sw-header :is(.sw-category, .sw-tool, .sw-close),
+html.light body.weighing-page .route-nav :is(.about-tab, .about-sections a) {
+  color: var(--charcoal);
+}
+html.light body.weighing-page .sw-header :is(.sw-category, .sw-tool):is(:hover, [aria-current='page'], [aria-expanded='true']),
+html.light body.weighing-page .route-nav .about-tab[aria-current='page'] {
+  color: var(--w-crimson);
+}
+html.light body.weighing-page .sw-category-link[aria-current='page']::after,
+html.light body.weighing-page .about-tab[aria-current='page']::after {
+  background: var(--w-crimson);
+  box-shadow: none;
+}
+html.light body.weighing-page .route-nav.company-route {
+  background: #f6f8ff;
+  color: var(--charcoal);
+  border-color: var(--rule);
+}
+html.light body.weighing-page .route-nav.company-route .about-sections a:is([aria-current='location'], :hover) {
+  background: var(--rose) !important;
+  color: var(--w-crimson) !important;
+  box-shadow: inset 0 0 0 1px #cc003624;
+}
+html.light body.weighing-page .sw-header .sw-panel {
+  background: #fff;
+  border-color: var(--rule);
+  box-shadow: 0 22px 55px #261d2024;
+}
+html.light body.weighing-page .sw-header .sw-panel :is(h2, label, summary, a, input) {
+  color: var(--ink);
+}
+html.light body.weighing-page .sw-header .sw-panel :is(small, p, .sw-panel-top),
+html.light body.weighing-page .sw-header .sw-panel input::placeholder {
+  color: var(--muted);
+}
+html.light body.weighing-page .sw-header .sw-search-field {
+  border-color: var(--rule) !important;
+  box-shadow: none !important;
+}
+html.light body.weighing-page .sw-header .sw-search-field:focus-within {
+  border-color: var(--w-crimson) !important;
+  box-shadow: 0 0 0 3px var(--rose) !important;
+}
+html.light body.weighing-page .sw-header .sw-search-field svg {
+  stroke: var(--w-crimson);
+}
+html.light body.weighing-page .sw-header .sw-documents > .text-link,
+html.light body.weighing-page .sw-header :is(.sw-search-results, .sw-menu-links) li a {
+  background: var(--studio);
+  border-color: var(--rule);
+}
+html.light body.weighing-page .sw-header .sw-panel a:is(:hover, :focus-visible),
+html.light body.weighing-page .sw-header .sw-documents .sw-menu-links a::before {
+  color: var(--w-crimson);
+  border-color: #dd5376;
+  background-color: var(--rose);
+}
+html.light body.weighing-page .global-footer {
+  background: #f1f4ff;
+  border-color: var(--rule);
+}
+html.light body.weighing-page .global-footer :is(.footer-base, .footer-motto, address, a:not(.global-brand)) {
+  color: var(--muted);
+  border-color: var(--rule);
+}
+html.light body.weighing-page .global-footer a:hover {
+  color: var(--w-crimson);
+}
+
+/* Scale the full photo plane together, including the light-mode reflection. */
+html body.weighing-page #overview .w-lineup {
+  transform: none !important;
+  width: 100%;
+  height: auto;
+}
+@media (min-width: 1000px) {
+  html body.weighing-page #overview .w-lineup-stage {
+    left: 37% !important;
+    right: 0 !important;
+  }
+  .weighing-page .w-lineup-photo {
+    transform: scale(1.12);
+    transform-origin: 55% 50%;
+  }
+}
+@media (min-width: 1600px) {
+  html body.weighing-page #overview .w-lineup-stage {
+    left: 30% !important;
+    right: -2% !important;
+  }
+  .weighing-page .w-lineup-photo {
+    transform: scale(1.26);
+    transform-origin: 58% 50%;
+  }
+}
+@media (max-width: 999px) {
+  html body.weighing-page #main #overview {
+    padding: 0 !important;
+    min-height: calc(100svh - var(--snap-top, 172px));
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  html body.weighing-page #overview .w-hero-layout {
+    display: block;
+    width: min(89%, 650px) !important;
+    min-height: 0;
+    margin: auto;
+    padding-block: clamp(32px, 6svh, 65px) 0;
+  }
+  html body.weighing-page #overview .w-hero-copy {
+    width: 100%;
+    padding: 0;
+  }
+  html body.weighing-page #overview .button.primary {
+    min-height: 48px;
+    padding-block: 10px;
+  }
+  html body.weighing-page #overview h1 {
+    font-size: clamp(32px, 10.5vw, 63px);
+  }
+  html body.weighing-page #overview .w-lineup-stage {
+    position: relative;
+    inset: auto;
+    width: 138%;
+    aspect-ratio: 3 / 2;
+    height: auto;
+    margin: -6% 0 -8% -33%;
+    z-index: 0;
+    background: none;
+  }
+  html body.weighing-page #overview .w-lineup-stage::before,
+  html body.weighing-page #overview .w-lineup-stage::after {
+    display: none;
+  }
+}

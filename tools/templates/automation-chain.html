@@ -1,0 +1,16 @@
+<section id="architecture" aria-labelledby="chain-title">
+<div class="au-inner">
+ <div class="chain-intro"><div><p class="kicker">The control chain</p><h2 id="chain-title">One connected system.</h2></div>
+ <p>Follow a flow measurement from the pipe to the operator’s screen, then trace a command back to the process.</p></div>
+ <div class="machines" role="group" aria-label="Follow the signal through four stages">
+ <button class="unit"><svg viewBox="0 0 300 240" aria-hidden="true"></svg><span class="kicker">01 &nbsp;/&nbsp; Measure</span><span class="name">Field instruments</span><span class="explain">A flowmeter measures the flow in the pipe and sends a signal.</span></button>
+ <button class="unit"><svg viewBox="0 0 300 240" aria-hidden="true"></svg><span class="kicker">02 &nbsp;/&nbsp; Connect</span><span class="name">I/O &amp; marshalling</span><span class="explain">An input module reads the signal and passes the value to the controller.</span></button>
+ <button class="unit"><svg viewBox="0 0 300 240" aria-hidden="true"></svg><span class="kicker">03 &nbsp;/&nbsp; Control</span><span class="name">PLC / DCS</span><span class="explain">The controller compares the measured flow with the setpoint.</span></button>
+ <button class="unit"><svg viewBox="0 0 300 240" aria-hidden="true"></svg><span class="kicker">04 &nbsp;/&nbsp; Operate</span><span class="name">HMI / SCADA</span><span class="explain">The operator sees the trend and can change the flow setpoint.</span></button>
+ </div>
+ <div class="traceline">
+ <button id="trace"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 3L16 10L5 17Z"/></svg><span>Trace signal</span></button>
+ <p id="readout" aria-live="polite"><strong>Return path</strong> The controller adjusts the valve. The flowmeter measures the result.</p>
+ <div class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+ </div>
+</div></section>

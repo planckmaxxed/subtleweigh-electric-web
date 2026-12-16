@@ -1,0 +1,859 @@
+.delivery-page main {
+  --base: #090914;
+  --fg: #f1effb;
+  --soft: #bcb9cf;
+  --accent: #c0a2ff;
+  --active: #aa80ff;
+  --rim: #77748e;
+  --side: #171624;
+  --top: #252438;
+  --stroke: #d2cfeb;
+  --face: #10101f;
+  --wash: #201831;
+  --rule: #ffffff25;
+  --cu: #efae82;
+  --grid: #aaa3e00b;
+  --dim: #655b7b;
+  --ui: #171626;
+  --on: #f4f0ff;
+  --button: #6d39ed;
+  scroll-behavior: auto !important;
+}
+html.light .delivery-page main {
+  --base: #f7f7fc;
+  --fg: #211933;
+  --soft: #534d63;
+  --accent: #6438b5;
+  --active: #6935d8;
+  --rim: #938ba8;
+  --side: #dfdfef;
+  --top: #fff;
+  --stroke: #3e3658;
+  --face: #f2f1fa;
+  --wash: #e9e3ff;
+  --rule: #32205230;
+  --ui: #e6e5ef;
+  --on: #fff;
+  --button: #6233d6;
+  --cu: #9f4920;
+  --grid: #4830690b;
+  --dim: #ada6bd;
+}
+.delivery-page main {
+  background: var(--base);
+  color: var(--fg);
+  --gap: clamp(20px, 2.9vh, 42px);
+  --ok: #76debf;
+  --alert: #ffb287;
+}
+html.light .delivery-page main {
+  --ok: #06785c;
+  --alert: #ae451e;
+}
+html body.delivery-page main > section.journey {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: calc(var(--vh, 100svh) - var(--snap-top, 135px)) !important;
+  height: auto !important;
+  padding: clamp(15px, 2vh, 36px) 0 !important;
+  border-top: 1px solid var(--rule);
+  background: var(--base);
+}
+.journey :is(button, a):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.journey-inner {
+  width: min(90%, 1440px);
+  display: grid;
+  gap: var(--gap);
+}
+.journey-inner * {
+  box-sizing: border-box;
+}
+.journey-inner :is(h1, h2, h3, p, figure) {
+  margin: 0;
+}
+.journey-inner svg {
+  display: block;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 100%;
+  height: 100%;
+  color: var(--accent);
+}
+.journey-inner :is(button, a) {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+.journey-inner button {
+  line-height: 1.35;
+}
+.journey-inner [hidden] {
+  display: none !important;
+}
+.journey-inner .j-label {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+.journey-inner .j-lead,
+.j-branches p,
+.j-choices p,
+.j-outcome p,
+.j-enquiry p {
+  font-size: clamp(16px, 1.16vw, 19px);
+  color: var(--soft);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.journey-inner a.j-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 15px 22px;
+  white-space: nowrap;
+  color: #fff;
+  background: var(--button);
+  font-size: 15px;
+  font-weight: 550;
+  border-radius: 32px;
+}
+.journey-inner a.j-primary:hover {
+  background: #5426c1;
+}
+.plant-row,
+.j-split {
+  display: grid;
+  grid-template-columns: 40% minmax(0, 1fr);
+  align-items: center;
+  gap: 3%;
+}
+#delivery .plant-intro h1 {
+  font-size: clamp(40px, min(4.1vw, 7.8vh), 70px);
+  letter-spacing: -0.062em;
+  line-height: 1.05;
+  margin: 22px 0 26px;
+  font-weight: 425;
+  color: var(--fg);
+}
+.plant-intro em {
+  color: var(--accent);
+  font-style: normal;
+}
+.plant-intro .j-lead {
+  max-width: 40ch;
+  font-size: clamp(17px, 1.35vw, 21px);
+  margin: 0 0 32px;
+}
+.plant-figure {
+  min-width: 0;
+}
+.plant-model {
+  position: relative;
+  height: clamp(320px, min(34vw, 45vh), 554px);
+  background: radial-gradient(ellipse closest-side at 50% 60%, var(--grid), transparent);
+}
+#delivery .plant-model {
+  height: clamp(364px, min(38vw, 53vh), 598px);
+}
+.plant-figure figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  line-height: 1.5;
+  color: var(--soft);
+  font-size: 15px;
+  margin-top: 12px;
+}
+#delivery figcaption {
+  font-size: 14px;
+  min-height: 3.2em;
+}
+#delivery figcaption strong {
+  font-weight: 550;
+  color: var(--accent);
+  white-space: nowrap;
+}
+#delivery figcaption span {
+  border-left: 1px solid var(--dim);
+  padding-left: 18px;
+  max-width: 46ch;
+}
+.journey-steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.8%;
+}
+.journey-steps button {
+  border-top: 1px solid var(--dim);
+  padding: clamp(16px, 2.3vh, 28px) 0 6px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: start;
+  column-gap: 10px;
+  row-gap: 8px;
+  color: var(--soft);
+}
+.journey-steps button:hover,
+.journey-steps button[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: currentColor;
+  box-shadow: 0 -1px currentColor;
+}
+.journey-steps b {
+  display: none;
+}
+.journey-steps strong {
+  font-size: clamp(17px, 1.4vw, 22px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+.journey-steps small,
+.j-branches small,
+.j-controls small {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  align-self: center;
+}
+.journey-steps span {
+  grid-column: 2;
+  font-size: 14px;
+  color: var(--soft);
+}
+.j-heading {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  gap: 4%;
+  padding-bottom: clamp(18px, 3vh, 36px);
+  border-bottom: 1px solid var(--rule);
+}
+html .delivery-page .j-heading h2 {
+  font-size: clamp(36px, min(3.65vw, 6.1vh), 60px);
+  font-weight: 430;
+  line-height: 1.12;
+  letter-spacing: -0.05em;
+  color: var(--fg);
+  margin: 12px 0 0;
+}
+.j-split {
+  grid-template-columns: 36% minmax(0, 1fr);
+  gap: 6%;
+}
+.j-choice {
+  border-top: 1px solid var(--rule);
+}
+.j-choice:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.j-choice:has([aria-expanded='true']) {
+  border-top-color: var(--accent);
+}
+.j-choice button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 12px;
+  font-size: clamp(20px, 1.72vw, 28px);
+  letter-spacing: -0.03em;
+  padding: clamp(14px, 2.3vh, 28px) 0;
+}
+.j-choice button:hover,
+.j-choice button[aria-expanded='true'] {
+  color: var(--accent);
+}
+.j-choice i::after {
+  content: '+';
+  font-style: normal;
+}
+.j-choice button[aria-expanded='true'] i::after {
+  content: '−';
+}
+.j-choice p {
+  padding: 0 1em 24px 0;
+}
+.j-foot,
+.j-enquiry,
+.j-test-menu,
+.j-outcome,
+.j-foot div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 26px;
+}
+.j-foot {
+  font-size: 15px;
+  border-top: 1px solid var(--rule);
+  padding-top: clamp(18px, 2.8vh, 38px);
+  color: var(--soft);
+}
+.j-foot a,
+.j-foot span:first-child {
+  color: var(--accent);
+}
+.j-foot a:hover,
+.j-drawings:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.j-branches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4%;
+}
+.j-branches h3,
+.j-outcome h3,
+.j-enquiry h3 {
+  font-size: clamp(21px, 1.82vw, 30px);
+  letter-spacing: -0.035em;
+  font-weight: 450;
+  line-height: 1.24;
+  color: var(--fg);
+  margin-bottom: 12px;
+}
+.j-branches h3 {
+  border-top: 1px solid var(--dim);
+  padding-top: 20px;
+  display: flex;
+  gap: 14px;
+}
+.j-art {
+  height: clamp(165px, 29vh, 340px);
+  margin-bottom: 18px;
+}
+.j-test-menu > span {
+  font-size: 14px;
+  color: var(--soft);
+}
+.j-controls {
+  display: flex;
+  gap: 12px;
+}
+.j-controls button,
+.j-outcome .j-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  border-radius: 32px;
+  border: 1px solid var(--dim);
+  padding: 12px 20px;
+  font-size: 15px;
+}
+.j-controls button[aria-pressed='true'],
+.j-controls button:hover,
+.j-replay:hover {
+  background: var(--wash);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.j-test {
+  display: grid;
+  grid-template-columns: 1fr 0.7fr 1fr 0.7fr 1fr;
+  align-items: center;
+  --signal: var(--ok);
+  padding-inline: 3%;
+}
+#testing[data-scenario='1'] .j-test {
+  --signal: var(--alert);
+}
+#testing[data-scenario='2'] .j-test {
+  --signal: var(--accent);
+}
+.j-test figure {
+  text-align: center;
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+.j-test .is-lit {
+  opacity: 1;
+}
+.j-test figure svg {
+  height: clamp(145px, 21vh, 260px);
+}
+.j-test figcaption {
+  display: grid;
+  gap: 5px;
+}
+.j-test figcaption strong {
+  font-size: clamp(18px, 1.43vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.j-test figcaption span {
+  font-size: 15px;
+  color: var(--signal);
+}
+.j-wire {
+  height: 2px;
+  background: var(--dim);
+  margin-bottom: 52px;
+  position: relative;
+}
+.j-wire.complete {
+  background: var(--signal);
+}
+.j-wire:before,
+.j-wire:after {
+  content: '';
+  position: absolute;
+  background: inherit;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.j-wire:after {
+  left: 100%;
+}
+.j-wire.tracing:before {
+  background: var(--signal);
+  width: 12px;
+  height: 12px;
+  animation: signal-run 0.63s ease both;
+}
+.j-wire.reverse:before {
+  animation-direction: reverse;
+}
+@keyframes signal-run {
+  0% {
+    left: 0;
+  }
+  100% {
+    left: 100%;
+  }
+}
+.j-outcome {
+  padding: 16px 24px;
+  background: var(--grid);
+  border-left: 2px solid var(--accent);
+}
+.j-outcome h3 {
+  font-size: clamp(20px, 1.6vw, 25px);
+  margin-bottom: 5px;
+}
+.j-outcome p {
+  font-size: 16px;
+}
+.j-outcome .j-replay {
+  flex-shrink: 0;
+}
+.j-enquiry {
+  padding: clamp(20px, 3.4vh, 40px) 3%;
+  background: linear-gradient(110deg, var(--wash), var(--face));
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+}
+.j-enquiry p {
+  font-size: 16px;
+}
+#commissioning .plant-model {
+  height: clamp(284px, 39vh, 450px);
+}
+#commissioning .j-choice button {
+  padding: clamp(12px, 1.75vh, 24px) 0;
+}
+.plant-model :is(.power, .control, .weigh) {
+  transition:
+    opacity 0.45s,
+    transform 0.55s;
+  transform-origin: center;
+}
+#delivery[data-stage='requirements'] .plant-model :is(.power, .control, .weigh) {
+  opacity: 0.76;
+  stroke-dasharray: 7 3;
+}
+#delivery[data-stage='design'] .plant-model :is(.power, .control, .weigh) path {
+  fill-opacity: 0.38;
+}
+#delivery[data-stage='build'] .plant-model .power {
+  transform: translateY(-28px);
+}
+#delivery[data-stage='build'] .plant-model .control {
+  transform: translateY(-14px);
+}
+:is([data-focus='power'], [data-focus='weigh'], [data-focus='control'])
+  .plant-model
+  :is(.power, .control, .weigh) {
+  opacity: 0.24;
+}
+[data-focus='power'] .plant-model .power,
+[data-focus='weigh'] .plant-model .weigh,
+[data-focus='control'] .plant-model .control {
+  opacity: 1;
+}
+.plant-model .j-flow,
+.plant-model .j-material {
+  display: none;
+}
+.plant-model .j-material {
+  pointer-events: none;
+}
+#delivery[data-stage='requirements'] .plant-model .j-cable {
+  opacity: 0.3;
+}
+#delivery[data-stage='design'] .plant-model .j-cable {
+  stroke-width: 4px;
+}
+#delivery[data-stage='build'] .plant-model .j-cable {
+  opacity: 0.15;
+}
+[data-focus='site'] .j-cable {
+  stroke-width: 4;
+}
+[data-focus='site'] .plant-model :is(.power, .control, .weigh) {
+  opacity: 0.72;
+}
+
+:is([data-stage='testing'], [data-stage='commissioning'], [data-focus='site'], [data-focus='run']) .j-flow {
+  display: block;
+  stroke-dasharray: 9 390;
+  animation: plant-flow 2.4s ease-in-out 2;
+}
+:is([data-stage='commissioning'], [data-focus='run']) .j-material {
+  display: block;
+  stroke-dasharray: 8 15;
+  animation: plant-flow 4.8s linear 1;
+}
+@keyframes plant-flow {
+  to {
+    stroke-dashoffset: -391;
+  }
+}
+.plant-model a.j-drawings {
+  display: none;
+}
+[data-focus='docs'] .plant-model svg {
+  opacity: 0.42;
+}
+[data-focus='docs'] a.j-drawings {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--face);
+  color: var(--accent);
+  border-radius: 32px;
+  border: 1px solid var(--accent);
+  padding: 12px 24px;
+  white-space: nowrap;
+  display: block;
+}
+@media (min-width: 801px) {
+  #testing .journey-inner {
+    gap: clamp(16px, 2.2vh, 32px);
+  }
+  .j-outcome div {
+    min-height: 78px;
+  }
+  .plant-figure figcaption {
+    text-align: center;
+  }
+  #delivery .plant-figure figcaption {
+    text-align: left;
+  }
+  #delivery .plant-figure {
+    align-self: center;
+  }
+}
+@media (min-width: 801px) and (max-height: 820px) {
+  .delivery-page main {
+    --gap: 22px;
+  }
+  .j-heading {
+    padding-bottom: 20px;
+  }
+  #testing .journey-inner {
+    gap: 19px;
+  }
+  .j-art {
+    height: 27vh;
+  }
+  .j-outcome {
+    padding: 14px 20px;
+  }
+  .j-test figure svg {
+    height: 20vh;
+  }
+}
+@media (max-width: 1100px) and (min-width: 801px) {
+  .journey-steps button {
+    grid-template-columns: 1fr;
+  }
+  .journey-steps span {
+    display: none;
+  }
+  .j-branches h3 {
+    font-size: 20px;
+  }
+  .j-test-menu > span {
+    display: none;
+  }
+  .j-split {
+    grid-template-columns: 42% minmax(0, 1fr);
+    gap: 3%;
+  }
+}
+@media (max-width: 800px) {
+  .delivery-page main {
+    --gap: 24px;
+  }
+  html body.delivery-page main > section.journey {
+    min-height: auto !important;
+    padding: 40px 0 !important;
+  }
+  #delivery .plant-intro h1 {
+    font-size: clamp(42px, 8.7vw, 60px);
+    margin: 14px 0 18px;
+  }
+  .plant-intro .j-lead {
+    font-size: 16px;
+    margin-bottom: 18px;
+  }
+  .plant-intro a.j-primary {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+  .j-heading,
+  .j-split,
+  .plant-row,
+  .j-branches {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  html .delivery-page .j-heading h2 {
+    font-size: clamp(32px, 7vw, 44px);
+  }
+  .j-heading {
+    gap: 12px;
+  }
+  .journey-steps {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .journey-steps button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 0;
+  }
+  .journey-steps span {
+    display: none;
+  }
+  .journey-steps strong {
+    display: none;
+  }
+  .journey-steps b {
+    display: block;
+    font-size: clamp(12px, 3vw, 15px);
+    font-weight: 550;
+  }
+  .journey-steps button {
+    min-width: 0;
+  }
+  #delivery .plant-model,
+  .plant-model,
+  #commissioning .plant-model {
+    height: min(56vw, 355px);
+  }
+  .plant-figure figcaption,
+  #delivery figcaption {
+    font-size: 14px;
+    flex-direction: column;
+    gap: 5px;
+    text-align: center;
+  }
+  #delivery figcaption span {
+    border: none;
+    padding: 0;
+    min-height: 3.2em;
+  }
+  .j-foot,
+  .j-enquiry,
+  .j-test-menu,
+  .j-outcome {
+    flex-direction: column;
+    align-items: start;
+    gap: 14px;
+  }
+  .j-foot div {
+    flex-wrap: wrap;
+    gap: 12px 24px;
+  }
+  .j-foot {
+    font-size: 14px;
+  }
+  .j-choices {
+    order: 2;
+  }
+  .j-choice button {
+    font-size: 20px;
+    padding: 14px 0;
+  }
+  .j-choice p {
+    font-size: 15px;
+  }
+  .j-branches article {
+    display: grid;
+    grid-template-columns: 28% 1fr;
+    gap: 0 5%;
+    align-items: center;
+  }
+  .j-branches h3 {
+    font-size: 20px;
+    gap: 8px;
+    margin: 0 0 6px;
+    padding: 10px 0 0;
+  }
+  .j-branches p {
+    font-size: 15px;
+    grid-column: 2;
+  }
+  .j-art {
+    grid-row: span 2;
+    height: auto;
+    margin-bottom: 0;
+  }
+  .j-controls {
+    gap: 5px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
+  }
+  .j-controls button {
+    font-size: 13px;
+    justify-content: center;
+    text-align: center;
+    padding: 8px;
+  }
+  .j-controls small {
+    display: none;
+  }
+  .j-test {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 0;
+  }
+  .j-test figure {
+    display: grid;
+    grid-template-columns: 36% 1fr;
+    align-items: center;
+    text-align: left;
+    gap: 16px;
+  }
+  .j-test figure svg {
+    height: 88px;
+  }
+  .j-wire {
+    margin: 0 0 0 18%;
+    width: 2px;
+    height: 15px;
+  }
+  .j-wire:after {
+    left: 0;
+    top: 100%;
+  }
+  .j-wire:before {
+    top: 0;
+  }
+  .j-wire.tracing:before {
+    animation-name: signal-down;
+  }
+  @keyframes signal-down {
+    0% {
+      top: 0;
+    }
+    100% {
+      top: 100%;
+    }
+  }
+  .j-outcome {
+    padding: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .delivery-page .route-nav.company-route .wrap {
+    padding: 0;
+  }
+  .delivery-page .route-nav.company-route .about-tab {
+    padding: 10px 0;
+    font-size: 13px;
+  }
+  .delivery-page .route-nav.company-route .about-sections {
+    padding: 4px 0;
+    margin: 0;
+  }
+  .delivery-page .route-nav.company-route .about-sections a {
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+  html.page-snap:has(.delivery-page) {
+    scroll-padding-top: var(--snap-top, 165px);
+  }
+  html body.delivery-page #main > section.journey {
+    scroll-margin-top: 0 !important;
+  }
+  html body.delivery-page #main > #delivery {
+    padding: 24px 0 16px !important;
+  }
+  #delivery .plant-intro h1 {
+    font-size: clamp(32px, 10vw, 52px);
+    margin: 0 0 12px;
+  }
+  #delivery .j-label {
+    display: none;
+  }
+  #delivery .j-lead {
+    line-height: 1.48;
+    margin-bottom: 14px;
+  }
+  #delivery .journey-inner,
+  .plant-row {
+    gap: 14px;
+  }
+  #delivery .plant-model {
+    height: min(49vw, 300px);
+  }
+  #delivery figcaption {
+    margin-top: 3px;
+  }
+  .journey-steps button {
+    padding: 8px 0;
+    gap: 3px;
+  }
+  .j-branches h3 {
+    flex-wrap: wrap;
+    line-height: 1.25;
+  }
+  .j-branches small {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plant-model *,
+  .j-test * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .plant-model .j-flow {
+    display: none;
+  }
+}

@@ -32,9 +32,8 @@ const modal=$('#comparison'), profile=$('#profile'), application=$('#application
 const sitePanel=$('#sw-panel')
 const typeface=getComputedStyle(document.body).fontFamily
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
-let chosen=0, look='source', paused=reduce.matches, ascii=false, step=0, x=.5, y=.08, drag, tick, time=0, last=0
+let chosen=0, paused=reduce.matches, ascii=false, step=0, x=.5, y=.08, drag, tick, time=0, last=0
 const scales=[1,1.5,2,3,4]
-const file=(b,thumb=false,variant=look)=>b.art+'-'+variant+(thumb?'-thumb':'')+'.webp'
 const number=i=>'0'+(i+1)
 const diamonds=n=>`<span class="diamonds" role="img" title="${levels[n]}" aria-label="${levels[n]}">${[1,2,3].map(v=>'<i class="'+(v<=n?'lit':'')+'"></i>').join('')}</span>`
 // Overlap the alternatives so the longest wrapping text determines each row's height.
@@ -66,8 +65,7 @@ const choices=builds.map((b,i)=>{
   const btn=document.createElement('button')
   btn.className='item'
   btn.style.setProperty('--ink',b.color)
-  btn.innerHTML=`<span class="thumb"><img alt=""><canvas aria-hidden="true"></canvas></span><span><small>CLASS ${number(i)}</small><b>${b.name}</b></span>`
-  btn.querySelector('img').onload=()=>paintThumbnail(i)
+  btn.innerHTML=`<span><small>CLASS ${number(i)}</small><b>${b.name}</b></span>`
   btn.onclick=()=>select(i)
   list.append(btn)
   return btn
@@ -89,8 +87,8 @@ function select(i){
     `<div class="row">${skill}${diamonds(b.stats[k])}</div>`).join('')
   $('#speech strong').textContent=b.name+' / AI companion'
   $('#speech p').textContent=b.ai
+  $('#projectQuestion').textContent=b.question
   if(ascii)paintTitle()
-  loadPortrait()
 }
 // The chosen appearance is local to each class, independent of application data.
 const looks=$('#looks'), glyphs=Array.from(looks.querySelectorAll('button'))
@@ -98,19 +96,15 @@ const names=glyphs.map(button=>button.getAttribute('aria-label'))
 const variants=['male','source','female']
 const selections=[1,2,0,2,0,1]
 let position=1, layers=[], sliding, movement
-function setThumb(i){
-  choices[i].querySelector('img').src=file(builds[i],true,variants[selections[i]])
-}
 function loadPortrait(){
   step=0;x=.5;y=.08;drag=null;sliding=null
   cancelAnimationFrame(movement)
-  look=variants[selections[chosen]]
   layers=variants.map(()=>({img:new Image()}))
   for(const index of new Set([selections[chosen],0,1,2])){
     const img=layers[index].img
     img.fetchPriority=index===selections[chosen]?'high':'low'
     img.onload=requestPaint
-    img.src=file(builds[chosen],false,variants[index])
+    img.src=builds[chosen].art+'-'+variants[index]+'.webp'
   }
   indicate(selections[chosen])
   if(!paused)photo.animate([{opacity:.18},{opacity:1}],{duration:280})
@@ -127,8 +121,6 @@ function indicate(value){
 function chooseAvatar(index){
   cancelAnimationFrame(movement)
   selections[chosen]=index
-  look=variants[index]
-  setThumb(chosen)
   const from=position, start=performance.now(), duration=180+340*Math.abs(index-from)
   function animate(now){
     const t=paused?1:clamp((now-start)/duration)
@@ -178,16 +170,9 @@ glyphs.forEach((button,i)=>{
 })
 function compare(){
   showCompanion(false)
-  $('#table').innerHTML=`<table><thead><tr><th>Skill</th>${builds.map((b,i)=>`<th style="--ink:${b.color}" class="${chosen===i?'current':''}" scope="col"><button data-choice="${i}"><span class="thumb"></span>${b.name}</button></th>`).join('')}</tr></thead>
+  $('#table').innerHTML=`<table><thead><tr><th>Skill</th>${builds.map((b,i)=>`<th style="--ink:${b.color}" class="${chosen===i?'current':''}" scope="col"><button data-choice="${i}">${b.name}</button></th>`).join('')}</tr></thead>
     <tbody>${skills.map((s,k)=>`<tr><th scope="row">${s}</th>${builds.map((b,i)=>`<td style="--ink:${b.color}" class="${chosen===i?'current':''}">${diamonds(b.stats[k])}</td>`).join('')}</tr>`).join('')}</tbody></table>`
   $('#key').innerHTML=[1,2,3,0].map(n=>`<span class="legend">${diamonds(n)} ${levels[n]}</span>`).join('')
-  // Share the already rendered thumbnails with the comparison view.
-  document.querySelectorAll('th .thumb').forEach((holder,i)=>{
-    const source=choices[i].querySelector(ascii?'canvas':'img')
-    const copy=source.cloneNode()
-    if(ascii)copy.getContext('2d').drawImage(source,0,0)
-    holder.append(copy)
-  })
   modal.showModal()
   const col=$('th.current')
   $('#table').scrollLeft=Math.max(0,col.offsetLeft-$('#table').clientWidth/2)
@@ -205,10 +190,6 @@ modal.onclick=e=>{
 // Keep the draft in this tab only. Class-specific answers stay with their prompt.
 const entry=$('#entry'), review=$('#review'), links=$('#links'), files=$('#files')
 const answers=new Map(), attachments=[]
-const artwork=$('.identity img')
-artwork.onload=()=>{
-  if(ascii)drawTextImage(artwork,$('.identity canvas'),400,500,3)
-}
 function openApplication(){
   showCompanion(false)
   const b=builds[chosen]
@@ -217,10 +198,17 @@ function openApplication(){
   $('#discipline').textContent=b.role
   $('#question').textContent=b.question
   entry.elements.story.value=answers.get(chosen)||''
-  artwork.src=file(b)
   application.showModal()
   showReview(false)
+  loadPortrait()
+  motion(reduce.matches)
 }
+application.addEventListener('close',()=>{
+  cancelAnimationFrame(movement)
+  cancelAnimationFrame(tick)
+  layers=[]
+  drag=sliding=null
+})
 $('#apply').onclick=openApplication
 $('#closeApplication').onclick=()=>application.close()
 entry.elements.story.oninput=e=>answers.set(chosen,e.target.value)
@@ -332,24 +320,24 @@ entry.onsubmit=e=>{
   showReview(true)
 }
 document.addEventListener('keydown',e=>{
-  if(e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||modal.open||application.open||!sitePanel.hidden)return
+  if(e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||modal.open||!sitePanel.hidden)return
+  if(application.open){
+    if(e.target.closest('input,textarea,[contenteditable]'))return
+    if(e.key==='/'){
+      e.preventDefault()
+      if(!e.repeat)chooseAvatar((selections[chosen]+1)%3)
+    }else if(e.key==='+'||e.key==='=')zoom(step+1)
+    else if(e.key==='-')zoom(step-1)
+    return
+  }
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
     e.preventDefault()
     select(chosen+(e.key==='ArrowLeft'?-1:1))
     if(choices.includes(document.activeElement))choices[chosen].focus()
   }else if(/^[1-6]$/.test(e.key))select(+e.key-1)
-  else if(e.key==='/'){
-    e.preventDefault()
-    if(!e.repeat)chooseAvatar((selections[chosen]+1)%3)
-  }
-  else if(e.key==='+'||e.key==='=')zoom(step+1)
-  else if(e.key==='-')zoom(step-1)
-  else if(e.key==='Escape'){
-    if(speech.hidden)zoom(0)
-    else{
-      if(speech.contains(document.activeElement))buddy.focus({preventScroll:true})
-      showCompanion(false)
-    }
+  else if(e.key==='Escape'&&!speech.hidden){
+    if(speech.contains(document.activeElement))buddy.focus({preventScroll:true})
+    showCompanion(false)
   }
 })
 
@@ -390,7 +378,6 @@ function setMode(value){
   if(ascii){
     paintLogo()
     paintTitle()
-    choices.forEach((_,i)=>paintThumbnail(i))
   }
   paint()
 }
@@ -456,17 +443,6 @@ function paintTitle(){
   for(let j=0;j<20;j++)for(let i=0;i<columns;i++){
     const v=mask[(j*columns+i)*4+3]
     if(v>40)brush.fillText(v>160?'#':'+',i*7,j*10+9)
-  }
-}
-function paintThumbnail(i){
-  if(!ascii)return
-  const img=choices[i].querySelector('img'), canvas=choices[i].querySelector('canvas')
-  if(!img.complete||!img.naturalWidth)return
-  drawTextImage(img,canvas,112,140,2.05)
-  const thumbnail=modal.querySelector('[data-choice="'+i+'"] canvas')
-  if(thumbnail){
-    thumbnail.width=canvas.width;thumbnail.height=canvas.height
-    thumbnail.getContext('2d').drawImage(canvas,0,0)
   }
 }
 // Cache each cropped portrait while the rail moves, including its ASCII version.
@@ -613,12 +589,11 @@ function loop(now){
 function motion(v){
   paused=v
   cancelAnimationFrame(tick)
-  if(!paused&&!document.hidden)tick=requestAnimationFrame(loop)
+  if(application.open&&!paused&&!document.hidden)tick=requestAnimationFrame(loop)
 }
 document.addEventListener('visibilitychange',()=>motion(paused))
 reduce.addEventListener('change',e=>motion(e.matches))
 new ResizeObserver(requestPaint).observe(photo)
 document.fonts.ready.then(()=>{if(ascii)paintTitle()})
-choices.forEach((_,i)=>setThumb(i))
 select(0)
 motion(paused)
