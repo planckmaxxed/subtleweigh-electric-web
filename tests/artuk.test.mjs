@@ -51,7 +51,7 @@ test('Original authorisation stays available with the dates and limitations', ()
   const page = read('artuk.html').toString().replace(/\s+/g, ' ');
   assert.match(page, /1 February 2026/);
   assert.match(page, /using ABB components/);
-  assert.match(page, /Ratings depend on the assembly\. Confirm the combination for your project\./);
+  assert.match(page, /Ratings depend on the assembly\.<\/p>/);
 });
 test('Verification and ratings headers contain only the section label and title', () => {
   const page = read('artuk.html').toString().replace(/\s+/g, ' ');

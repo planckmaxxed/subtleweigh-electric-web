@@ -202,7 +202,7 @@ function sheet(k) {
   drawing +=
     txt(37, 52, ['Panel layout', 'Single-line diagram', 'Signal schedule'][k], 28, fg, 'start') +
     txt(865, 50, 'MATERIAL FEED  /  0' + (k + 1), 17, ac, 'end') +
-    txt(37, 526, 'Illustrative design · For discussion', 19, 'var(--soft)', 'start') +
+    txt(37, 526, 'Illustrative design', 19, 'var(--soft)', 'start') +
     txt(781, 526, ['Front elevation', 'SLD · 02', 'I/O list'][k], 19, ac);
   if (!k) {
     const device = (x, y, w, h) => box(x, y, w, h, ac, 'var(--wash)') + box(x + 6, y + 6, w - 12, h - 12, rim);

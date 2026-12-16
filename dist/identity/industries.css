@@ -4,8 +4,7 @@
   padding-left: 0;
   color: var(--sw-muted);
 }
-#main .reference-line strong,
-#main .ind-close #references .project-kind {
+#main .reference-line strong {
   color: var(--sw-blue) !important;
 }
 #main .industry-filter button {
@@ -26,6 +25,19 @@
 #main .ind-close #references :is(.project-relationship, .text-link) {
   color: var(--sw-accent) !important;
 }
-#main .ind-close #references .reference-note {
-  color: var(--sw-muted) !important;
+@media (max-width:760px) {
+  #main #references .project-card { padding:20px; }
+  #main #references .ref-logo img {
+    width:120px;
+    height:56px;
+    object-fit:contain;
+    padding:6px;
+    margin-bottom:14px;
+    background:#fff;
+  }
+  #main #references .project-relationship {
+    border:0;
+    padding-top:0;
+    margin-top:12px;
+  }
 }

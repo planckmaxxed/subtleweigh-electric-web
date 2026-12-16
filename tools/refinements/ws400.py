@@ -7,7 +7,7 @@ def refine(html):
     # Keep the conditions of use next to the actual capacity data.
     html = html.replace(
         'The brochure lists these maximum feed rates. Actual capacity depends on material density, belt loading and configuration.',
-        'The WS-400 brochure lists these maximum feed rates. Values depend on material properties, configuration and operating conditions. Material density and belt loading affect actual capacity.'
+        'Actual capacity depends on material density, belt loading, configuration and operating conditions.'
     )
     return html.replace('head–tail distance', 'distance between the head and tail pulleys').replace(
         'Head–tail centre distance', 'Centre distance between head and tail pulleys'

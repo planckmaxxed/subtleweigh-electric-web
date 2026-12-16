@@ -17,10 +17,10 @@ const architectures=[...document.querySelectorAll('[data-architecture]')];
 tabs(architectures,button=>{mark(architectures,button);architectures.forEach(item=>document.getElementById(item.getAttribute('aria-controls')).hidden=item!==button);});
 const cabinets=[...document.querySelectorAll('[data-cabinet]')];
 const views=[
- ['cabinet-open','Open weighing cabinet showing controller display, ABB drive and terminal wiring','Inside the cabinet · representative assembly'],
- ['cabinet-front','Weighing control bay with glazed front access and controller display','Front access · representative assembly'],
- ['cabinet-detail','Front view of weighing cabinet with control equipment and wiring','Assembly detail · representative assembly'],
- ['operator-panel','Operator panel with numerical indicators, selector switches and push buttons','Operator panel · representative arrangement']
+ ['cabinet-open','Open weighing cabinet showing controller display, ABB drive and terminal wiring','Inside the cabinet'],
+ ['cabinet-front','Weighing control bay with glazed front access and controller display','Front access'],
+ ['cabinet-detail','Front view of weighing cabinet with control equipment and wiring','Assembly detail'],
+ ['operator-panel','Operator panel with numerical indicators, selector switches and push buttons','Operator panel']
 ];
 tabs(cabinets,(button,index)=>{mark(cabinets,button);const [file,alt,caption]=views[index];const img=document.getElementById('cabinet-image');img.src=`assets/weighing/${file}.webp`;img.alt=alt;img.dataset.view=file;document.getElementById('cabinet-caption').textContent=caption;document.getElementById('cab-view').setAttribute('aria-labelledby',button.id);},true);
 

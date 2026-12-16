@@ -143,8 +143,8 @@ def _panels(s):
     s = _bar(s, 'panels')
     s = _sub_once(s, r'<section class="catalogue-access" id="catalogue-access">.*?</section>', '', 'catalogue strip')
     s = _once(s, '<a class="text-link" href="artuk.html">Explore the ABB ArTu K system</a></div></section>',
-              '<a class="text-link" href="artuk.html">Explore the ABB ArTu K system</a><p class="panel-ratings-note">Panel ratings are configuration-dependent. '
-              'Applicable verification evidence is confirmed for the approved design. <a href="resources.html#power">Product resources &amp; evidence</a></p></div></section>', 'ratings note')
+              '<a class="text-link" href="artuk.html">Explore the ABB ArTu K system</a><p class="panel-ratings-note">Ratings depend on the selected configuration. '
+              '<a href="resources.html#power">Product resources &amp; evidence</a></p></div></section>', 'ratings note')
     # Desktop: one screen per panel (panels-screens.js); phones keep the original scroll story (panels.js)
     s = _sub_once(s, r'<script src="panels\.js\?v=[^"]*" type="module"></script>',
                   '<script type="module">if(matchMedia("(min-width:761px)").matches)import("./panels-screens.js?v=20261212a");else import("./panels.js?v=20261212a");</script>', 'panels script')
@@ -201,9 +201,9 @@ def _industries(s):
     s = _once(s, '<section class="page-intro">', '<div class="snap-screen ind-open" id="applications"><section class="page-intro">', 'industries intro')
     marker = '<section class="content-section ind-card-screen"'
     s = _once(s, marker, '</div>'+marker, 'industries screens')
-    logo = lambda src, alt: '<div class="ref-top"><span class="ref-logo"><img src="assets/clients/' + src + '" alt="' + alt + ' logo"></span><p class="project-kind">DOCUMENTED REFERENCE</p></div>'
+    logo = lambda src, alt: '<div class="ref-top"><span class="ref-logo"><img src="assets/clients/' + src + '" alt="' + alt + ' logo"></span></div>'
     for name, src, alt in (('Tata Steel', 'tatasteel.png', 'Tata Steel'), ('Jindal', 'jindal.png', 'Jindal Steel &amp; Power'), ('African', 'anrm.png', 'African Natural Resources &amp; Mines')):
-        s = _once(s, '<p class="project-kind">DOCUMENTED REFERENCE</p><h3>' + name, logo(src, alt) + '<h3>' + name, 'reference logo ' + name)
+        s = _once(s, '<article class="project-card"><h3>' + name, '<article class="project-card">' + logo(src, alt) + '<h3>' + name, 'reference logo ' + name)
     s = _once(s, '<section class="content-section" id="references">', '<div class="snap-screen ind-close"><section class="content-section" id="references">', 'industries references')
     i = s.find('<section class="band-enquiry" id="enquiry">'); j = s.find('</section>', i) + 10
     s = s[:j] + '</div>' + s[j:]

@@ -144,7 +144,6 @@
     const parts=[d.format,size(d.size)];
     if (d.pages) parts.push(d.pages+(d.format==='PPTX'?' slides':d.pages===1?' page':' pages'));
     if (d.id==='lt') parts.push('2026');
-    if (d.id==='profile') parts.push('Undated');
     if (d.dates) {
       const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Kolkata'});
       const dates=d.dates.map(s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}));

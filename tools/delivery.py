@@ -94,7 +94,7 @@ def build():
 def testing():
     return f'''<section class="journey" id="testing"><div class="journey-inner">
     {heading(4, 'Test the complete system.')}
-    <div class="j-test-menu">{controls(['Start motor', 'Simulate fault', 'Verify measurement'], 'Select a simulated factory test')}<span>Illustrative simulation</span></div>
+    <div class="j-test-menu">{controls(['Start motor', 'Simulate fault', 'Verify measurement'], 'Select a simulated factory test')}<span>Simulation</span></div>
     <div class="j-test"><noscript>We check the signal mapping, commands, interlocks, alarms and operator indications.</noscript></div>
     <div class="j-outcome"><div aria-live="polite"><h3></h3><p></p></div><button type="button" class="j-replay">Replay test ↻</button></div>
     <div class="j-foot"><span>Test records</span><span>Inspection results, functional checks and outstanding items</span></div>

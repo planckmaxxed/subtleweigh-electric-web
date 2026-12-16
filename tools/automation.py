@@ -10,8 +10,7 @@ PRODUCTS = [
       description='From the first field measurement to the operator’s screen, the distributed control system (DCS) coordinates your plant’s equipment.',
       tags=['Control hardware','Field interfaces','System integration'], detail_title='An assembly built<br>around your process.',
       rows=[('Control','Controllers and power supplies'),('Communication','Network equipment and system interfaces'),('Field connections','I/O, marshalling and cable terminations'),('Availability','Redundancy where the process requires it')],
-      note='Hardware, redundancy and cabinet layout follow the project specification. Illustrative cabinet arrangement.',
-      caption='DCS assembly · representative configuration'),
+      caption='DCS assembly'),
  dict(id='hardware', name='PLC & I/O', eyebrow='PLC & FIELD I/O', title='Every signal.<br>A defined role.', image='plc-io-bank-front', size=(1870,841), kind='detail',
       alt='PLC I/O modules, network equipment and organised blue and yellow field wiring',
       description='The PLC reads measurements and equipment status, checks the operating sequence and sends commands back to the field.',
@@ -23,7 +22,7 @@ PRODUCTS = [
       description='A remote I/O cabinet collects signals close to the equipment. A network link carries them to the PLC or DCS.',
       tags=['Field terminations','I/O modules','System link'], detail_title='A place for<br>each connection.',
       rows=[('Field side','Instrument and equipment cable terminations'),('Acquisition','I/O modules matched to the signal schedule'),('System side','Communication to the PLC or DCS'),('Arrangement','Access, segregation and spare capacity to specification')],
-      note='Illustrative cabinet arrangement. Final equipment and arrangement follow the approved I/O list.', caption='Remote I/O panel · representative configuration'),
+      caption='Remote I/O panel'),
  dict(id='scada', name='SCADA', eyebrow='SCADA & OPERATOR SYSTEMS', title='The plant.<br>In view.', image='scada-control-room-clean', size=(1870,841), kind='room',
       alt='Control room with operator workstations and process displays',
       description='Operators can follow a process trend, see when an alarm occurred and check the equipment involved.',
@@ -35,7 +34,7 @@ PRODUCTS = [
       description='We group controls and indicators by operating sequence, so the operator can see what is running and where control is assigned.',
       tags=['Operator consoles','Local control','Plant indication'], detail_title='A clear interface.<br>Defined priorities.',
       rows=[('Operator desks','Grouped controls for coordinated operation'),('Local control stations','Pushbuttons, selectors and indication at the equipment'),('Command selection','Local and remote control priorities'),('Integration','Connections to the agreed control system')],
-      note='Control positions, indications and command priorities follow the operating philosophy.', caption='Control desk')
+      caption='Control desk')
 ]
 
 SCOPE_LINKS = {
@@ -56,6 +55,7 @@ def story(p, index):
         <div class="au-object"><img src="assets/automation/{p['image']}.webp" width="{p['size'][0]}" height="{p['size'][1]}" alt="{p['alt']}" {loading}></div>
         </figure>'''
     tags = ''.join(f'<li>{tag}</li>' for tag in p['tags'])
+    note = f"""<p class="au-note">{p['note']}</p>""" if p.get('note') else ''
     return f'''<section class="au-product" id="{pid}" aria-labelledby="{pid}-title">
       <span class="au-anchor" id="{pid}-details"></span>
       <div class="au-inner au-layout">
@@ -72,7 +72,7 @@ def story(p, index):
         <div class="au-copy">
           <a href="#{pid}" class="au-back">← {p['name']} overview</a>
           <h2 tabindex="-1">{p['detail_title'].replace('<br>', '<br> ')}</h2>
-          <dl>{rows}</dl><p class="au-note">{p['note']}</p>
+          <dl>{rows}</dl>{note}
         </div>
         {image if pid=='configurations' else f'<div class="au-board" data-diagram="{pid}"></div>'}
       </div>
