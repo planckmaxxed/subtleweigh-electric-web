@@ -6,7 +6,7 @@ a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
 button{padding:0;background:none;border:0}
 input,textarea,input::file-selector-button{font-family:var(--mono)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;fill:none;flex:none}
+svg:where(:not(.sw-monogram)){width:19px;height:19px;stroke:currentColor;stroke-width:1.8;fill:none;flex:none}
 /* Shared navigation, with the active class colour and the official wordmark. */
 :root{--sw-nav-ground:#0d1218;--sw-nav-lav:var(--accent);--sw-nav-line:var(--line);scroll-padding-block:var(--site-header) 76px}
 .sw-header-space{flex:none}
@@ -72,7 +72,7 @@ footer .container,.careerActions,.primary,#show,h2,.item,.tools,.tools>*,#render
 #show svg{margin-right:10px;color:var(--accent)}
 #show span{margin-left:.27em}
 #show:hover,#render:hover{color:var(--accent)}
-.primary{gap:20px;background:var(--accent);color:#060b10;margin-left:28px;padding:0 18px;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)}
+.primary{gap:20px;background:var(--accent);color:#060b10;margin-left:28px;padding:0 18px;clip-path:none}
 .primary:hover{filter:brightness(1.15)}
 main{display:grid;grid-template-columns:clamp(290px,28%,430px) minmax(0,1fr);column-gap:clamp(32px,5vw,92px);flex:1;align-items:center;isolation:isolate}
 .list,#profile{container-type:inline-size;position:relative;z-index:1;margin:34px 0}
@@ -121,7 +121,6 @@ h1 canvas{display:none}
 .eyebrow,.statTitle{color:var(--accent);font-size:12px;letter-spacing:.12em}
 .eyebrow{display:flex;align-items:center;gap:10px}
 .eyebrow:before{content:'';background:currentColor;width:7px;height:7px;transform:rotate(45deg);box-shadow:0 0 9px currentColor}
-.eyebrow:after,.statTitle:after{content:'';height:1px;flex:1;background:var(--line)}
 .eyebrow em{color:#798896;font-style:normal;margin-right:4px}
 h1{font:bold min(12.25cqi,8.4vh,98px)/1.03 var(--mono);letter-spacing:-.045em;text-transform:uppercase;margin:11px 0 6px;white-space:nowrap;overflow:clip}
 h1 span{display:inline-block;vertical-align:top}
@@ -217,10 +216,9 @@ tbody tr:hover{background:#151d25}
 .ascii{--bg:#050a0d;--line:#283a40;--paper:#e2fbf8}
 .ascii body,.ascii #show,.ascii .primary,.ascii .item b,.ascii h2,.ascii h3,.ascii p,.ascii .row,.ascii th button{font-family:var(--mono);font-weight:400}
 .ascii body{background-image:radial-gradient(#94e8ff0d .7px,transparent .8px);background-size:6px 6px}
-.ascii #show svg,.ascii .primary svg,.ascii h2 i,.ascii #hide svg{display:none}
+.ascii #show svg,.ascii h2 i,.ascii #hide svg{display:none}
 .ascii #show:before{content:'<>';margin-right:8px;color:var(--accent)}
 .ascii .primary{clip-path:none;background:none;border:1px dashed var(--accent);color:var(--accent);gap:6px}
-.ascii .primary:after{content:'->'}
 .ascii .primary:hover{background:var(--accent);color:var(--bg)}
 .ascii h2{font-size:clamp(15px,1.39vw,23px);gap:8px;letter-spacing:-.03em}
 .ascii dialog h2:before{content:'//';color:var(--accent)}
@@ -236,7 +234,7 @@ tbody tr:hover{background:#151d25}
 .ascii h3{font-size:clamp(14px,1.19vw,20px);letter-spacing:-.04em}
 .ascii p{font-size:clamp(13px,1vw,17px);letter-spacing:-.025em}
 .ascii .eyebrow:before{content:'>';transform:none;width:auto;height:auto;box-shadow:none;background:none}
-.ascii .eyebrow:after,.ascii .statTitle:after,.ascii .row:after{background:repeating-linear-gradient(90deg,#415159 0 4px,transparent 4px 7px)}
+.ascii .row:after{background:repeating-linear-gradient(90deg,#415159 0 4px,transparent 4px 7px)}
 .ascii .diamonds{gap:3px;padding:0;font:15px var(--mono);color:#768891}
 .ascii .diamonds:before{content:'['}.ascii .diamonds:after{content:']'}
 .ascii .diamonds i{width:auto;height:auto;transform:none;background:none;box-shadow:none;font-style:normal}
@@ -260,7 +258,7 @@ tbody tr:hover{background:#151d25}
 }
 @media(max-width:720px){
  #render{gap:6px;font-size:12px}
- .ascii .primary:after,.ascii #show:before{display:none}
+ .ascii #show:before{display:none}
  .ascii .item b{font-size:clamp(9px,2.1vw,12px)}
 }
 @media(max-width:480px){

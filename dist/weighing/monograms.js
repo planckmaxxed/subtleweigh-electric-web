@@ -1,113 +1,4 @@
-import { themeMark } from './logo-themes.js?v=continuous';
-
-// Weighing header design review. Each letter is a separate centreline on a 100 × 84 grid.
-// Colours are ordered S, W for light backgrounds, then S, W for dark backgrounds.
-const designs = [
-  {
-    name: 'Loop', colors: ['#76243e','#576172','#f05575','#c9d3dd'],
-    s: 'M54 17C37 3 11 8 11 22C11 41 49 29 49 49C49 66 24 72 9 57',
-    w: 'M31 22V55C31 81 63 81 63 55V30V55C63 81 90 81 90 55V16', weight: 10, round: true, split: 46,
-  },
-  {
-    name: 'Splice', colors: ['#343942','#8e1735','#e2e4e8','#e34967'],
-    s: 'M66 14H23C5 14 5 42 23 42H32C50 42 50 70 32 70H6',
-    w: 'M41 5L57 70L71 29L81 70L94 14', weight: 11, split: 0,
-  },
-  {
-    name: 'Keystone', colors: ['#555d65','#69142f','#b9c0cc','#cf365c'],
-    s: 'M71 17L50 6L25 19V30L75 50V63L50 78L29 66',
-    w: 'M5 22L23 54L50 23L77 54L95 22', weight: 8, split: 0,
-  },
-  {
-    name: 'Shift', colors: ['#232c39','#ad3227','#eff0f4','#ff694e'],
-    s: 'M66 16H27L10 40H41L25 66H2',
-    w: 'M50 6L43 66L66 27L69 66L95 16', weight: 11, split: 0,
-  },
-  {
-    name: 'Silk', colors: ['#6f142b','#ac7544','#e5546f','#ffcf90'],
-    s: 'M71 16C58 3 24 6 24 22C24 40 76 40 76 59C76 77 42 81 29 67',
-    w: 'M7 22Q18 60 29 57Q38 56 50 26Q62 56 71 57Q82 60 93 22', weight: 9, round: true, split: 0,
-  },
-  {
-    name: 'Rail', colors: ['#4f5660','#80162e','#acb5c0','#ef5a6a'],
-    s: 'M53 10H11V37H46V60H6',
-    w: 'M29 23V74H64V29V74H89V10', weight: 10, split: 49,
-  },
-  {
-    name: 'Tidal', colors: ['#123d47','#047c7a','#dbf6ef','#25b8ac'],
-    s: 'M57 17C46 3 19 10 19 24C19 42 48 35 48 52C48 68 26 82 7 65',
-    w: 'M42 24C34 82 49 87 68 28C63 88 84 82 94 15', weight: 10, split: 0,
-  },
-  {
-    name: 'Foundry', colors: ['#393536','#a45924','#c4c0b9','#ff9959'],
-    s: 'M76 8H35L24 19L34 29H64L74 39L63 50H27',
-    w: 'M6 27L27 76L50 46L73 76L94 27', weight: 9, split: 0,
-  },
-  {
-    name: 'Circuit', colors: ['#515968','#912345','#dce3eb','#ee467b'],
-    s: 'M58 10H24A15 15 0 0 0 24 40H31A16 16 0 0 1 31 72H7',
-    w: 'M40 31L52 70L67 27L79 70L92 22', weight: 8, split: 0, terminals: [[39,25],[93,16]],
-  },
-  {
-    name: 'Crest', colors: ['#80132e','#42464d','#f54762','#ccd1d8'],
-    s: 'M61 17L37 7L13 17V30L48 46V62L29 76L6 62',
-    w: 'M32 22L49 62L66 27L79 58L93 11', weight: 9, split: 0,
-  },
-  {
-    name: 'Trace', colors: ['#424955','#74152f','#e5e7ee','#ea4a6d'], motion: 'trace',
-    s: 'M51 10H22C5 10 5 37 22 37H32C53 37 52 64 32 64H9',
-    w: 'M29 24L42 74L66 24L79 74L92 12', weight: 9, round: true, split: 48,
-  },
-  {
-    name: 'Clasp', colors: ['#781531','#666970','#e94160','#dfdfe1'], motion: 'clasp',
-    s: 'M58 13H20L8 26L21 39H34L48 53L34 67H5',
-    w: 'M36 25L51 69L68 25L80 69L94 12', weight: 10, split: 0,
-  },
-  {
-    name: 'Current', colors: ['#193351','#1066b4','#d5eaff','#4da4ff'], motion: 'current',
-    s: 'M53 11H24C7 11 7 34 24 34H32C50 34 50 57 32 57H9',
-    w: 'M28 23Q31 72 41 72Q51 72 62 25Q64 72 74 72Q84 72 93 14', weight: 9, round: true, split: 48,
-  },
-  {
-    name: 'Relay', colors: ['#4c515a','#983039','#c7ccd6','#ff6858'], motion: 'relay',
-    s: 'M60 20H23Q10 20 10 33Q10 46 23 46H29Q42 46 42 59Q42 72 29 72H5',
-    w: 'M39 1L55 69L70 28L81 69L94 15', weight: 10, split: 27,
-  },
-  {
-    name: 'Polish', colors: ['#77233c','#946838','#dc4468','#f3ca8b'], motion: 'polish',
-    s: 'M76 9H39C22 9 22 30 39 30H61C78 30 78 52 61 52H23',
-    w: 'M7 21L26 75L50 42L74 75L93 21', weight: 9, split: 0,
-  },
-];
-
-function mark(design, id) {
-  const {s, w, colors, weight, split, round, motion, terminals = []} = design;
-  const stroke = (letter, d) => `<path class="sw-ink-${letter}" pathLength="100" d="${d}"/>`;
-  const paths = {s: stroke('s', s), w: stroke('w', w)};
-  // Knock out just the underpass, alternating which stroke sits on top.
-  // The clearance stays transparent over either header background.
-  function underpass(letter, y, height) {
-    return `<mask id="${id}-${letter}" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="84">
-      <rect width="100" height="84" fill="white"/>
-      <g fill="none" stroke="black" stroke-width="${weight + 6}">${paths[letter]}</g>
-      <rect y="${y}" width="100" height="${height}" fill="white"/>
-    </mask>`;
-  }
-  function layer(letter, other) {
-    const highlight = motion === 'current' || motion === 'polish'
-      ? `<g class="sw-sheen" stroke="white">${paths[letter]}</g>` : '';
-    return `<g mask="url(#${id}-${other})" stroke="var(--ink-${letter})">
-      ${paths[letter]}${highlight}
-    </g>`;
-  }
-  return `<svg viewBox="0 0 100 84" aria-hidden="true" class="sw-monogram ${motion || ''}"
-    style="--sl:${colors[0]};--wl:${colors[1]};--sd:${colors[2]};--wd:${colors[3]}"
-    stroke-linejoin="${round ? 'round' : 'bevel'}" stroke-linecap="${round ? 'round' : 'butt'}">
-    <defs>${underpass('s', split, 84 - split)}${underpass('w', 0, split)}</defs>
-    <g fill="none" stroke-width="${weight}">${layer('s', 'w')}${layer('w', 's')}</g>
-    ${terminals.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="none" stroke="var(--ink-w)" stroke-width="4"/>`).join('')}
-  </svg>`;
-}
+import { themeMark } from './logo-themes.js?v=phases-3';
 
 // The original mark has a common vertical axis. The S travels OVER the
 // outside strokes of the W, UNDER its peak and behind both ends.
@@ -136,32 +27,16 @@ const [originalLight, currentFlow, cutting, routing] = [
   }
 ];
 
-// The published theme list defines the order. Derive every number from it.
-const theme = (name, scene) => ({name, scene, motion: true});
-const groups = [
-  ['Engineering', [
-    theme('CAD drawing', 'cad'), theme('Blueprint', 'blueprint'),
-    theme('Exploded assembly', 'assembly'), theme('Isometric view', 'isometric')
-  ]],
-  ['Manufacturing', [
-    cutting, theme('CNC punching', 'punching'), theme('Busbar bending', 'metal'),
-    theme('Powder coating', 'powder'), theme('Panel assembly', 'panel')
-  ]],
-  ['Power', [
-    currentFlow, theme('Single-line diagram','singleLine'), theme('Three-phase power','threePhase'),
-    theme('Energy metering','metering')
-  ]],
-  ['Automation', [
-    routing, theme('PLC ladder logic','ladder'), theme('DCS network','network'),
-    theme('SCADA','scada'), theme('Field wiring','fieldWires'), theme('Signal acquisition','acquisition')
-  ]],
-  ['Weighing', [
-    theme('Belt weigh feeder','conveyor'), theme('Load cell','loadCell'),
-    theme('Gravimetric dosing','dosing'), theme('Calibration','calibration'), theme('Closed-loop control','control')
-  ]],
-  ['Brand', [originalLight]]
+// Preserve the review numbers in the gallery, controls and saved ?logo= links.
+const collection = [
+  {number: 1, name: 'CAD drawing', scene: 'cad'},
+  {number: 5, ...cutting},
+  {number: 10, ...currentFlow},
+  {number: 12, name: 'Three-phase power', scene: 'threePhase'},
+  {number: 14, ...routing},
+  {number: 25, ...originalLight}
 ];
-const themes = groups.flatMap(([,items]) => items);
+const number = i => String(collection[i].number).padStart(2,'0');
 
 // All of the process animation is drawn in the same grid as the two letters.
 // Use unique paint IDs so an enlarged preview can run alongside the header.
@@ -175,8 +50,8 @@ function sheetMetal(id) {
     <pattern id="${id}-grain" patternUnits="userSpaceOnUse" width="6" height="2">
       <path d="M0 1H6" stroke="#253645" stroke-opacity=".18" stroke-width=".55"/>
     </pattern>
-    <rect x="-5" y="-3" width="110" height="118" rx="3" fill="url(#${id}-metal)" stroke="#98a4b2"/>
-    <rect x="-5" y="-3" width="110" height="118" rx="3" fill="url(#${id}-grain)"/>
+    <rect x="-5" y="-3" width="110" height="118" rx="0" fill="url(#${id}-metal)" stroke="#98a4b2"/>
+    <rect x="-5" y="-3" width="110" height="118" rx="0" fill="url(#${id}-grain)"/>
     ${[[2,4],[98,4],[2,108],[98,108]].map(([x,y]) =>
       `<circle cx="${x}" cy="${y}" r="2.8" fill="#37404a" stroke="#f4f5f7"/>`).join('')}
   </g>`;
@@ -191,7 +66,7 @@ function cutter(id, d) {
     </radialGradient>
     <circle r="15" fill="url(#${id}-arc)"/>
     <g stroke-linecap="round" stroke-width="1.5">
-      <path class="sw-sparks" stroke="#ff8614" d="M-3 -3L-15 -16M-4 1L-19 3M-3 4L-10 18M2 4L7 14"/>
+      <path class="sw-sparks" stroke="#ff8614" d="M-3 -3L-17 -12M-4 1L-21 3M-3 4L-14 13M-4 4L-9 15"/>
       <path class="sw-sparks" stroke="#fff5c0" d="M-4 -2L-20 -9M-4 3L-16 13M1 -4L3 -19"/>
     </g>
     <circle r="5.6" stroke="#643b21" stroke-width="2" fill="#ff9c16"/>
@@ -207,11 +82,11 @@ function board() {
     ['M6 105H14L29 90',6,105], ['M94 105H87L72 90',94,105]
   ];
   return `<g class="sw-process sw-board">
-    <rect x="-5" y="-3" width="110" height="118" rx="6" fill="#073e3c" stroke="#24877d" stroke-width="2"/>
+    <rect x="-5" y="-3" width="110" height="118" rx="0" fill="#073e3c" stroke="#24877d" stroke-width="2"/>
     <path stroke="#318579" stroke-width="1.5" d="M1 34V11M1 44V60L6 65M58 3V12L65 19M99 28L83 44H73M43 107V101L53 91M1 77H17L27 67M94 99H90L83 92"/>
-    ${routes.map(([d,x,y]) =>
-      `<path class="sw-route" pathLength="100" d="${d}" stroke="#ffc260" stroke-width="2.4"/>
-       <circle cx="${x}" cy="${y}" r="3.2" stroke="#ffce7e" stroke-width="2" fill="#123836"/>`).join('')}
+    ${routes.map(([d,x,y],i) =>
+      `<path class="sw-route" style="--trace:${i*.18}s" pathLength="100" d="${d}" stroke="#ffc260" stroke-width="2.4"/>
+       <circle class="sw-pad" style="--trace:${i*.18}s" cx="${x}" cy="${y}" r="3.2" stroke="#ffce7e" stroke-width="2" fill="#123836"/>`).join('')}
   </g>`;
 }
 
@@ -225,8 +100,7 @@ function conductor(motion, letter, d, width) {
   </g>`;
 }
 
-// Centre lines guide only the glint. Both silhouettes come from the official
-// SVG masks built in tools/weighing.py, including all of its original overlaps.
+// The shared masks define the interwoven S and W. These paths guide the highlight.
 function originalFlow() {
   const light = (letter, d) => `<g mask="url(#sw-official-${letter})">
     <rect x="96" y="70" width="592" height="680" fill="var(--ink-${letter})"/>
@@ -251,7 +125,7 @@ function wovenMark(design, id) {
   const line = (letter, d) => `<path class="weave-${letter}" pathLength="100" d="${d}"/>`;
   const stroke = (letter, d, width) =>
     `<g mask="url(#${id}-cut-${letter})" stroke="var(--ink-${letter})" stroke-width="${width}">
-      ${motion === 'rail' && letter === 's' ? `<path d="${d}" stroke="#202735" opacity=".22"/>` : ''}
+      ${motion === 'rail' && letter === 's' ? `<path d="${d}" stroke="#202735" opacity=".32"/><path class="sw-cooling" pathLength="100" d="${d}" stroke="#ff8c36" stroke-width="10"/>` : ''}
       ${line(letter, d)}
       ${conductor(motion, letter, d, width)}
     </g>`;
@@ -294,9 +168,6 @@ const icons = {
 function icon(name) {
   return `<svg viewBox="0 0 24 24" class="sw-review-icon" aria-hidden="true"><path d="${icons[name]}"/></svg>`;
 }
-let collection = themes;
-const number = i => (collection === designs ? 'F' : '') + String(i + 1).padStart(2,'0');
-const render = (design, id) => collection === themes ? wovenMark(design, id) : mark(design, id);
 const player = document.createElement('div');
 player.className = 'sw-review';
 player.setAttribute('role', 'group');
@@ -314,75 +185,57 @@ sheet.className = 'sw-sheet';
 sheet.setAttribute('aria-labelledby', 'sw-sheet-title');
 sheet.innerHTML = `
   <div class="sw-sheet-heading">
-    <h2 id="sw-sheet-title">S/W monograms</h2>
-    <button class="sw-original"><img alt="" src="${original.getAttribute('src')}">Original</button>
+    <h2 id="sw-sheet-title">S/W animations</h2>
     <button class="sw-dismiss" aria-label="Close logo gallery" autofocus>${icon('close')}</button>
   </div>
-  <div class="sw-disciplines" role="group" aria-label="Filter logo animations"></div>
   <div class="sw-choices"></div>
   <div class="sw-sheet-footer">
-    <button class="sw-switch-round"></button>
-    <button class="sw-roll">${icon('play')} Play all</button>
+    <button class="sw-detail">Enlarge 12</button>
+    <button class="sw-freeze" aria-pressed="false">Pause motion</button>
+    <button class="sw-roll">${icon('play')} Play all six</button>
   </div>`;
 document.body.append(sheet);
 const grid = sheet.querySelector('.sw-choices');
-const switchRound = sheet.querySelector('.sw-switch-round');
-const filters = sheet.querySelector('.sw-disciplines');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
+let frozen = false;
 function syncStudy(svg) {
   if (reduced.matches) {
     svg.pauseAnimations();
     svg.setCurrentTime(3.2);
   } else {
     svg.setCurrentTime(0);
-    svg.unpauseAnimations();
+    if (frozen) svg.pauseAnimations(); else svg.unpauseAnimations();
   }
 }
 
-function refreshGallery(filter = -1) {
-  const focused = collection === themes;
-  sheet.classList.toggle('sw-themes', focused);
-  sheet.classList.toggle('sw-filtered', filter !== -1);
-  sheet.querySelector('h2').textContent = focused ? 'S/W animations' : 'First round';
-  switchRound.textContent = focused ? 'First round (15)' : 'Back to animations';
-  filters.hidden = !focused;
-  filters.innerHTML = focused ? ['All 25', ...groups.map(([name]) => name)].map((name,i) =>
-    `<button aria-pressed="${filter === i-1}">${name}</button>`).join('') : '';
-  filters.querySelectorAll('button').forEach((button,i) => {
-    button.onclick = () => {
-      refreshGallery(i-1);
-      filters.children[i].focus({preventScroll:true});
-    };
-  });
-  grid.innerHTML = collection.map((d,i) => {
-    if (filter >= 0 && !groups[filter][1].includes(d)) return '';
-    return `<button data-logo="${i}" aria-pressed="${currentSet === collection && i === current}">
-      <span>${number(i)}${d.motion ? icon('play') : ''}</span>
-      ${render(d, 'choice-'+i)}
-      <strong>${d.name}</strong>
-    </button>`;
-  }).join('');
-  grid.querySelectorAll('button').forEach(button => {
-    button.onclick = () => select(Number(button.dataset.logo));
+function refreshGallery() {
+  grid.innerHTML = collection.map((design,i) => `
+    <button data-logo="${design.number}" aria-pressed="${i === current}">
+      <span>${number(i)}</span>
+      ${wovenMark(design, 'choice-'+design.number)}
+      <strong>${design.name}</strong>
+    </button>`).join('');
+  grid.querySelectorAll('button').forEach((button,i) => {
+    button.onclick = () => select(i);
   });
   grid.querySelectorAll('.sw-study').forEach(syncStudy);
   grid.scrollTop = 0;
+  detail(false);
 }
 
-const reference = sheet.querySelector('.sw-original');
-// A review link can hold one study while the viewer compares colour modes.
-const study = Number(new URLSearchParams(location.search).get('logo'));
-const pinned = Number.isInteger(study) && study >= 1 && study <= themes.length;
-let current = pinned ? study - 1 : 0;
-let currentSet = themes;
-let rolling = !pinned && !reduced.matches;
+const params = new URLSearchParams(location.search);
+const requested = Number(params.get('logo'));
+const study = collection.some(item=>item.number===requested) ? requested : Number(document.documentElement.dataset.logoDefault);
+const pinnedIndex = collection.findIndex(design => design.number === study);
+let current = Math.max(0, pinnedIndex);
+let rolling = false;
 let timer;
 
 function schedule() {
   clearTimeout(timer);
   if (rolling && !sheet.open && !document.hidden) {
-    timer = setTimeout(() => show((current + 1) % collection.length), collection === themes ? 6000 : 4800);
+    timer = setTimeout(() => show((current + 1) % collection.length), 6000);
   }
 }
 function playback(on) {
@@ -400,14 +253,9 @@ let displayed = original;
 function transitionTo(design) {
   const previous = displayed;
   const firstRender = revision === 0;
-  if (design) {
-    slot.insertAdjacentHTML('beforeend', render(design, 'header-'+(++revision)));
-    displayed = slot.lastElementChild;
-    if (displayed.matches('.sw-study')) syncStudy(displayed);
-  } else {
-    displayed = original;
-    original.hidden = false;
-  }
+  slot.insertAdjacentHTML('beforeend', wovenMark(design, 'header-'+(++revision)));
+  displayed = slot.lastElementChild;
+  if (displayed.matches('.sw-study')) syncStudy(displayed);
 
   const discard = () => {
     if (previous === displayed) return;
@@ -436,15 +284,13 @@ function transitionTo(design) {
 
 function show(index) {
   current = index;
-  currentSet = collection;
   const design = collection[index];
   transitionTo(design);
-  const label = design ? number(index) + ' · ' + design.name : 'Original';
+  const label = number(index) + ' · ' + design.name;
   slot.title = label;
-  browse.querySelector('span').textContent = design ? number(index) : 'SW';
-  browse.title = label + ' — View all logos';
+  browse.querySelector('span').textContent = number(index);
+  browse.title = label + ' · View all logos';
   browse.setAttribute('aria-label', browse.title);
-  reference.setAttribute('aria-pressed', String(!design));
 
   schedule();
 }
@@ -456,18 +302,15 @@ function select(index) {
 prev.onclick = () => select(current <= 0 ? collection.length - 1 : current - 1);
 next.onclick = () => select((current + 1) % collection.length);
 run.onclick = () => {
-  if (current < 0) show(0);
   playback(!rolling);
 };
 browse.onclick = () => {
-  refreshGallery();
   sheet.showModal();
+  refreshGallery();
   schedule();
 };
 sheet.querySelector('.sw-dismiss').onclick = () => sheet.close();
 sheet.addEventListener('close', () => {
-  // Exploring another round without choosing a mark leaves the header unchanged.
-  collection = currentSet;
   // Stop the gallery's SVG timelines while the header is on its own.
   grid.replaceChildren();
   schedule();
@@ -479,13 +322,6 @@ sheet.addEventListener('click', event => {
     if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) sheet.close();
   }
 });
-switchRound.onclick = () => {
-  collection = collection === themes ? designs : themes;
-  refreshGallery();
-  sheet.scrollTop = 0;
-  sheet.querySelector('.sw-dismiss').focus();
-};
-reference.onclick = () => select(-1);
 sheet.querySelector('.sw-roll').onclick = () => {
   sheet.close();
   show(0);
@@ -498,3 +334,26 @@ reduced.addEventListener('change', () => {
 });
 show(current);
 playback(rolling);
+
+const zoomButton = sheet.querySelector('.sw-detail');
+function detail(on) {
+  grid.classList.toggle('sw-zoom',on);
+  zoomButton.textContent = on ? 'Show all six' : 'Enlarge 12';
+  sheet.querySelector('h2').textContent = on ? '12 · Three-phase power' : 'S/W animations';
+  if(on) grid.scrollTop=0;
+}
+zoomButton.onclick = () => detail(!grid.classList.contains('sw-zoom'));
+const pause = sheet.querySelector('.sw-freeze');
+pause.onclick = () => {
+  frozen = !frozen;
+  document.documentElement.classList.toggle('sw-paused',frozen);
+  pause.setAttribute('aria-pressed',String(frozen));
+  pause.textContent = frozen ? 'Resume motion' : 'Pause motion';
+  document.querySelectorAll('.sw-study').forEach(svg=>{
+    if (frozen) svg.pauseAnimations(); else if (!reduced.matches) svg.unpauseAnimations();
+  });
+};
+if (params.has('logos')) {
+  browse.click();
+  if (params.get('logos') === '12') detail(true);
+}

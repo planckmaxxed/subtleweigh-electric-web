@@ -64,7 +64,7 @@ document.addEventListener('pointerdown',e=>{
 const choices=builds.map((b,i)=>{
   const btn=document.createElement('button')
   btn.className='item'
-  btn.style.setProperty('--ink',b.color)
+  btn.style.setProperty('--class-source',b.color)
   btn.innerHTML=`<span><small>CLASS ${number(i)}</small><b>${b.name}</b></span>`
   btn.onclick=()=>select(i)
   list.append(btn)
@@ -73,7 +73,7 @@ const choices=builds.map((b,i)=>{
 function select(i){
   chosen=(i+builds.length)%builds.length
   const b=builds[chosen]
-  document.documentElement.style.setProperty('--accent',b.color)
+  document.documentElement.style.setProperty('--accent-source',b.color)
   for(const [index,btn] of choices.entries())btn.setAttribute('aria-pressed',index===chosen)
   $('#classIndex').textContent=number(chosen)
   const title=profile.querySelector('h1')
@@ -170,8 +170,8 @@ glyphs.forEach((button,i)=>{
 })
 function compare(){
   showCompanion(false)
-  $('#table').innerHTML=`<table><thead><tr><th>Skill</th>${builds.map((b,i)=>`<th style="--ink:${b.color}" class="${chosen===i?'current':''}" scope="col"><button data-choice="${i}">${b.name}</button></th>`).join('')}</tr></thead>
-    <tbody>${skills.map((s,k)=>`<tr><th scope="row">${s}</th>${builds.map((b,i)=>`<td style="--ink:${b.color}" class="${chosen===i?'current':''}">${diamonds(b.stats[k])}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+  $('#table').innerHTML=`<table><thead><tr><th>Skill</th>${builds.map((b,i)=>`<th style="--class-source:${b.color}" class="${chosen===i?'current':''}" scope="col"><button data-choice="${i}">${b.name}</button></th>`).join('')}</tr></thead>
+    <tbody>${skills.map((s,k)=>`<tr><th scope="row">${s}</th>${builds.map((b,i)=>`<td style="--class-source:${b.color}" class="${chosen===i?'current':''}">${diamonds(b.stats[k])}</td>`).join('')}</tr>`).join('')}</tbody></table>`
   $('#key').innerHTML=[1,2,3,0].map(n=>`<span class="legend">${diamonds(n)} ${levels[n]}</span>`).join('')
   modal.showModal()
   const col=$('th.current')

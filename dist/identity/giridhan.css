@@ -1,0 +1,74 @@
+/* Keep the project context in the reading order below the heading. */
+main .section-head,
+html body main #connected-record.rf-ready .section-head {
+  grid-template-columns: 1fr;
+}
+#connected-record.rf-ready .eyebrow { display: block; margin: 0 0 .5em; }
+.mom-challenge-copy {
+  display: grid;
+  gap: 1em 4vw;
+}
+.mom-challenge-copy p {
+  margin: 0;
+  color: var(--sw-muted);
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.5;
+}
+@media (min-width: 761px) {
+  .mom-challenge-copy { grid-template-columns: 1fr 1fr; }
+}
+
+html body main #connected-record.rf-ready {
+  --rf-bg: var(--sw-bg);
+  --rf-text: var(--sw-ink);
+  --rf-soft: var(--sw-muted);
+  --rf-accent: var(--sw-accent);
+  --rf-ink: var(--sw-ink);
+  --rf-rim: var(--sw-muted);
+  --rf-side: var(--sw-bg);
+  --rf-face: var(--sw-surface);
+  --rf-top: color-mix(in srgb, var(--sw-ink) 14%, var(--sw-surface));
+  --rf-wash: color-mix(in srgb, var(--sw-accent) 12%, var(--sw-surface));
+  --rf-lit: var(--sw-blue);
+  --rf-dim: var(--sw-muted);
+  --rf-rule: var(--sw-line);
+}
+
+html body main :is(#challenge, #responsibility, #connected-record, #operating-record, #outcome, #enquiry, .mom-hero) .eyebrow,
+html body main #outcome .text-link,
+html.page-snap body main .mom-hero :is(dt, figcaption) {
+  color: var(--sw-accent) !important;
+}
+html.page-snap body main .mom-hero .lead,
+html body main #outcome :is(.mom-source, .mom-outcomes p),
+html body main #operating-record .mom-screen-copy p,
+html body main #responsibility .mom-roles p {
+  color: var(--sw-muted) !important;
+}
+html body main :is(#responsibility, #operating-record, #outcome) h3,
+html.page-snap body main .mom-hero .mom-project-facts dd {
+  color: var(--sw-ink) !important;
+}
+html.page-snap body main .mom-hero .mom-project-facts,
+html body main #responsibility .mom-roles article,
+html body main #outcome .mom-outcomes article,
+html body main .g-pair #enquiry,
+html body main #operating-record .mom-tabs button {
+  background: var(--sw-surface) !important;
+  border: 1px solid var(--sw-line) !important;
+  color: var(--sw-ink) !important;
+  opacity: 1;
+}
+html.page-snap body main .mom-hero .mom-project-facts > div + div {
+  border-color: var(--sw-line) !important;
+}
+html body main #operating-record .mom-tabs button:is([aria-selected=true], :hover),
+html.page-snap body main .mom-hero .text-link {
+  color: var(--sw-accent) !important;
+  background: color-mix(in srgb, var(--sw-accent) 8%, var(--sw-bg)) !important;
+  border: 1px solid currentColor !important;
+}
+html.page-snap body main :is(.mom-hero, #operating-record .mom-screen) figure img {
+  border-color: var(--sw-line) !important;
+  box-shadow: none !important;
+}

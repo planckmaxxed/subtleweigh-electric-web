@@ -1,0 +1,218 @@
+/* The equipment artwork, data colours and operating screenshots retain their own palettes. */
+:root,[data-theme="dark"] {
+  --sw-bg:#080b14; --sw-surface:#101729; --sw-ink:#fbfcff; --sw-muted:#c4cee4;
+  --sw-signal:#ff426f; --sw-accent:#ff6788; --sw-blue:#9bc1ff; --sw-edge:#849cc0;
+  --sw-glow:#638bff38; --sw-line:#849cc052; --sw-on:#080b14;
+}
+:root.light,[data-theme="light"] {
+  --sw-bg:#faf9f8; --sw-surface:#f3eff0; --sw-ink:#211e20; --sw-muted:#544f52;
+  --sw-signal:#891b39; --sw-accent:#891b39; --sw-blue:#891b39; --sw-edge:#796e72;
+  --sw-glow:#891b391a; --sw-line:#796e7260; --sw-on:#fff;
+}
+:root.contrast,[data-theme="contrast"] {
+  --sw-bg:#000; --sw-surface:#0a0a0a; --sw-ink:white; --sw-muted:white;
+  --sw-signal:#ff0; --sw-accent:#ff0; --sw-blue:#00ffff; --sw-edge:#fff;
+  --sw-glow:transparent; --sw-line:white; --sw-on:#000;
+}
+html:root[data-page] {
+  --site-bg:var(--sw-bg); --site-surface:var(--sw-surface); --site-muted:var(--sw-muted);
+  --site-line:var(--sw-line); --site-violet:var(--sw-blue); --violet:var(--sw-blue);
+  --sw-nav-ground:var(--sw-surface); --sw-nav-line:var(--sw-line); --sw-nav-lav:var(--sw-blue);
+  --theme-control-focus:var(--sw-signal);
+}
+html[data-page] body, html[data-page] {
+  color:var(--sw-ink)!important; background-color:var(--sw-bg)!important;
+}
+html[data-page] body :is(a,button,details,summary,dialog,select,input:not([type=radio]),textarea,fieldset,article,
+  .sw-panel,.sw-pane,.sw-card,.card,.photo-gallery,.product-select,.studio-tooltip,.tag,.badge,.filter,.pill,.actions,.sw-review),
+html[data-page] body .sw-tool::after {border-radius:0!important}
+html[data-page] body :focus-visible {outline:2px solid var(--sw-signal)!important; outline-offset:3px}
+html[data-page] .sw-header, html[data-page] .sw-panel, html[data-page] .sw-bar {
+  background:var(--sw-bg)!important; color:var(--sw-ink)!important; border-color:var(--sw-line)!important;
+}
+html[data-page] body :is(.global-brand,.sw-header .sw-category,.sw-tool,.sw-panel a,.sw-panel button,.sw-panel input,.sw-panel h2) {
+  color:var(--sw-ink)!important;
+}
+html[data-page] .sw-panel :is(.sw-pane,.sw-panel-top,.sw-view,input,.sw-search-field,.sw-preview),
+html[data-page] .sw-tool::after {background:var(--sw-surface)!important; border-color:var(--sw-line)!important}
+html[data-page] .sw-panel :is(p,small,span:not(.sw-chevron),.eyebrow) {color:var(--sw-muted)!important}
+html[data-page] body .sw-header :is(.sw-tool,.sw-category,.sw-panel a,.sw-panel button):is(:hover,[aria-expanded=true],[aria-current=page],[aria-selected=true]) {
+  color:var(--sw-blue)!important; border-color:var(--sw-blue)!important;
+}
+html[data-page] body :is(.sw-review,.sw-sheet) {
+  --surface:var(--sw-surface); --active:var(--sw-accent); --line:var(--sw-line);
+  --hover:color-mix(in srgb,var(--sw-accent) 8%,transparent); --muted:var(--sw-muted); color:var(--sw-ink);
+}
+html[data-page] .sw-review {margin-left:0}
+html[data-page] .sw-review button {height:36px}
+html[data-page] .sw-bar .sw-tools .site-theme-switch {
+  box-sizing:border-box; min-height:38px; min-width:38px; gap:8px; padding:0 10px;
+  background:var(--sw-bg); color:var(--sw-ink); border:1px solid var(--sw-edge);
+}
+html[data-page] .sw-bar .site-theme-switch:is(:hover,[aria-expanded=true]) {border-color:var(--sw-blue)}
+.sw-swatch {
+  display:inline-block; box-sizing:border-box; width:16px; height:16px; flex-shrink:0;
+  border:1px solid var(--sw-edge);
+  background:linear-gradient(135deg,var(--sw-ink) 0 34%,var(--sw-bg) 34% 66%,var(--sw-signal) 66%);
+}
+#sw-palette {
+  position:fixed; z-index:99999; width:224px; padding:4px; box-sizing:border-box;
+  border:1px solid var(--sw-edge); background:var(--sw-surface); color:var(--sw-ink);
+  max-height:calc(100dvh - 78px); overflow:auto; box-shadow:0 12px 32px #0004;
+}
+#sw-palette[hidden] {display:none}
+#sw-palette button {
+  color:inherit; display:flex; padding:0 12px; align-items:center; gap:12px; min-height:44px;
+  width:100%; cursor:pointer; border:none; background:none; font:600 14px/1.2 Manrope,sans-serif;
+}
+#sw-palette button[aria-checked=true]::after {content:'✓';margin-left:auto}
+html body #sw-palette button:is(:hover,:focus-visible) {background:color-mix(in srgb,currentColor 12%,transparent);outline-offset:-2px}
+html body #sw-palette button:focus-visible {outline-color:currentColor!important}
+html[data-page] body :is(.sw-contact,.button.primary,.button.outline,.au-primary,.j-primary,.ak-primary,
+  .wc-primary,.co-cta,.panel-enquire,.bb-action,.pm-play,.j-replay,.mom-hero-grid .text-link,.sw-sheet .sw-roll) {
+  display:inline-flex; align-items:center; justify-content:center; text-align:center;
+  box-sizing:border-box; min-height:38px; padding:6px 18px; line-height:24px; font-size:14px; font-weight:600;
+  border:1px solid var(--sw-signal)!important; color:var(--sw-accent)!important;
+  background:var(--sw-bg)!important; text-decoration:none!important; box-shadow:none!important;
+}
+html[data-page] body :is(.sw-contact,.button.primary,.button.outline,.au-primary,.j-primary,.ak-primary,
+  .wc-primary,.co-cta,.panel-enquire,.bb-action,.pm-play,.j-replay,.mom-hero-grid .text-link,.sw-sheet .sw-roll):is(:hover,:focus-visible) {
+  background:var(--sw-signal)!important; color:var(--sw-on)!important;
+}
+html[data-page] body .sw-header .sw-tools .sw-contact {min-height:38px;padding:6px 16px}
+html[data-page] body .button.primary :is(span,strong) {color:inherit!important}
+html[data-page] body main :is(.eyebrow,.kicker,.overline,.section-label,.text-link,.wc-link,.section-kicker) {color:var(--sw-blue)!important}
+html[data-page] body main :is(.text-link,.wc-link):hover {color:var(--sw-accent)!important;text-decoration:underline}
+html[data-page] body :is(.global-footer,.site-footer,footer.global-footer) {background:var(--sw-bg)!important; color:var(--sw-muted)!important}
+html[data-page] body :is(.global-footer,.site-footer) :is(a,h3,strong) {color:var(--sw-ink)!important}
+@media(max-width:1390px) {
+  html[data-page] .sw-review :is(.sw-prev,.sw-next) {display:none}
+  html[data-page] .sw-tools .site-theme-action {display:none}
+}
+@media(max-width:1190px) {
+  html[data-page] .sw-review .sw-run {display:none}
+  html[data-page] .sw-review .sw-browse {border-right:0}
+  html[data-page] .sw-bar {gap:12px;padding-inline:16px}
+  html[data-page] .sw-bar .sw-categories {gap:12px}
+  html[data-page] .sw-bar .sw-category {font-size:14px}
+  html[data-page] .sw-tools {gap:2px}
+}
+@media(max-width:1050px) {
+  html[data-page] body .sw-bar .sw-contact {display:none}
+}
+@media(max-width:540px) {
+  html[data-page] .sw-bar {gap:6px;padding-inline:9px}
+  html[data-page] .sw-tools {gap:0}
+  html[data-page] .sw-tools .sw-tool {width:36px}
+}
+@media(max-width:375px) {
+  html[data-page] .sw-header .sw-bar .global-brand {font-size:15px;gap:2px}
+  html[data-page] .sw-bar .global-brand small {letter-spacing:2px}
+  html[data-page] .sw-bar {padding-inline:4px;gap:4px}
+  html[data-page] .sw-tools .sw-tool {width:31px}
+  html[data-page] .sw-mark-slot {width:32px}
+}
+@media(pointer:coarse),(max-width:760px) {
+  html[data-page] body :is(.button.primary,.button.outline,.au-primary,.j-primary,.ak-primary,.wc-primary,
+    .co-cta,.panel-enquire,.bb-action,.pm-play,.j-replay,.sw-sheet button,.sw-review .sw-browse),
+  html[data-page] body .sw-bar .sw-tools .site-theme-switch {min-height:44px}
+}
+/* Reserve a single line for destinations on smaller laptops. */
+html[data-page] .sw-bar :is(.sw-category,.sw-contact) {white-space:nowrap!important}
+@media(min-width:1051px) and (max-width:1520px) {
+  html[data-page] .sw-header .sw-bar {gap:18px; padding-inline:20px}
+  html[data-page] .sw-header .sw-categories {gap:16px}
+  html[data-page] .sw-header .sw-review :is(.sw-prev,.sw-next) {display:none}
+}
+@media(min-width:1051px) and (max-width:1210px) {
+  html[data-page] .sw-header .sw-bar {gap:10px; padding-inline:12px}
+  html[data-page] .sw-header .sw-categories {gap:11px}
+  html[data-page] .sw-header .sw-category {font-size:13px}
+  html[data-page] .sw-header .sw-tools .sw-contact {padding-inline:10px;margin-left:4px;font-size:13px}
+  html[data-page] .sw-header .sw-tool {width:36px}
+  html[data-page] .sw-header .sw-review .sw-run {display:none}
+}
+html[data-page] body .route-nav.company-route {
+  background:var(--sw-surface)!important; border-color:var(--sw-line)!important;box-shadow:none!important
+}
+html[data-page] body .route-nav.company-route a {color:var(--sw-muted)!important}
+html[data-page] body .route-nav.company-route a:is([aria-current],:hover) {
+  color:var(--sw-blue)!important;box-shadow:none!important
+}
+html[data-page] body .route-nav.company-route .about-tab[aria-current] {
+  border-color:var(--sw-blue)!important;box-shadow:inset 0 -2px var(--sw-blue)!important
+}
+html[data-page] .route-nav .about-tab::after {background:none!important;box-shadow:none!important}
+html[data-page] body .route-nav.company-route .about-sections a:is([aria-current=location],:hover) {
+  background:var(--sw-bg)!important;box-shadow:inset 0 0 0 1px var(--sw-blue)!important
+}
+html[data-page] body .snap-dots button {background:var(--sw-bg); border:1px solid var(--sw-edge)}
+html[data-page] body .snap-dots button.on {background:var(--sw-signal);border-color:var(--sw-signal);box-shadow:none}
+html[data-page] body .snap-dots span {background:var(--sw-surface);color:var(--sw-ink);border-radius:0}
+html[data-page] body #main :is(h1,h2,h3) em, html[data-page] body #main .page-intro h1 em {
+  color:var(--sw-blue)!important;-webkit-text-fill-color:currentColor!important;background:none!important
+}
+html[data-page] body #main :is(.page-intro,.mom-hero,.plant-intro,.au-copy,.panel-intro,.studio-intro,.wrap) :is(h1,h2,h3) {color:var(--sw-ink)}
+html[data-page] body #main :is(.lead,.page-intro p:not(.eyebrow),.studio-intro p,.panel-intro p:not(.eyebrow),.j-lead,.au-body,.au-note,.note,.resource-meta,.panel-ratings-note) {
+  color:var(--sw-muted)!important
+}
+html[data-page] body #main :is(.eyebrow,.au-label,.j-label,.chapter-tag,.text-link,.au-link,.resource-action,.au-related a,.j-foot a,.site-story-link,.chapter-link,.panel-ratings-note a) {
+  color:var(--sw-blue)!important; border-color:var(--sw-line)!important
+}
+html[data-page] body #main :is(.mom-project-facts,.mom-image-button img,.w-lineup,.w-keyed,.band-enquiry,.j-enquiry,.enquiry-card-icon,.enquiry-aside,
+  .enquiry-form,.note,.ref-logo,.project-card,.industry-card img,.photo-gallery-frame,.intro-visual,.ws-inside,.selection-grid li,.selection-guide,
+  .model-code,.facts-table,.two-col>div,.spec-scroll,.three-col,.ws-close>section,.delivery-cta .wrap,.company-section .wrap,.shared-link),
+html[data-page] body .keys kbd {border-radius:0!important}
+html[data-page] body #main :is(.mom-hero,.page-intro,.contact-section,.power-hero,.x-close,.panel-story,.panel-chapter) {
+  background-color:var(--sw-bg)!important
+}
+html[data-page] body #main :is(.enquiry-card,.enquiry-card-icon,.band-enquiry,.j-enquiry,.delivery-cta .wrap,.mom-project-facts,#contact.company-section .wrap) {
+  color:var(--sw-ink)!important; background:var(--sw-surface)!important; border-color:var(--sw-line)!important; box-shadow:none!important
+}
+html[data-page] body #main :is(.enquiry-card,.band-enquiry,.j-enquiry,.delivery-cta,#contact.company-section) :is(p:not(.eyebrow),small,address) {color:var(--sw-muted)!important}
+html[data-page] body #main :is(.enquiry-card,.band-enquiry,.j-enquiry,.delivery-cta,#contact.company-section) :is(h2,h3,strong) {color:var(--sw-ink)!important}
+html[data-page] body #main :is(.enquiry-card,.band-enquiry,.j-enquiry,.delivery-cta,#contact.company-section) a:not(.button) {color:var(--sw-blue)!important}
+html[data-page] body #main :is(.mom-hero,.panel-intro,.j-enquiry,.enquiry-form,.delivery-cta,.band-enquiry,.company-section,.page-intro) :is(.button.primary,.mom-hero-grid .text-link) {
+  background:var(--sw-bg)!important;color:var(--sw-accent)!important;border:1px solid var(--sw-signal)!important;-webkit-text-fill-color:currentColor!important
+}
+html[data-page] body #main :is(.mom-hero,.panel-intro,.j-enquiry,.enquiry-form,.delivery-cta,.band-enquiry,.company-section,.page-intro) :is(.button.primary,.mom-hero-grid .text-link):is(:hover,:focus-visible) {
+  background:var(--sw-signal)!important;color:var(--sw-on)!important
+}
+html.contrast body #main :is(.mom-hero,.page-intro,.contact-section,.enquiry-aside,.panel-story,.x-close,.company-section,.power-hero,.intro-visual,.j-enquiry) {
+  background-image:none!important; box-shadow:none!important
+}
+html.contrast .sw-monogram:not(.sw-rail,.sw-circuit) {--ink-s:white;--ink-w:#ff0}
+html.contrast body #main :is(.enquiry-form,.enquiry-aside,.field input,.field select,.field textarea) {border-color:white!important}
+html.contrast body #main :is(.about-sections,.section-head,.wrap,.page-intro,.mom-hero,.au-copy,.panel-intro,.j-enquiry) :is(h2,h3,p:not([class]),label,small) {color:var(--sw-ink)}
+html[data-page] .sw-header .sw-category-link[aria-current=page]::after {
+  box-shadow:none; border-radius:0; height:2px; background:var(--sw-blue)
+}
+html[data-page] body #main .band-enquiry .wrap {min-width:0;max-width:100%}
+@media (min-width:761px) and (max-width:1080px) {
+  html[data-page] body #main .band-enquiry .wrap {flex-wrap:wrap;gap:16px}
+}
+html[data-page] body #main > :is(.content-section,.journey),
+html[data-page] body #main > .snap-screen {background-color:var(--sw-bg)!important; border-top:none}
+html[data-page] body #main > .content-section.surface {background:var(--sw-surface)!important}
+html[data-page] body #main :is(.model-code,.model-code span,.model-code b,.manufacturing-area span,.j-test-menu button[aria-pressed=true]) {color:var(--sw-blue)!important}
+html[data-page] body #main .j-test-menu button[aria-pressed=true] {border-color:var(--sw-blue)!important;background:var(--sw-surface)!important}
+html.contrast body #main :is(.about-sections,.section-head,.page-intro,.wrap,.au-copy,.plant-intro,.panel-intro,.mom-hero) :is(h1,h2,h3,p:not(.eyebrow,.j-label,.au-label,.chapter-tag),li,dt,dd) {color:white}
+html.contrast body #main :is(.lead,.note,.tag,.au-body,.j-lead,.resource-meta,.studio-intro p,.studio-nav p,.resource-warning) {color:white!important}
+
+/* Keep the secondary line readable wherever the wordmark appears. */
+html[data-page] .global-brand small {
+  font-size:clamp(8px,.4em,10.5px);
+  font-weight:500;
+  margin-top:5px;
+}
+
+/* The panel photos include their own rim lighting and floor reflections.
+   Blend only the outer studio margins into dark backgrounds. The opaque
+   stops sit beyond the visible cabinet, including doors and lifting eyes. */
+html[data-page]:not(.light) :is(.panels-page #main .panel-artwork, .home-page .power-story) > img {
+  clip-path:none;
+  mask-image:
+    linear-gradient(to right,transparent var(--studio-start,12%),#000 var(--studio-left,31%) var(--studio-right,96%),transparent),
+    linear-gradient(to bottom,transparent,#000 var(--studio-top,17%) var(--studio-bottom,78%),transparent var(--studio-end,100%));
+  mask-composite:intersect;
+}

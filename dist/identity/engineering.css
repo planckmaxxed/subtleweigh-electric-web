@@ -1,0 +1,18 @@
+/* Use the same active and resting colours for the hero and journey controls. */
+html body.delivery-page main {
+  --base:var(--sw-bg);
+  --fg:var(--sw-ink);
+  --soft:var(--sw-muted);
+  --accent:var(--sw-blue);
+  --active:var(--sw-accent);
+  --rule:var(--sw-line);
+  --ui:var(--sw-surface);
+  --wash:var(--sw-surface);
+  --button:var(--sw-signal);
+  --grid:color-mix(in srgb,var(--sw-glow) 38%,transparent);
+}
+html .delivery-page .journey-inner a.j-primary:hover {
+  color:var(--sw-bg);
+  background:var(--sw-blue);
+}
+html.contrast .journey-inner a.j-primary { color:var(--sw-bg) }

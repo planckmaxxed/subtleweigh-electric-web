@@ -1,0 +1,206 @@
+/* The cabinet shares the scene's palette, but is a native modal so
+   the canvas, its controls and the header can't take keyboard input. */
+#sw-hub {
+  --panel:color-mix(in srgb,var(--ink) 7%,var(--paper));
+  width:min(720px,94vw);
+  max-height:94dvh;
+  max-width:none;
+  margin:auto;
+  padding:0;
+  border:3px solid var(--edge);
+  background:var(--paper);
+  color:var(--ink);
+  box-shadow:0 7px 0 #120e2a,0 18px 90px #05031a80;
+  font:500 18px/1.2 var(--pixel);
+  overscroll-behavior:contain;
+}
+#sw-hub[open] {display:flex;flex-direction:column}
+#sw-hub::backdrop {background:#090525c9}
+:is(#sw-hub,.sw-program) :is(h2,h3,p) {margin:0}
+:is(#sw-hub,.sw-program) h2 {font:400 clamp(10px,2.9vw,18px)/1.6 var(--arcade)}
+:is(#sw-hub,.sw-program) h3 {font:700 22px/1.2 var(--pixel);margin:14px 0 8px}
+:is(#sw-hub,.sw-program) button {
+  background:var(--paper);
+  font:600 17px/1.1 var(--pixel);
+  color:var(--ink);
+  min-height:42px;
+  border:2px solid var(--edge);
+  padding:7px 12px;
+  box-shadow:0 3px 0 #16112f, inset 0 -3px #0b071216;
+  transition:background .14s,color .14s;
+}
+:is(#sw-hub,.sw-program) :is([aria-pressed=true],[type=submit]) {
+  background:var(--gold);
+  color:#181530;
+  border-color:#17142e;
+  box-shadow:0 3px #17132d,inset 0 3px #fff7b3,inset 0 -4px #d7872b;
+}
+:is(#sw-hub,.sw-program) button:hover {
+  background:var(--ink);
+  color:var(--paper);
+}
+:is(#sw-hub,.sw-program) button:hover :is(small,b,strong) {color:inherit}
+:is(#sw-hub,.sw-program) :focus-visible {outline:3px solid var(--focus);outline-offset:-5px}
+.sw-head,.sw-tabs,.sw-bottom,.sw-row,.sw-code {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sw-head,.sw-bottom {padding:10px 18px;flex-shrink:0}
+.sw-head {background:#16132d;color:#fff9e4;border-bottom:2px solid var(--edge)}
+:is(#sw-hub,.sw-program) .sw-head button {font-size:25px;width:42px;padding:0}
+.sw-tabs {padding:14px 18px 8px;flex-shrink:0}
+.sw-tabs button {flex:auto}
+.sw-scroll {overflow:auto;padding:10px 18px 18px;overscroll-behavior:contain}
+.sw-bottom {border-top:2px solid var(--edge);background:var(--panel)}
+.sw-games,.sw-log,.sw-scores,.sw-playlist {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+:is(#sw-hub,.sw-program) .sw-tile {
+  display:grid;
+  grid-template-columns:25% 1fr;
+  text-align:left;
+  align-items:center;
+  gap:14px;
+  min-height:120px;
+  background:var(--panel);
+  padding:12px;
+}
+:is(#sw-hub,.sw-program) .sw-tile:hover {background:var(--ink)}
+:is(#sw-hub,.sw-program) svg,.sw-find svg,.sw-ship svg {stroke:none;fill:unset;width:100%;height:auto;pointer-events:none}
+:is(#sw-hub,.sw-program) .sw-tile svg,:is(#sw-hub,.sw-program) .sw-centre svg {filter:drop-shadow(0 3px #0004)}
+:is(#sw-hub,.sw-program) strong {font:700 21px/1.1 var(--pixel)}
+:is(#sw-hub,.sw-program) small {font:500 15px/1.2 var(--pixel);display:block;margin-top:5px}
+:is(#sw-hub,.sw-program) b {display:block;font:400 10px/1.3 var(--arcade);color:var(--accent);margin-top:10px}
+:is(#sw-hub,.sw-program) .sw-log>* {text-align:left;display:block;padding:10px;background:var(--panel)}
+:is(#sw-hub,.sw-program) .sw-log button:hover {background:var(--ink)}
+:is(#sw-hub,.sw-program) [data-done=true] strong {color:var(--accent)}
+.sw-row,.sw-scores {margin-bottom:14px}
+.sw-scores>div {padding:9px;background:var(--panel)}
+.sw-coins {display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px}
+.sw-centre {padding:22px;display:grid;gap:14px;justify-items:center;text-align:center;overflow:auto}
+:is(#sw-hub,.sw-program) .sw-centre svg {width:76px}
+:is(#sw-hub,.sw-program) .sw-sequence,:is(#sw-hub,.sw-program) .sw-points {font:400 30px/1.2 var(--arcade);color:var(--accent)}
+:is(#sw-hub,.sw-program) .sw-sequence {font-family:monospace;letter-spacing:6px}
+#sw-name {font:700 22px/1.2 var(--pixel);text-align:center;color:var(--ink);width:80px;background:var(--panel);border:2px solid var(--edge);padding:7px}
+.sw-code {justify-content:center;flex-wrap:wrap}
+:is(#sw-hub,.sw-program) .sw-code button {min-width:46px}
+.sw-bars {display:flex;height:35px;align-items:flex-end;gap:4px}
+.sw-bars i {background:var(--accent);width:7px;height:12%}
+.sw-bars[data-on=true] i {animation:sw-bar .46s steps(6) infinite alternate}
+@keyframes sw-bar {100% {height:100%}}
+:is(#sw-hub,.sw-program) .sw-playlist {gap:8px}
+:is(#sw-hub,.sw-program) .sw-radio {padding:6px 0 16px;gap:8px}
+:is(#sw-hub,.sw-program) .sw-radio h3 {margin:0}
+#sw-toast {
+  position:fixed;left:50%;top:15%;z-index:10;
+  transform:translate(-50%,-15px);
+  font:600 19px/1.15 var(--pixel);text-align:center;
+  color:#17142e;background:var(--gold);padding:11px 18px;
+  border:2px solid #17142e;box-shadow:0 4px #17142e;
+  opacity:0;pointer-events:none;transition:transform .2s,opacity .2s;
+}
+#sw-toast.show {opacity:1;transform:translate(-50%,0)}
+.sw-champion #sw-hub,.sw-champion #story[data-at],.sw-champion .tools {outline:3px solid #e79715;outline-offset:3px}
+.sw-champion :is(#sw-hub,.sw-program) .sw-head {background:var(--gold);color:#17142e}
+#sw-secrets {position:absolute;inset:0;pointer-events:none;z-index:2}
+#sw-secrets button {position:absolute;pointer-events:auto;touch-action:manipulation}
+#sw-secrets .sw-find {
+  width:clamp(38px,4vw,63px);
+  aspect-ratio:1;
+  translate:-50% -50%;
+  filter:drop-shadow(1px 3px 0 #19132e70);
+}
+#sw-secrets .sw-find:hover {transform:scale(1.18)}
+#sw-secrets .sw-find:focus-visible {outline-color:#fff;box-shadow:0 0 0 8px #211e3c}
+#sw-secrets .sw-ufo {top:max(13%,100px);left:50%;filter:drop-shadow(0 0 14px #ffeeb573)}
+#sw-secrets .sw-ghost {top:52%;left:50%;animation:sw-float 1.3s steps(5) alternate infinite}
+#sw-secrets .sw-engineer:after {content:"z Z";position:absolute;top:-25%;right:-20%;font:600 16px var(--pixel);color:white;text-shadow:1px 2px #17142e}
+#sw-secrets .sw-engineer.found:after {content:'!';color:var(--gold);font-size:26px}
+#sw-secrets .sw-engineer.found {animation:sw-float .17s steps(3) 4 alternate}
+#sw-secrets .sw-chai.found:after {position:absolute;content:"♨";color:#fff;left:34%;top:-36%;font-size:23px;animation:sw-float .6s steps(3) 4 alternate}
+#sw-secrets .sw-gold {width:44px}
+.sw-coin {
+  display:block;width:28px;height:30px;
+  border:2px solid #642900;
+  background:#ffcb28;
+  box-shadow:inset 2px 2px #fff39b,inset -2px -3px #d27508,0 2px #6b370e;
+  animation:sw-float 1.6s steps(6) infinite alternate;
+}
+.sw-coin:before {
+  display:block;content:'';margin:3px auto;width:17px;height:19px;
+  mask:url(../assets/logo-mark.svg) center/contain no-repeat;
+  background:#6a2908;
+}
+.sw-ship {position:absolute;top:20%;width:100px;animation:sw-fly 4.8s linear forwards}
+@keyframes sw-fly {0% {left:-110px} 45% {left:38%;top:28%} 68% {left:53%;top:15%} 100% {left:102%}}
+@keyframes sw-float {to {transform:translateY(-7px)}}
+@media(max-width:580px) {
+  :is(#sw-hub,.sw-program) button {padding:6px;font-size:15px}
+  .sw-head,.sw-bottom,.sw-tabs,.sw-scroll {padding:8px 10px}
+  .sw-games,.sw-log {grid-template-columns:1fr;gap:9px}
+  :is(#sw-hub,.sw-program) .sw-tile {min-height:90px;grid-template-columns:54px 1fr;padding:10px}
+  :is(#sw-hub,.sw-program) strong {font-size:18px}
+  .sw-bottom,.sw-scores {font-size:15px}
+  .sw-centre {padding:15px 8px}
+  #sw-toast {width:max-content;max-width:85%;font-size:16px}
+  .sw-coin {width:22px;height:24px}
+  .sw-coin:before {width:13px;height:15px;margin:2px auto}
+  #sw-secrets .sw-ufo {left:86%;top:32%}
+}
+@media(max-height:540px) and (orientation:landscape) {
+  .sw-head,.sw-bottom,.sw-tabs {padding:4px 10px}
+  :is(#sw-hub,.sw-program) button {min-height:34px;padding:5px 9px}
+  :is(#sw-hub,.sw-program) .sw-centre svg {display:none}
+  .sw-centre {padding:9px;gap:7px}
+  #sw-secrets .sw-ufo {left:44%;top:22%}
+}
+@media(prefers-reduced-motion:reduce) {
+  #sw-secrets *,:is(#sw-hub,.sw-program) *,#sw-toast {transition:none!important;animation:none!important}
+  .sw-ship {left:50%}
+}
+@media(max-aspect-ratio:1/1) and (max-height:740px) {
+  #sw-secrets .sw-ufo {left:84%;top:calc(100% - 99px)}
+}
+@media(max-width:740px) and (orientation:landscape) {
+  #sw-secrets .sw-ufo {left:17%;top:69%}
+}
+/* Star field visible only beyond the 3D diorama. */
+html[data-theme=dark] main {
+  background:
+    radial-gradient(circle at 22px 33px,#dddcff90 1px,transparent 1.4px) 0 0 / 217px 211px,
+    radial-gradient(circle at 50px 18px,#bfb3ff52 .8px,transparent 1.2px) 0 0 / 93px 153px,
+    radial-gradient(circle at 35px 84px,#cce6ff6b 1px,transparent 1.4px) 0 0 / 281px 125px,
+    linear-gradient(#0c1028,#1b2042 66%,#161a34);
+}
+#sw-secrets:has(.sw-ship) {z-index:4}
+#sw-secrets .sw-ship {pointer-events:none}
+@media (max-aspect-ratio:1/1) {
+  #sw-toast {top:74%}
+}
+#loading.sw-offline {
+  background:var(--scene);
+  color:var(--ink);
+  font:600 clamp(16px,2vw,22px)/1.5 var(--pixel);
+  padding:6vw;
+  align-content:center;
+  gap:20px;
+}
+.sw-program {font:500 17px/1.2 var(--pixel);padding-bottom:6px}
+.sw-program .sw-tabs {padding:0 0 14px;flex-wrap:wrap}
+.sw-program .sw-row {flex-wrap:wrap}
+.sw-program .sw-bonus {margin-top:14px;width:100%}
+.sw-program button:disabled {opacity:.7}
+.sw-program .sw-bars {height:24px}
+.sw-program .sw-radio svg {max-width:56px}
+.sw-program .sw-playlist button {padding:6px}
+@container (max-width:540px) {
+  .sw-program :is(.sw-games,.sw-log,.sw-scores) {grid-template-columns:1fr}
+  .sw-program .sw-playlist {grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+  .sw-program .sw-tabs {gap:5px}
+  #sw-os .sw-program button {padding:6px;font-size:15px}
+  #sw-os .sw-program .sw-tile {min-height:86px;grid-template-columns:48px 1fr;gap:10px}
+  #sw-os .sw-program .sw-tile strong {font-size:18px}
+}
+.sw-effect {position:absolute;z-index:20001;pointer-events:none;left:50%;top:28%;width:76px;translate:-50% 0;filter:drop-shadow(0 4px 1px #15133866);animation:sw-float 3.5s steps(30) forwards}
+#sw-os .sw-effect svg {width:100%;height:auto;fill:none;stroke:none}
+.sw-effect.cat {top:auto;bottom:42px;animation-name:sw-prowl}
+@keyframes sw-float {0% {opacity:0;transform:translateY(44px)} 20%,80% {opacity:1} 100% {opacity:0;transform:translateY(-60px)}}
+@keyframes sw-prowl {0% {left:0} 100% {left:100%}}
+#sw-os .sw-saver {position:absolute;inset:0;width:100%;height:100%;border:0;z-index:20000;background:#070724;color:#ffdb63;box-shadow:none;cursor:pointer}
+#sw-os .sw-saver img {position:absolute;top:0;left:0;width:clamp(55px,13%,116px);aspect-ratio:1;object-fit:contain;filter:brightness(1.6) drop-shadow(0 0 9px #36dfff88)}
+#sw-os .sw-saver span {font:400 clamp(12px,2vw,20px)/1.5 var(--arcade);display:block;text-align:center}

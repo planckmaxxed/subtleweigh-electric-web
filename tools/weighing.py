@@ -181,25 +181,13 @@ def build_details(page):
 
 def enhance(page):
     text = page.read_text().replace('<body class="site-page">','<body class="site-page weighing-page">')
-    preview = """<script>
- const previewTheme = new URLSearchParams(location.search).get('preview');
- if (previewTheme === 'light' || previewTheme === 'dark') {
-   document.documentElement.classList.toggle('light', previewTheme === 'light');
-   window.addEventListener('site-theme-change', () => {
-     const url = new URL(location.href);
-     url.searchParams.delete('preview');
-     history.replaceState(history.state, '', url);
-   }, { once: true });
- }
- </script>"""
     def version(path):
         return path+'?v='+sha256((ROOT/path).read_bytes()).hexdigest()[:12]
     assets = f'<link rel="stylesheet" href="{version("weighing/catalogue.css")}">'
     if page.name == 'weighing.html':
         assets += f'<script defer src="{version("weighing.js")}"></script>'
         assets += f'<link rel="stylesheet" href="page-sections.css"><script type="module" src="page-sections.js"></script>'
-        assets += f'<link rel="stylesheet" href="{version("weighing/monograms.css")}"><script type="module" src="{version("weighing/monograms.js")}"></script>'
     else:
         assets += f'<script type="module" src="{version("weighing/tables.js")}"></script>'
     assets += f'<link rel="stylesheet" href="{version("weighing/study.css")}">'
-    page.write_text(text.replace('</head>',preview+assets+'</head>'))
+    page.write_text(text.replace('</head>',assets+'</head>'))

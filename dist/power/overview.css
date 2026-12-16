@@ -66,7 +66,6 @@ html body.power-page #overview h2 {
   line-height: 1.25;
 }
 .power-page main .pw-copy,
-.power-page main :is(.pw-heading, .section-head) > p,
 .pw-pair p,
 .power-page main .pw-reading {
   font-size: clamp(16px, 1.23vw, 20px);
@@ -161,10 +160,6 @@ html body.power-page #overview .section-head,
   align-items: end;
   gap: 5%;
   margin: 0;
-}
-.power-page main :is(.pw-heading, .section-head) > p {
-  width: 35%;
-  max-width: 39ch;
 }
 html body.power-page main > #systems {
   background: var(--tint);
@@ -353,11 +348,6 @@ html body.power-page main > section > .pw-end {
   .power-page .pw-heading,
   html body.power-page #overview .section-head {
     display: block;
-  }
-  .power-page main :is(.pw-heading, .section-head) > p {
-    margin-top: 12px;
-    width: auto;
-    max-width: 56ch;
   }
 }
 @media (max-width: 760px) {

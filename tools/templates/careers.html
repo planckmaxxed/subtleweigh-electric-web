@@ -12,7 +12,6 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
   <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-6 6 6-6 6 6M3 15v6h18v-6"/></symbol>
   <symbol id="compare" viewBox="0 0 24 24"><path d="m16 3 5 5-5 5M3 8h18m-13 3-5 5 5 5m-5-5h18"/></symbol>
   <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
@@ -82,7 +81,7 @@
  <div class="careerActions" role="group" aria-label="Careers controls">
   <button id="render" role="switch" aria-label="ASCII mode" aria-checked="false" title="Switch the entire page to ASCII">ASCII<span aria-hidden="true"></span></button>
  <button id="show" aria-label="Compare classes" aria-haspopup="dialog"><svg><use href="#compare"/></svg>Compare<span> classes</span></button>
- <button class="primary" id="apply" aria-haspopup="dialog">Apply now <svg aria-hidden="true"><use href="#next"/></svg></button>
+ <button class="primary" id="apply" aria-haspopup="dialog">Apply now</button>
  </div>
 </div></footer>
 <dialog id="comparison" aria-labelledby="compareTitle">
@@ -156,13 +155,13 @@
     </label>
     <div class="actions">
      <small>Review first, then send by email.</small>
-     <button class="primary">Review application <svg aria-hidden="true"><use href="#next"/></svg></button>
+     <button class="primary">Review application</button>
     </div>
    </form>
    <div id="review" hidden>
     <dl></dl>
     <p class="hint">Send your application to <strong id="recipient">info@subtleweighelectric.com</strong>.<span id="attachNote"> Attach your selected files in your email app before sending.</span></p>
-    <div class="actions"><button id="edit">Edit application</button><button id="copyDraft">Copy details</button><a id="draft" class="primary">Open email draft <svg aria-hidden="true"><use href="#next"/></svg></a></div>
+    <div class="actions"><button id="edit">Edit application</button><button id="copyDraft">Copy details</button><a id="draft" class="primary">Open email draft</a></div>
     <small id="copyResult" role="status"></small>
    </div>
   </div>

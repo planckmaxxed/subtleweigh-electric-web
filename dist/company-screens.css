@@ -158,7 +158,6 @@ html.page-snap body main #abb h2{font-size:clamp(36px,5.6vh,60px)!important;line
 html.page-snap body main #abb h2 br{display:block}
 html.page-snap body main #abb .mom-related{border:0!important;padding:0!important;margin:0!important;background:none!important}
 html.page-snap body main #abb .mom-related .text-link{display:inline-flex;align-items:center;gap:8px;border-radius:30px;padding:12px 22px;background:#7438ff;color:#fff!important;text-decoration:none;border:0}
-html.page-snap body main #abb .mom-related .text-link::after{content:"→"}
 }@media(min-width:900px){
 html.page-snap body main #abb .section-head{display:grid!important;grid-template-columns:1.2fr .8fr;gap:60px;align-items:end;margin-bottom:clamp(18px,3.5vh,36px)!important}
 html.page-snap body main #abb .abb-journey{display:grid!important;grid-template-columns:1fr auto 1fr auto 1fr;gap:0!important;align-items:stretch;border:0!important}

@@ -7,7 +7,7 @@ const chapters = [...document.querySelectorAll('[data-reading-step]')];
 const links = [...document.querySelectorAll('[data-panel-link]')];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const compact = matchMedia('(max-width:760px)');
-const gesture = new GestureGate();
+const gesture = new GestureGate({threshold:4, quiet:115});
 let stops = [], header = 80, readingTop = 80;
 let animation = null, frame = 0, renderFrame = 0;
 let touch = null;
@@ -19,13 +19,16 @@ body.dataset.scrollState = 'idle';
 
 function measure() {
   header = parseFloat(getComputedStyle(body).getPropertyValue('--panel-header')) || 80;
-  const picture = compact.matches ? stories[0].querySelector('.panel-image').getBoundingClientRect().height : 0;
+  const picture = compact.matches ? stories[0].querySelector('.panel-artwork, .panel-image').getBoundingClientRect().height : 0;
   readingTop = header + picture;
   const max = Math.max(0, root.scrollHeight - innerHeight);
   const measured = [];
   for (const chapter of chapters) {
     const rect = chapter.getBoundingClientRect();
-    for (const y of chapterPositions(rect.top + scrollY, rect.bottom + scrollY, readingTop, innerHeight)) {
+    const padding = parseFloat(getComputedStyle(chapter).paddingBottom);
+    const fits = rect.height - padding <= innerHeight - readingTop + 4;
+    const bottom = fits ? rect.top + innerHeight - readingTop : rect.bottom;
+    for (const y of chapterPositions(rect.top + scrollY, bottom + scrollY, readingTop, innerHeight)) {
       measured.push({y: Math.min(max, y), element: chapter});
     }
   }
@@ -81,7 +84,7 @@ function moveTo(stop, {immediate = false, focus = false} = {}) {
   cancelMove();
   const from = scrollY;
   const to = Math.max(0, Math.min(root.scrollHeight - innerHeight, stop.y));
-  const duration = immediate || reducedMotion.matches || Math.abs(to - from) < 2 ? 0 : 420;
+  const duration = immediate || reducedMotion.matches || Math.abs(to - from) < 2 ? 0 : 320;
   const finish = () => {
     scrollTo({top: to, behavior: 'instant'});
     animation = null;
@@ -106,11 +109,12 @@ function moveTo(stop, {immediate = false, focus = false} = {}) {
   frame = requestAnimationFrame(tick);
 }
 function advance(direction) {
-  if (animation) return;
-  moveTo(nextStop(stops, scrollY, direction));
+  const start = animation?.stop.y ?? scrollY;
+  const next = nextStop(stops, start, direction);
+  if (next && Math.abs(next.y-start)>3) moveTo(next);
 }
 function editable(target) {
-  return target instanceof Element && target.closest('input, textarea, select, [contenteditable="true"], [role="slider"], [data-site-navigation], [data-nav-backdrop], .mobile-nav:not([hidden]), .site-mobile-nav:not([hidden]), .solutions-menu[open], .catalogue-access details[open]');
+  return target instanceof Element && target.closest('dialog, #sw-palette, input, textarea, select, [contenteditable="true"], [role="slider"], [data-site-navigation], [data-nav-backdrop], .mobile-nav:not([hidden]), .site-mobile-nav:not([hidden]), .solutions-menu[open], .catalogue-access details[open]');
 }
 
 addEventListener('wheel', event => {
@@ -118,14 +122,14 @@ addEventListener('wheel', event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || editable(event.target) || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
   event.preventDefault();
   const scale = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
-  const direction = gesture.input(event.deltaY * scale, performance.now(), !!animation);
+  const direction = gesture.input(event.deltaY * scale, performance.now(), false);
   if (direction) advance(direction);
 }, {passive: false});
 
 addEventListener('touchstart', event => {
   if (event.touches.length !== 1 || editable(event.target)) { touch = null; return; }
   const first = event.touches[0];
-  touch = {x: first.clientX, y: first.clientY, used: !!animation};
+  touch = {x: first.clientX, y: first.clientY, used: false};
 }, {passive: true});
 addEventListener('touchmove', event => {
   if (!touch || event.touches.length !== 1) return;
@@ -133,7 +137,7 @@ addEventListener('touchmove', event => {
   const dy = touch.y - event.touches[0].clientY;
   if (Math.abs(dx) > Math.abs(dy)) return;
   if (event.cancelable) event.preventDefault();
-  if (touch.used || animation || Math.abs(dy) < 40) return;
+  if (touch.used || Math.abs(dy) < 32) return;
   touch.used = true;
   advance(Math.sign(dy));
 }, {passive: false});
@@ -147,7 +151,7 @@ addEventListener('keydown', event => {
     : ['ArrowUp', 'PageUp'].includes(event.key) || event.key === ' ' && event.shiftKey ? -1 : 0;
   if (!direction && !['Home', 'End'].includes(event.key)) return;
   event.preventDefault();
-  if (event.repeat || animation) return;
+  if (event.repeat) return;
   if (event.key === 'Home') moveTo(stops[0]);
   else if (event.key === 'End') moveTo(stops.at(-1));
   else advance(direction);
@@ -195,11 +199,15 @@ reducedMotion.addEventListener('change', () => {
   if (animation) moveTo(animation.stop, {immediate: true});
 });
 measure();
-addEventListener('load', () => {
+// The module may finish loading after the browser has already followed a
+// fragment. Align it under the pinned photo once the fonts have settled.
+async function alignInitialChapter() {
+  await document.fonts.ready;
   measure();
   if (location.hash) moveTo(hashStop(location.hash), {immediate: true});
-}, {once: true});
-document.fonts.ready.then(measure);
+}
+if (document.readyState === 'complete') alignInitialChapter();
+else addEventListener('load', alignInitialChapter, {once:true});
 
 // The catalogue index changes the positions of all reading chapters.
 document.querySelector('#catalogue-access details')?.addEventListener('toggle', measure);

@@ -310,8 +310,14 @@ function busbarExplorer(section) {
   const intro = document.createElement('div');
   intro.className = 'bb-header';
   intro.innerHTML =
-    '<div><p class="eyebrow">Busbar engineering</p><h2 id="busbar-feature-title">The spine of <span>the panel.</span></h2></div><div class="bb-intro"><p>We cut, punch, bend and sleeve copper busbars in our workshop. Explore the details behind each connection.</p></div>';
-  intro.lastChild.append(copy.querySelector('a'));
+    '<div><p class="eyebrow">Busbar engineering</p><h2 id="busbar-feature-title">The spine of <span>the panel.</span></h2></div>';
+  intro.append(copy.querySelector('a'));
+  const workshop = document.createElement('div');
+  workshop.className = 'bb-workshop';
+  const caption = document.createElement('p');
+  caption.textContent = 'We cut, punch, bend and sleeve copper busbars in our workshop.';
+  photo.replaceWith(workshop);
+  workshop.append(photo, caption);
   copy.remove();
   section.querySelector('.busbar-principles').remove();
   section.classList.add('bb-explorer');

@@ -16,12 +16,6 @@
 #architecture p {
   margin: 0;
 }
-#architecture .chain-intro {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 5%;
-}
 #architecture .kicker {
   display: block;
   font-size: clamp(12px, 1vw, 15px);
@@ -37,13 +31,6 @@
   letter-spacing: -0.052em;
   margin: 18px 0 0;
   color: var(--fg);
-}
-#architecture .chain-intro > p {
-  width: 36%;
-  max-width: 475px;
-  font-size: clamp(16px, 1.26vw, 20px);
-  line-height: 1.6;
-  color: var(--soft);
 }
 .machines {
   display: grid;
@@ -183,9 +170,6 @@
   .machines {
     margin-block: 12px 25px;
   }
-  #architecture .chain-intro > p {
-    font-size: 16px;
-  }
   #architecture .unit .explain {
     font-size: 14px;
   }
@@ -205,14 +189,6 @@
   #architecture .au-inner {
     width: 90%;
     max-width: 650px;
-  }
-  #architecture .chain-intro {
-    display: block;
-  }
-  #architecture .chain-intro > p {
-    width: auto;
-    font-size: 15px;
-    margin-top: 12px;
   }
   #architecture h2 {
     font-size: clamp(32px, 7.7vw, 47px);
@@ -290,10 +266,6 @@
 @media (min-width: 901px) and (max-height: 800px) {
   .machines {
     margin: 14px 0 24px;
-  }
-  #architecture .chain-intro > p {
-    font-size: 15px;
-    width: 42%;
   }
   #architecture h2 {
     margin-top: 10px;

@@ -1,15 +1,18 @@
-// One wheel gesture can request exactly one reading step. Momentum remains
-// consumed until the input has gone quiet AND the transition has finished.
+// Treat continuous momentum as one gesture. A pause or an intentional
+// reversal starts a new one. Callers may also suppress input during a move.
 export class GestureGate {
   constructor({threshold = 36, quiet = 220} = {}) {
     this.threshold = threshold;
     this.quiet = quiet;
+    this.reset();
+  }
+  reset() {
     this.last = -Infinity;
     this.total = 0;
     this.consumed = false;
   }
   input(delta, now, moving) {
-    if (now - this.last > this.quiet && !moving) {
+    if (!moving && (now - this.last > this.quiet || delta * this.total < 0)) {
       this.total = 0;
       this.consumed = false;
     }

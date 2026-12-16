@@ -5,7 +5,8 @@ for (const root of document.querySelectorAll('[data-client-carousel]')) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const speed = 40;                       // px per second
   let offset = 0, target = null, hovering = false, last = performance.now();
-  const loop = () => track.scrollWidth / 2;
+  // Measure between matching cards so the wrap includes the gap between sets.
+  const loop = () => track.children[track.children.length / 2].offsetLeft - track.firstElementChild.offsetLeft;
   const step = () => { const c = track.querySelector('.client-card'); return c.offsetWidth + parseFloat(getComputedStyle(track).gap || 0); };
   const wrap = v => { const L = loop(); return ((v % L) + L) % L; };
   function frame(now) {

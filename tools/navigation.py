@@ -69,7 +69,7 @@ CATEGORIES = [
 DOCUMENTS = [
     ('Company profile', 'assets/downloads/company-profile-supplied.pdf', 'PDF · Company capabilities'),
     ('ABB ArTu K authorisation', 'assets/artuk-certificate-2026.pdf', 'PDF · System integrator certificate'),
-    ('ISO 9001:2015 certificate', 'assets/downloads/iso-9001-2026-2029.pdf', 'PDF · Management-system scope'),
+    ('ISO 9001:2015 certificate', 'assets/downloads/iso-9001-2026-2029.pdf', 'PDF · Management system scope'),
     ('WS-400 product information', 'assets/downloads/ws400-product-information.pptx', 'PowerPoint · Weighfeeder details'),
 ]
 
@@ -98,7 +98,7 @@ def header(active='', *, include_theme=True):
     # Discoverable by a deliberate search, without a site-wide promotional link.
     index.append(dict(title='Giridhan case study', href='giridhan.html', context='Automation', description='ABB MOM for Metals'))
     index.extend(dict(title=t,href=u,context=d,description='') for t,u,d in DOCUMENTS)
-    index.append(dict(title='Fun', href='fun.html', context='Interactive 3D plant tour',
+    index.append(dict(title='Playground', href='fun.html', context='Interactive 3D plant tour',
                       description='Explore a sponge iron plant, the panel room, control room and Ore Catcher game.'))
     docs=links_html(DOCUMENTS)
     return '''<div class="sw-header-space"></div><header class="sw-header" data-site-navigation>
@@ -108,4 +108,4 @@ def header(active='', *, include_theme=True):
 <div class="sw-panel" id="sw-panel" role="region" aria-label="Site navigation" hidden><div class="sw-panel-top"><span id="sw-panel-label">Explore Subtleweigh</span><button type="button" class="sw-close" data-nav-close aria-label="Close navigation">Close <span aria-hidden="true">×</span></button></div>'''+''.join(panels)+'''
 <section class="sw-view sw-search" id="sw-search" data-nav-view="search" hidden><label for="sw-search-input">What are you looking for?</label><div class="sw-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="sw-search-input" type="search" placeholder="Search products, projects or documents" autocomplete="off"></div><p class="sw-search-status" role="status" aria-live="polite"></p><ul class="sw-search-results"></ul></section>
 <section class="sw-view sw-documents" id="sw-documents" data-nav-view="documents" hidden><h2>Documents &amp; resources</h2>'''+docs+'''<a class="text-link" href="resources.html">Explore all resources</a></section>
-<nav class="sw-view sw-mobile" id="sw-mobile" data-nav-view="mobile" aria-label="Mobile navigation" hidden>'''+''.join(mobile)+'''<a class="button primary" href="contact.html">Discuss a project</a></nav></div></header><button type="button" class="sw-backdrop" data-nav-backdrop aria-label="Close navigation" tabindex="-1" hidden></button><script type="application/json" id="sw-search-index">'''+json.dumps(index).replace('<','\\u003c')+'''</script><noscript><nav class="sw-nojs" aria-label="Site pages">'''+''.join(f'<a href="{u}">{esc(l)}</a>' for l,u,_ in CATEGORIES)+'''<a href="fun.html">Fun</a><a href="resources.html">Resources</a><a href="contact.html">Contact</a></nav></noscript>'''
+<nav class="sw-view sw-mobile" id="sw-mobile" data-nav-view="mobile" aria-label="Mobile navigation" hidden>'''+''.join(mobile)+'''<a class="button primary" href="contact.html">Discuss a project</a></nav></div></header><button type="button" class="sw-backdrop" data-nav-backdrop aria-label="Close navigation" tabindex="-1" hidden></button><script type="application/json" id="sw-search-index">'''+json.dumps(index).replace('<','\\u003c')+'''</script><noscript><nav class="sw-nojs" aria-label="Site pages">'''+''.join(f'<a href="{u}">{esc(l)}</a>' for l,u,_ in CATEGORIES)+'''<a href="fun.html">Playground</a><a href="resources.html">Resources</a><a href="contact.html">Contact</a></nav></noscript>'''

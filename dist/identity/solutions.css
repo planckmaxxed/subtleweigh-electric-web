@@ -1,0 +1,26 @@
+#overview .editorial-card { border-top: 0; padding-top: 0; }
+#integration .engineering-diagram,
+#integration .connection span {
+  background: var(--sw-surface);
+  border-color: var(--sw-line);
+}
+#integration .diagram-node {
+  background: var(--sw-bg);
+  border-color: var(--sw-line);
+}
+#integration :is(.diagram-node.accent, .shared-link) {
+  color: var(--sw-ink);
+  background: color-mix(in srgb, var(--sw-blue) 7%, var(--sw-bg));
+  border-color: var(--sw-blue);
+}
+#integration .connection::before { background: var(--sw-blue); }
+#integration .node-icon { stroke: var(--sw-blue); }
+#integration :is(.plant-discipline, .connection, .diagram-topline, .node-label),
+#overview .editorial-card .tag {
+  color: var(--sw-blue);
+  border-color: var(--sw-line);
+}
+#integration .diagram-node h3 { color: var(--sw-ink); }
+#integration :is(.diagram-topline span:last-child, .diagram-node p, .diagram-caption) {
+  color: var(--sw-muted) !important;
+}

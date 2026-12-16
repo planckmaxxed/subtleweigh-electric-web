@@ -1,0 +1,13 @@
+html body.automation-page #main {
+  --base: var(--sw-bg);
+  --fg: var(--sw-ink);
+  --soft: var(--sw-muted);
+  --accent: var(--sw-accent);
+  --active: var(--sw-blue);
+  --rule: var(--sw-line);
+  --button: var(--sw-signal);
+  --wash: color-mix(in srgb, var(--sw-blue) 12%, var(--sw-surface));
+}
+html.contrast .automation-page #main :is(.au-primary, #trace) {
+  color: var(--sw-bg);
+}

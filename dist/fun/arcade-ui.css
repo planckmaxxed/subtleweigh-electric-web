@@ -1,0 +1,259 @@
+@import url(ui-fonts.css);
+:root {
+  --paper:#fff9e6;
+  --ink:#211e3c;
+  --edge:#211e3c;
+  --gold:#ffd45b;
+  --red:#9c2c20;
+  --scene:#f6efda;
+  --accent:#9e3229;
+  --focus:#0067a1;
+  --shadow:#16122c;
+  --body:var(--pixel);
+  --mono:var(--pixel);
+  --side:clamp(10px,2vw,36px);
+  --pad:clamp(12px,2.7vh,24px);
+  --btn:44px;
+}
+:root[data-theme=dark],:root[data-theme=contrast] {
+  color-scheme:dark;
+  --paper:#252244;
+  --ink:#fff7db;
+  --edge:#a999de;
+  --red:#ffcb68;
+  --scene:#131630;
+  --accent:#ffe18a;
+  --focus:#59ffe4;
+}
+:root[data-theme=contrast] {
+  --paper:#000;
+  --edge:#fff;
+  --ink:#fff;
+  --accent:#ff0;
+  --gold:#ff0;
+  --scene:#000;
+}
+main { background: var(--scene) }
+main:after, main:before { display:none }
+header { top:max(var(--pad),env(safe-area-inset-top)) }
+footer, #inspect, #desk { bottom:max(var(--pad),env(safe-area-inset-bottom)) }
+header,footer { left:max(var(--side),env(safe-area-inset-left)); right:max(var(--side),env(safe-area-inset-right)) }
+.site-controls, .tools, #paging, #desk, #inspect, #actions {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.immersive header { justify-content:space-between }
+main[data-at="0"] #brand { display:none }
+button { font:600 17px/1.1 var(--pixel); touch-action:manipulation }
+button:focus-visible, #world:focus-visible { outline:3px solid var(--focus); outline-offset:2px }
+#world:focus-visible { outline-offset:-4px }
+button svg { stroke-linecap:square; stroke-linejoin:miter; stroke-width:2 }
+#brand, .circle, .pill, .playback, .immersive .tools button, #desk button, #inspect button,
+#inspect span, #inspect #cabReading, #steps, #story, #route, .marker.list, .marker:not(.list) b {
+  border:2px solid var(--edge);
+  border-radius:0;
+  box-shadow:0 3px var(--shadow),inset 0 3px #ffffff24,inset 0 -3px #0f0b2721;
+  color:var(--ink);
+  background:var(--paper);
+  font:600 17px/1.15 var(--pixel);
+  letter-spacing:0;
+}
+#brand, .circle, .pill, .playback, #map, #inspect button, #desk button {
+  min-height:var(--btn);
+  min-width:var(--btn);
+  padding:0 13px;
+  gap:7px;
+  margin:0;
+}
+.circle { padding:0 }
+#map { width:auto; margin-left:0 }
+#full { display:flex }
+#next, #desk .active, #inspect .active, #story .active,
+#route button.current, .pill[aria-pressed=true] {
+  color:#19152e;
+  background:var(--gold);
+  border-color:#19152e;
+  box-shadow:0 3px #17132d,inset 0 3px #fff7b3,inset 0 -4px #d7872b;
+}
+main :is(.circle,.pill,.playback,#brand,#map,#next,#desk button,#inspect button):hover {
+  color:var(--paper);
+  background:var(--ink);
+  border-color:var(--edge);
+  transform:translateY(-1px);
+}
+main button:active { transform:translateY(2px) !important }
+#route {
+  top:calc(var(--pad) + var(--btn) + 12px);
+  max-height:calc(100dvh - 2 * var(--pad) - var(--btn) - 12px);
+  overscroll-behavior:contain;
+}
+#route button { border-radius:0; text-align:left }
+#route button:hover { color:var(--paper); background:var(--ink) }
+main #story[data-at] {
+  top:calc(var(--pad) + var(--btn) + 12px);
+  left:var(--side);
+  transform:none;
+  max-height:calc(100dvh - 2 * (var(--pad) + var(--btn) + 16px));
+  overflow:auto;
+  overscroll-behavior:contain;
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  width:max-content;
+  max-width:min(355px,calc(100vw - 2 * var(--side)));
+  padding:5px 6px 5px 12px;
+  align-items:center;
+  gap:0 10px;
+  pointer-events:auto;
+  z-index:3;
+}
+main.immersive #story[data-at] {display:none}
+#kicker {color:var(--accent);font:400 12px/1.2 var(--arcade);letter-spacing:0}
+#kicker:empty {display:none}
+main #story[data-at] h1 {
+  grid-column:2;
+  font:700 clamp(16px,1.42vw,21px)/1.1 var(--pixel);
+  text-transform:uppercase;
+  letter-spacing:.025em;
+  margin:0;
+}
+main #story #details-toggle {
+  grid-column:3;grid-row:1;
+  font-size:23px;
+  padding:0;
+  min-height:34px;min-width:34px;
+  border:0;
+  box-shadow:none;
+}
+#story[data-at] #description {
+  grid-column:1/-1;
+  width:100%;
+  max-width:100%;
+  margin:6px 0;
+  padding:7px 7px 5px 0;
+  border-top:1px solid var(--edge);
+  color:var(--ink);
+  font:400 16px/1.4 "IBM Plex Sans",sans-serif;
+  user-select:text;
+  -webkit-user-select:text;
+}
+main #story #actions {
+  grid-column:1/-1;
+  margin:0;
+  max-width:100%;
+}
+main #story #actions:empty,main #story #actions:has(.bank[hidden]) {display:none}
+main #story .bank {display:flex;flex-wrap:wrap;gap:6px;padding-bottom:7px}
+main #story .bank button {min-height:36px;font-size:15px;padding:0 9px}
+main #story .unfold {gap:6px;font-size:15px;min-height:36px;margin:4px 0 6px;padding:0 9px}
+#inspect div:empty {display:none}
+.pin i, .marker i, .pin.dot i {
+  border-radius:0;
+  border:2px solid #171431;
+  width:34px;
+  height:34px;
+  font:400 11px/1 var(--arcade);
+  color:#18152d;
+  background:var(--gold);
+  box-shadow:0 3px #171431,inset 0 2px #fffad0,inset 0 -3px #d98630;
+}
+.pin.dot:hover i,.pin:hover i,.marker:focus-visible i { background:#fff7e2; color:#171431 }
+.marker.list b { font:600 16px/1.1 var(--pixel) }
+.marker.list:hover { color:var(--paper) }
+#hint { display:flex; font-size:16px }
+#hint .sep, #hint span,#hint > svg { display:none }
+#steps { gap:8px; padding:0 10px }
+#number, #route span { font:600 15px/1.1 var(--pixel) }
+#timeline { gap:0 }
+#timeline button { height:40px; min-width:24px }
+#timeline button:before { background:var(--edge); opacity:.45; height:7px; width:80%; border-radius:0 }
+#timeline button.done:before, #timeline button:hover:before { background:var(--accent); opacity:1 }
+#timeline button.current:after { right:10%; background:var(--accent); border-radius:0; width:80%; height:15px }
+#inspect, #desk { width:max-content; max-width:94vw; justify-content:center }
+#inspect span, #inspect #cabReading { max-width:min(400px,90vw); text-align:center }
+@media (max-width:960px), (max-height:590px) {
+  :root { --btn:40px; --pad:10px }
+  #brand,.pill,.playback,#map,#inspect button,#desk button,.immersive .tools button {
+    font-size:15px; gap:5px; padding-inline:9px
+  }
+  #kicker { font-size:13px }
+  #story[data-at] #description { font-size:14px }
+  #steps { gap:6px }
+}
+@media (max-aspect-ratio:1/1), (max-width:710px) {
+  #story[data-at] #description { max-width:min(370px,100%) }
+  #site-toggle span { display:none }
+  #map { font-size:0; gap:0 }
+  #steps { position:static; transform:none; box-shadow:none }
+  #timeline { display:none }
+  #steps { padding:5px; background:var(--paper); border:2px solid var(--edge) }
+  #number:after { content:" /" }
+  #paging { margin:0 }
+  #inspect span { font-size:15px }
+
+  .marker.list { padding:2px 5px 2px 2px; gap:4px }
+  .marker.list b { font-size:13px }
+  .pin i, .marker i,.pin.dot i { width:29px; height:29px; font-size:10px }
+}
+@media (max-width:530px), (max-height:480px) {
+  :root { --side:9px }
+  .tools,.site-controls,#paging,.immersive .tools { gap:5px }
+  #brand { font-size:0; gap:0; padding:0 }
+  #brand:before { content:'←'; font-size:20px }
+  #story[data-at] #actions button { min-height:38px; font-size:14px; gap:4px; padding:0 8px }
+  #story[data-at] #actions .bank button { min-height:35px; padding:0 6px }
+  #story[data-at] #actions { gap:5px }
+  #actions svg { width:16px }
+  #inspect,#desk { gap:6px }
+  #inspect button,#desk button,#inspect #cabReading { font-size:14px; padding-inline:7px }
+  #inspect span { padding:5px 10px }
+}
+@media (max-width:404px) {
+  #full { display:none }
+}
+@media (max-width:365px) {
+  #story[data-at] #actions button { padding-inline:6px; font-size:13px }
+}
+@media (orientation:landscape) and (max-height:590px) {
+  #inspect span { display:block; font-size:14px }
+  #story[data-at="0"] #actions svg { display:none }
+  #story[data-at="0"] #actions button { font-size:14px; padding-inline:6px }
+  #story[data-at="0"] #actions { flex-wrap:nowrap }
+  #story[data-at] #actions .unfold { padding-inline:7px }
+}
+
+/* In the unfolded view the first and last projected labels meet the toolbars
+   on short screens. Keep the six controls in the available vertical space. */
+#story .unfold[aria-pressed=true]:hover { color:var(--paper); background:var(--ink) }
+@media (orientation:landscape) and (max-height:560px) {
+  #pins:has(.marker.list) {
+    display:grid;
+    inset:calc(var(--pad) + var(--btn) + 8px) 0 calc(var(--pad) + var(--btn) + 8px) 67%;
+    grid-template-rows:repeat(6,1fr);
+    place-items:center start;
+  }
+  .marker.list {
+    position:static;
+    translate:none;
+    gap:5px;
+    padding:1px 6px 1px 1px;
+  }
+  .marker.list i { width:clamp(22px,7vh,31px); height:clamp(22px,7vh,31px); font-size:10px }
+  .marker.list b { font-size:14px }
+}
+@media (max-aspect-ratio:1/1) and (max-height:650px) {
+  #story:has(.unfold[aria-pressed=true]) #actions svg { display:none }
+}
+@media (orientation:landscape) and (max-height:590px) {
+  main #story[data-at] {max-width:min(350px,44vw)}
+}
+@media (max-width:530px), (max-height:480px) {
+  main #story[data-at] {padding:3px 4px 3px 8px;gap:0 6px}
+  main #story #details-toggle {min-width:36px;min-height:36px}
+  main #story .unfold {margin:1px 0 5px;padding:0 8px;font-size:14px}
+}
+@media (max-width:450px) {
+  main #desk {display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr) auto;width:96vw;gap:4px}
+  main #desk .pill {white-space:normal;line-height:1.05;text-align:center;padding:2px 3px;justify-content:center}
+  main #desk[hidden] {display:none}
+}

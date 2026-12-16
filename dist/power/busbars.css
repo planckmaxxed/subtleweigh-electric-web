@@ -62,11 +62,13 @@ html body.panels-page #busbars.bb-explorer h2 {
 .bb-header h2 span {
   color: var(--bb-accent);
 }
-.bb-intro {
-  width: 36%;
-  max-width: 490px;
+.bb-workshop {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 12px;
+  min-width: 0;
 }
-.bb-intro p,
+.bb-workshop p,
 .bb-panel p {
   font-size: clamp(15px, 1.12vw, 18px);
   line-height: 1.58;
@@ -244,9 +246,6 @@ html body.panels-page #busbars.bb-explorer .photo-gallery-frame {
   }
 }
 @media (max-width: 970px) {
-  .bb-intro {
-    width: 42%;
-  }
   .bb-tabs button {
     gap: 7px;
     font-size: 17px;
@@ -270,11 +269,10 @@ html body.panels-page #busbars.bb-explorer .photo-gallery-frame {
     margin-bottom: 10px;
     font-size: 11px;
   }
-  .bb-intro {
-    width: 100%;
-    margin-top: 14px;
+  .bb-workshop {
+    grid-template-rows: auto auto;
   }
-  .bb-intro p,
+  .bb-workshop p,
   .bb-panel p {
     font-size: 14px;
     line-height: 1.55;

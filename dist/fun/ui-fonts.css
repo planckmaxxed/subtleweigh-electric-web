@@ -1,0 +1,16 @@
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url(ui-pixelify.woff2) format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Press Start 2P";
+  src: url(ui-press.woff2) format("woff2");
+  font-display: swap;
+}
+:root {
+  --pixel: "Pixelify Sans", monospace;
+  --arcade: "Press Start 2P", monospace;
+}

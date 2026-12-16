@@ -72,7 +72,7 @@ def _navigation(s, name):
                       f'<a class="sw-mobile-link" href="{href}"{cur}>{label}</a>', f'mobile menu {label}')
     for link_class in ('sw-category sw-category-link', 'sw-mobile-link'):
         extra = []
-        for href, label in [('careers.html', 'Careers'), ('fun.html', 'Fun')]:
+        for href, label in [('careers.html', 'Careers'), ('fun.html', 'Playground')]:
             current = ' aria-current="page"' if name == href else ''
             extra.append(f'<a class="{link_class}" href="{href}"{current}>{label}</a>')
         anchor = f'<a class="{link_class}" href="company.html"'
@@ -117,7 +117,7 @@ def _home(s):
     strip = CLIENT_STRIP.replace('<p class="client-directory-link">', CLIENT_STATS + '<p class="client-directory-link">', 1)
     s = s[:a] + strip + s[b:]
     s = _sub_once(s, r'<div class="enquiry-routes">.*?</div>', ENQUIRY_CARDS, 'enquiry routes')
-    return _head(s, '<link rel="stylesheet" href="site-story.css?v=20261215-straightened"><link rel="stylesheet" href="client-marquee.css?v=20261216-artwork"><script src="client-marquee.js" defer></script>'
+    return _head(s, '<link rel="stylesheet" href="site-story.css?v=20261215-straightened"><link rel="stylesheet" href="client-marquee.css?v=20261216-optical"><script src="client-marquee.js?v=20261216-loop" defer></script>'
                     '<link rel="stylesheet" href="home-sections.css?v=20261216-products"><script src="home-sections.js?v=20261216" defer></script>')
 
 

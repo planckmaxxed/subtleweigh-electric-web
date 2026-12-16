@@ -1,0 +1,31 @@
+#main .industry-card { border-top: 0; }
+#main .industry-card .reference-line {
+  border-left: 0;
+  padding-left: 0;
+  color: var(--sw-muted);
+}
+#main .reference-line strong,
+#main .ind-close #references .project-kind {
+  color: var(--sw-blue) !important;
+}
+#main .industry-filter button {
+  border-color: var(--sw-line);
+  color: var(--sw-ink);
+}
+#main .industry-filter button:is(:hover, [aria-pressed=true]) {
+  background: var(--sw-surface);
+  color: var(--sw-accent);
+  border-color: currentColor;
+}
+#main .ind-close #references .project-card,
+#main .ind-close #enquiry {
+  border: 1px solid var(--sw-line) !important;
+  background: var(--sw-surface) !important;
+}
+#main .ind-close :is(#references, #enquiry) .eyebrow,
+#main .ind-close #references :is(.project-relationship, .text-link) {
+  color: var(--sw-accent) !important;
+}
+#main .ind-close #references .reference-note {
+  color: var(--sw-muted) !important;
+}

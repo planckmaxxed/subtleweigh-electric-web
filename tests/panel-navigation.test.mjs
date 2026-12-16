@@ -57,3 +57,12 @@ test('animation settles at exact endpoints with monotonic motion', () => {
   let last = 0;
   for(let i=1;i<=100;i++){const value=easeStep(i/100);assert.ok(value>=last);last=value;}
 });
+
+test('a deliberate reversal and two quick scrolls need no animation cooldown', () => {
+  const gate = new GestureGate({threshold:4,quiet:115});
+  assert.equal(gate.input(100,0,false),1);
+  assert.equal(gate.input(32,16,false),0);
+  assert.equal(gate.input(4,32,false),0);
+  assert.equal(gate.input(100,220,false),1);
+  assert.equal(gate.input(-100,300,false),-1);
+});

@@ -126,9 +126,10 @@ page('contact.html','Discuss your project','Prepare a Power, Weighing, Automatio
 
 # Home uses the same destinations, project references and photography as the site.
 templates=R.parent/'tools/templates'
+mcc_outline=(templates/'mcc-outline.html').read_text().strip()
 home=(templates/'index.html').read_text()
 for slot,content in {
- 'HEADER':header(), 'CLIENTS':(templates/'home-clients.html').read_text(),
+ 'MCC OUTLINE':mcc_outline, 'HEADER':header(), 'CLIENTS':(templates/'home-clients.html').read_text(),
  'WORKS':showcase(), 'PLANT':site_story(), 'FOOTER':footer()
 }.items():
  home=home.replace('<!-- '+slot+' -->',content)
@@ -142,7 +143,7 @@ page('artuk.html','ABB ArTu K low-voltage switchboards',
 # Upgrade company navigation on the retained catalogue.
 def build_panels():
  filename='panels.html'
- p=R/filename;s=(R.parent/'tools/templates'/filename).read_text()
+ p=R/filename;s=(templates/filename).read_text().replace('<!-- MCC OUTLINE -->',mcc_outline)
  # Replacing only the shell leaves the original equipment views and source drawings intact.
  s=re.sub(r'<header class="header">.*?</header>',lambda _: header(),s,flags=re.S)
  s=re.sub(r'<script[^>]*src="app.js"[^>]*></script>','',s)
@@ -170,7 +171,7 @@ s=s.replace('<section class="panel-shared auto-delivery" id="scope">',automation
 s=s.replace('<a href="#architecture">Integration</a>', '<a href="#architecture">Integration</a><a href="#mom">MOM</a>', 1)
 automation_page.write_text(s)
 # The campus owns scrolling and fullscreen within the space below the site header.
-page('fun.html', 'Fun | Interactive plant tour',
+page('fun.html', 'Playground | Interactive plant tour',
      'Explore a working sponge iron plant in 3D, inspect the electrical panels and play Ore Catcher at the operator desk.',
      (R.parent / 'tools/templates/fun.html').read_text(), show_footer=False)
 
@@ -196,6 +197,9 @@ for document in R.glob('*.html'):
 # Agreed navigation and presentation updates (direct menu links, page bars, company hero, client strip, downloads).
 import site_updates
 site_updates.apply(R, navigation_css)
+import identity
+identity.refine_pages(R)
 from light_theme import build as build_light_theme
 build_light_theme()
+identity.finish(R)
 print(f'Built {len(list(R.glob("*.html")))} pages.')

@@ -1,14 +1,15 @@
-/* The Company page owns both palettes, including the technical drawings. */
+/* Company artwork retains separate light and dark drawing colours. */
 html:has(.about-page) {
   scroll-padding-top: var(--co-nav, 135px);
   scroll-behavior: smooth;
 }
 .about-page #main {
-  --base: #090913;
-  --panel: #0f0f1e;
-  --fg: #f2f0fb;
-  --soft: #bcb9cf;
-  --accent: #bf9fff;
+  --rule: var(--sw-line);
+  --accent: var(--sw-blue);
+  --soft: var(--sw-muted);
+  --fg: var(--sw-ink);
+  --panel: var(--sw-surface);
+  --base: var(--sw-bg);
   --stroke: #d8d6ec;
   --face: #17172a;
   --top: #292942;
@@ -16,7 +17,6 @@ html:has(.about-page) {
   --rim: #827e9d;
   --wash: #39265a;
   --cu: #ffb885;
-  --rule: #ffffff26;
   --ground: calc(var(--vh, 100svh) - var(--co-nav, 135px));
   --rail: min(88%, 1440px);
   background: var(--base);
@@ -24,11 +24,6 @@ html:has(.about-page) {
   overflow-x: clip;
 }
 html.light .about-page #main {
-  --base: #fafafe;
-  --panel: #f0f0f8;
-  --fg: #211936;
-  --soft: #524d65;
-  --accent: #6436bf;
   --stroke: #3d365a;
   --face: #f9f9ff;
   --top: #fff;
@@ -36,7 +31,6 @@ html.light .about-page #main {
   --rim: #8c83a4;
   --wash: #e3d9ff;
   --cu: #a24b17;
-  --rule: #3322502e;
 }
 .about-page .company-route .about-tab:not([aria-current]) {
   color: #b6b0c9;
@@ -237,7 +231,6 @@ html.light .about-page .company-route .about-tab[aria-current]::after {
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  border-top: 1px solid var(--rule);
   padding-top: 22px !important;
 }
 .about-page #main .co-skills p {
@@ -249,7 +242,6 @@ html.light .about-page .company-route .about-tab[aria-current]::after {
 }
 .about-page #main .co-skills a:is(:hover, :focus-visible) h3 {
   color: var(--accent);
-  border-color: var(--accent);
 }
 .co-credentials {
   display: grid;
@@ -459,9 +451,9 @@ html:has(.co-preview[open]) {
   font-size: clamp(36px, 3.3vw, 56px);
 }
 .about-page #main .co-cta {
-  background: #6735df;
+  background: var(--sw-signal);
   color: white;
-  border-radius: 40px;
+  border-radius: 0;
   padding: 17px 24px;
   font-size: 16px;
   white-space: nowrap;
@@ -469,7 +461,11 @@ html:has(.co-preview[open]) {
   gap: 20px;
 }
 .about-page #main .co-cta:hover {
-  background: #5324c9;
+  background: var(--sw-blue);
+  color: var(--sw-bg);
+}
+html.contrast .about-page #main .co-cta {
+  color: var(--sw-bg);
 }
 @media (max-width: 1100px) {
   .co-credentials {

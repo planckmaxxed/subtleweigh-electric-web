@@ -1,0 +1,50 @@
+/* Keep the original stage exposures and their separate inspector hit areas. */
+html body.home-page #solutions.studio {
+  --violet:var(--sw-blue);
+  background:var(--sw-bg);
+  color:var(--sw-ink);
+}
+html .home-page #solutions.studio [data-zone] { --glow:var(--sw-blue) }
+html .home-page #solutions.studio [data-zone="automation"] { --glow:var(--sw-accent) }
+html .home-page .studio-nav button i,
+html .home-page .studio-tooltip { background:var(--sw-surface); color:var(--sw-ink); border-color:var(--sw-line) }
+html .home-page .studio-nav button i:after { background:var(--sw-muted) }
+html .home-page .studio-nav .is-lit button i { border-color:var(--glow) }
+html .home-page .studio-nav .is-lit button i:after { background:var(--glow) }
+html .home-page .studio-nav :not(.is-lit)>button:before { background:linear-gradient(90deg,transparent,var(--sw-line),transparent) }
+html body.home-page .product-select button[aria-pressed=true] {
+  color:var(--sw-bg); background:var(--sw-blue); border-color:var(--sw-blue);
+}
+html.contrast #feeder .product-photo::before { display:none }
+html.contrast #feeder img { filter:none }
+html[data-page] body #main #products,
+html[data-page] body #main #engineering,
+html[data-page] body #main #contact {
+  background:var(--sw-bg)!important; color:var(--sw-ink)!important
+}
+html[data-page] body #main #products {background:var(--sw-surface)!important}
+html[data-page] body #main #products #controller img {
+  mix-blend-mode:normal; mask-image:none; clip-path:url(#controller-outline)
+}
+html[data-page] body #main #controller .product-photo {
+  filter:drop-shadow(0 10px 16px var(--sw-glow))
+}
+html[data-page] body #main :is(.manufacturing-area,.manufacturing-tabs button[aria-selected=true],.enquiry-card-go,.sectors a:hover) {color:var(--sw-blue)!important}
+html[data-page] body #main .enquiry-card:hover {border-color:var(--sw-blue)!important}
+html[data-page] body #main .product-select button:not([aria-pressed=true]) {border-color:var(--sw-edge);color:var(--sw-ink)}
+html[data-page] body #main :is(.research article p,.manufacturing-tabs button:not([aria-selected=true])) {color:var(--sw-muted)}
+html[data-page] body #main .site-story-link {color:white!important;background:#080b14b0}
+
+/* The homepage and catalogue share a single silhouette at the image's native ratio. */
+html[data-page] .home-page .power-story > img {
+  aspect-ratio:1659/948;
+  object-fit:contain;
+  mask-image:none;
+  clip-path:url(#mcc-outline);
+}
+@media (max-width:900px) {
+  html[data-page] .home-page .power-story > img {
+    width:141%; max-width:none; margin:-7% 0 -8% -42%;
+    --studio-end:90%;
+  }
+}

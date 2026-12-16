@@ -2,19 +2,31 @@
 .client-marquee{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .client-track{display:flex;gap:22px;width:max-content;list-style:none;margin:0;padding:0;will-change:transform}
 .client-card{flex:none;width:170px;display:flex;flex-direction:column;align-items:center;gap:14px}
-.client-card .client-artwork{width:170px;height:104px;display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;transition:transform .2s ease}
+/* Scale the printed mark, accounting for the paper margins in each source.
+   The artwork slot stays constant so labels share a baseline in both loops. */
+.client-card .client-artwork{width:100%;height:104px;display:grid;place-items:center;grid-template-columns:100%;grid-template-rows:100%;transition:transform .2s ease}
 .client-card:hover .client-artwork{transform:translateY(-4px)}
-.client-card img{max-width:100%;max-height:100%;object-fit:contain;filter:url(#client-ink)}
-/* Keep the ink in the original logo files, including white type inside colour blocks. */
-html.light .client-card img{filter:url(#client-colour)}
-.home-page .client-card img[src$="/nhpc.png"]{filter:none;clip-path:inset(26.5% 8.5% 24.6% round 6px)}
-.home-page .client-card img[src$="/bhel.png"]{filter:none;clip-path:inset(16.7% 8.7% 13.6% round 4px)}
-.home-page .client-card img[src$="/ultratech.png"]{filter:none;clip-path:inset(22% 4.4% 16%)}
-.home-page .client-card img[src$="/concast.png"]{filter:none;clip-path:inset(44.6% 8.5% 43%)}
-.home-page .client-card img[src$="/tggenco.png"]{filter:none;clip-path:circle(42% at 50% 53%)}
+.client-artwork img{
+  width:var(--size,65%);height:auto;max-width:none;max-height:none;
+  transform:translateY(var(--shift,0));filter:url(#client-ink);
+}
+html.light .client-artwork img{filter:url(#client-colour)}
+.client-artwork img[src$="/tatasteel.png"]{--size:69%;--shift:1.2%}
+.client-artwork img[src$="/jindal.png"]{--size:92%;--shift:5.4%}
+.client-artwork img[src$="/lnt.png"]{--size:54%;--shift:.7%}
+.client-artwork img[src$="/ambuja.png"]{--size:47%;--shift:-.7%}
+.client-artwork img[src$="/rcrungta.png"]{--size:82%;--shift:-2.7%}
+html.light .client-artwork img[src$="/rcrungta.png"]{filter:url(#client-colour) brightness(.72)}
+/* Keep the white lettering and fields within the emblems. */
+.home-page .client-artwork img[src$="/bhel.png"]{--size:55%;--shift:-1.43%;filter:none;clip-path:inset(16.2% 8.6% 13.3% round 5%)}
+.home-page .client-artwork img[src$="/ntpc.png"]{--size:70%;--shift:-3.12%;filter:none;clip-path:inset(29.3% 8.7% 23.1% round 5%)}
+.home-page .client-artwork img[src$="/nhpc.png"]{--size:65%;--shift:-.7%;filter:none;clip-path:inset(26.2% 8.7% 24.8% round 6%)}
+.home-page .client-artwork img[src$="/tggenco.png"]{--size:54%;--shift:-3.12%;filter:none;clip-path:circle(42% at 50% 53.12%)}
+.home-page .client-artwork img[src$="/ultratech.png"]{--size:82%;--shift:-3.12%;filter:none;clip-path:inset(22% 4.4% 16%)}
+.home-page .client-artwork img[src$="/concast.png"]{--size:102%;--shift:-.7%;filter:url(#client-type);clip-path:inset(44.6% 8.5% 43%)}
 .client-card span{font-size:13px;color:#cfc8dc;letter-spacing:.2px;text-align:center}
 .client-arrow{flex:none;width:44px;height:44px;margin-bottom:28px;border-radius:50%;border:1px solid #ffffff38;background:transparent;color:#f5f3fb;font:inherit;font-size:18px;cursor:pointer;display:grid;place-items:center;transition:border-color .18s,background .18s}
 .client-arrow:hover{border-color:#b99aef;background:#b99aef1f}
 .client-arrow:focus-visible{outline:2px solid #cbb1ef;outline-offset:3px}
-@media(max-width:760px){.client-card{width:128px}.client-card .client-artwork{width:128px;height:80px;padding:10px}.client-card span{font-size:11px}.client-track{gap:14px}.client-carousel{gap:8px}.client-arrow{width:36px;height:36px;font-size:15px}}
+@media(max-width:760px){.client-card{width:128px}.client-card .client-artwork{height:80px}.client-card span{font-size:11px}.client-track{gap:14px}.client-carousel{gap:8px}.client-arrow{width:36px;height:36px;font-size:15px}}
 .client-directory-link{margin:22px 0 0;text-align:right;font-size:13px}

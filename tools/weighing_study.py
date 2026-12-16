@@ -4,10 +4,11 @@ from branding import SOURCE
 from html import escape
 
 def logo_masks():
-    layers = [path for path in ElementTree.parse(SOURCE).iter('{http://www.w3.org/2000/svg}path') if path.get('fill')]
+    source = ElementTree.parse(SOURCE)
+    layers = [path for path in source.iter('{http://www.w3.org/2000/svg}path') if path.get('fill')]
     curve, legs, peak = (path.get('d') for path in (layers[0], layers[1], layers[-1]))
     return f'''<svg width="0" height="0" aria-hidden="true" style="position:absolute">
- <defs>
+ <defs stroke="none">
    <path id="sw-curve" d="{curve}"/>
    <path id="sw-legs" d="{legs}"/>
    <path id="sw-peak" d="{peak}"/>

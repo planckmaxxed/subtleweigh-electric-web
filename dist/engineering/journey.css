@@ -236,12 +236,7 @@ html body.delivery-page main > section.journey {
   color: var(--soft);
 }
 .j-heading {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  align-items: center;
-  gap: 4%;
   padding-bottom: clamp(18px, 3vh, 36px);
-  border-bottom: 1px solid var(--rule);
 }
 html .delivery-page .j-heading h2 {
   font-size: clamp(36px, min(3.65vw, 6.1vh), 60px);
@@ -631,7 +626,6 @@ html .delivery-page .j-heading h2 {
     padding: 12px 16px;
     font-size: 14px;
   }
-  .j-heading,
   .j-split,
   .plant-row,
   .j-branches {
@@ -640,9 +634,6 @@ html .delivery-page .j-heading h2 {
   }
   html .delivery-page .j-heading h2 {
     font-size: clamp(32px, 7vw, 44px);
-  }
-  .j-heading {
-    gap: 12px;
   }
   .journey-steps {
     grid-template-columns: repeat(5, minmax(0, 1fr));

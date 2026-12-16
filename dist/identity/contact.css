@@ -1,0 +1,51 @@
+html body.contact-page main .page-intro {
+  background: radial-gradient(ellipse at 84% 15%, var(--sw-glow), transparent 44%);
+  border-bottom: 0;
+}
+html body.contact-page #prepare .enquiry-aside {
+  border-top: 0;
+  padding-top: 0;
+}
+html body.contact-page #prepare .enquiry-form-heading {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+html body.contact-page #prepare :is(.enquiry-form, .brief-review, .enquiry-aside .note) {
+  background: var(--sw-surface) !important;
+  border: 1px solid var(--sw-line) !important;
+  box-shadow: none;
+}
+html body.contact-page #prepare :is(.brief-review pre, .enquiry-form input, .enquiry-form textarea, .enquiry-form select) {
+  background: var(--sw-bg) !important;
+  border: 1px solid color-mix(in srgb, var(--sw-muted) 65%, var(--sw-bg)) !important;
+  color: var(--sw-ink) !important;
+}
+html body.contact-page #prepare .field :is(input, textarea, select):focus {
+  outline: 2px solid var(--sw-blue);
+  outline-offset: 2px;
+  border-color: var(--sw-blue) !important;
+  box-shadow: none !important;
+}
+html body.contact-page #prepare .field label {
+  color: var(--sw-ink) !important;
+}
+html body.contact-page #prepare :is(.field small, .note, address) {
+  color: var(--sw-muted);
+}
+html body.contact-page #prepare .field ::placeholder {
+  color: var(--sw-muted);
+}
+html body.contact-page #prepare .enquiry-aside a {
+  color: var(--sw-blue);
+  overflow-wrap: anywhere;
+}
+@media (min-width: 900px) {
+  html body.contact-page #prepare .enquiry-aside {
+    background: var(--sw-surface);
+    border: 1px solid var(--sw-line);
+  }
+  html body.contact-page #prepare .enquiry-aside :is(.note, a) {
+    background: var(--sw-bg) !important;
+    border: 1px solid var(--sw-line) !important;
+  }
+}

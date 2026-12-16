@@ -9,7 +9,7 @@ from shutil import copyfile
 from pathlib import Path
 
 DIST = Path(__file__).resolve().parent.parent / 'dist'
-VERSION = '20261216-daylight'
+VERSION = '20261216-clear-photos'
 # record.css defines its own light palette for the Giridhan diagram.
 SKIP = {'light.css', 'fonts.css', 'theme.css', 'careers.css', 'record.css'}
 IMAGE_EXTENSIONS = {'.webp', '.png', '.jpg', '.jpeg', '.svg', '.gif', '.avif', '.ico'}

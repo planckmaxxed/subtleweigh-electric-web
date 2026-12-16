@@ -1,29 +1,30 @@
-<iframe id="campus" title="Interactive 3D plant tour" src="fun/plant.html" allowfullscreen></iframe>
-<style>
-  #campus {
-    position: fixed;
-    inset: var(--site-header) 0 0;
-    width: 100%;
-    height: calc(var(--vh, 100dvh) - var(--site-header));
-    border: 0;
-    background: #fcf9ef;
-  }
-</style>
-<script>
-  // Keep the site's own brand link and give the tour a separate overview shortcut.
-  const campus = document.getElementById('campus');
-  campus.addEventListener('load', () => {
-    const tour = campus.contentDocument;
-    const overview = tour.getElementById('brand');
-    if (!overview) return;
-    overview.className = 'pill';
-    overview.textContent = '← Overview';
-    const style = tour.createElement('style');
-    style.textContent = `
-      #brand {font: 600 14px Archivo, sans-serif; letter-spacing: 0}
-      main[data-at="0"] #brand {visibility: hidden}
-      @media(max-width: 480px) { #brand {padding: 0 10px; font-size: 12px} }
-    `;
-    tour.head.append(style);
-  });
-</script>
+<link rel="stylesheet" href="fun/ui-launch.css">
+<div id="launch" aria-labelledby="game-title" role="region" data-stage="sky">
+  <canvas id="plant-sky" aria-hidden="true"></canvas>
+  <h1 id="game-title" aria-label="Subtleweigh Playground">
+    <canvas id="sw-pixels" width="320" height="128" aria-hidden="true"></canvas>
+    <span id="sw-word">Subtleweigh</span>
+    <span id="sw-play" aria-hidden="true">Playground</span>
+  </h1>
+  <div id="launch-actions">
+    <button id="start-plant" type="button" aria-describedby="ready-status">Skip intro</button>
+    <div id="load-stage" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p id="ready-status" role="status">Loading plant…</p>
+  </div>
+  <div id="launch-options">
+    <button id="launch-motion" type="button" title="Pause animation" aria-label="Pause animation">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/><path d="M5 3v14l12-7z"/></svg>
+    </button>
+    <button id="launch-sound" type="button" aria-label="Game sound" aria-pressed="false" title="Enable sound">
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M1 7H5L10 2V18L5 13H1Z"/>
+        <path d="M13 7L19 13M19 7L13 13" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M13 7Q16 10 13 13M16 4Q22 10 16 16" fill="none" stroke="currentColor" stroke-width="2"/>
+      </svg>
+    </button>
+  </div>
+  <p id="arcade-tip">Play games on the operator’s PC at stop 09.</p>
+  <noscript>Enable JavaScript to explore the plant and play the arcade games.</noscript>
+</div>
+<iframe id="campus" title="Interactive 3D plant tour and arcade" inert src="fun/plant.html" allowfullscreen></iframe>
+<script type="module" src="fun/ui-launch.js"></script>

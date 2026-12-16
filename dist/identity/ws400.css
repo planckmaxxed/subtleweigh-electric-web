@@ -1,0 +1,40 @@
+html.page-snap #main .page-intro .intro-visual.product img {
+  background: radial-gradient(ellipse closest-side, var(--sw-glow), transparent) !important;
+  filter: drop-shadow(0 12px 12px #0003);
+}
+#main .section-head { grid-template-columns: 1fr; }
+#main :is(#overview, #inside, #selection, #configurations, #specifications) .section-head .eyebrow {
+  display: block;
+}
+#main .dg.d4,
+#main #inside .ws-inside,
+#main #selection :is(.selection-grid li, .selection-guide),
+#main #configurations :is(.model-code, .two-col > div),
+#main :is(#configurations, #specifications) :is(.facts-table, .spec-scroll),
+#main .ws-close :is(.three-col, #downloads, #enquiry) {
+  background: var(--sw-surface) !important;
+  border-color: var(--sw-line) !important;
+}
+#main .d4 :is(.d4-head, .d4-fb, .dn-ic, .d4-head b),
+#main #specifications .data-table th {
+  background: var(--sw-bg) !important;
+  border-color: var(--sw-line) !important;
+}
+#main .d4 .d4-n:not(:last-child)::after {
+  background-color: var(--sw-bg);
+  border-color: var(--sw-blue);
+}
+#main .d4 :is(.d4-head span, .dn-k),
+#main :is(#configurations, #specifications) :is(dt, caption, th) {
+  color: var(--sw-blue) !important;
+}
+#main .d4 :is(h3, b),
+#main :is(#inside, #selection, #configurations, #specifications) :is(h3, .component-key dt, .facts-table dd, td),
+#main .ws-close .editorial-card h3 {
+  color: var(--sw-ink) !important;
+}
+#main .d4 :is(p, .d4-fb),
+#main :is(#inside, #selection, #configurations, #specifications) :is(.component-key dd, .selection-grid p, .note, small),
+#main .ws-close :is(.editorial-card p, #downloads .note, #enquiry p) {
+  color: var(--sw-muted) !important;
+}

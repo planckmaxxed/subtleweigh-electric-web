@@ -1,0 +1,92 @@
+/* Keep all three diagrams, copper finishes and active controls intact. */
+html body.panels-page #busbars.bb-explorer {
+  --bb-accent:var(--sw-blue);
+  --bb-copy:var(--sw-muted);
+  --bb-rule:var(--sw-line);
+  --bb-wash:var(--sw-surface);
+  background:var(--sw-bg);
+  color:var(--sw-ink);
+}
+.panels-page .x-close::before {
+  background:var(--sw-surface);
+  border-color:var(--sw-line);
+  border-radius:0;
+}
+.panels-page .x-close>#contact {
+  background:radial-gradient(ellipse at 95% 0%,var(--sw-glow),transparent 65%),var(--sw-surface)!important;
+}
+html.contrast .panels-page .x-close>#contact { background:var(--sw-bg)!important }
+html.contrast body.panels-page #main :is(.panel-intro,.panel-content,.panel-copy,.panel-chapter) {background-color:transparent!important}
+
+/* Use the visible cabinet bounds as the sizing reference. The four sources
+   have different amounts of empty studio space around the equipment. */
+.panels-page #pcc {
+  --studio-right:97%; --studio-bottom:91%;
+  --outline:url(#pcc-outline); --centre:-64.1%,-54.1%; --fit:min(141cqw,196cqh);
+}
+.panels-page #mcc {
+  /* Keep the reflection above the copy when the sticky frame is shallow. */
+  --studio-end:min(100%,calc(47.5% + 50cqh));
+  --outline:url(#mcc-outline); --centre:-64.35%,-47.5%; --fit:min(144cqw,246cqh);
+}
+.panels-page #apfc {
+  --studio-start:34%; --studio-left:50%; --studio-right:93%;
+  --studio-top:3%; --studio-bottom:97%;
+  --outline:url(#apfc-outline); --centre:-71.45%,-50%; --fit:min(214cqw,147cqh);
+}
+.panels-page #vfd {
+  --studio-start:27%; --studio-left:42%; --studio-top:6%; --studio-bottom:94%;
+  --outline:url(#vfd-outline); --centre:-69.1%,-50%; --fit:min(173cqw,159cqh);
+}
+.panels-page .panel-artwork {
+  position:absolute;
+  inset:0 3% 0 auto;
+  width:48%;
+  container-type:size;
+}
+.panels-page #main .panel-story .panel-image {
+  position:absolute;
+  inset:50% auto auto 50%;
+  width:var(--fit);
+  max-width:none;
+  height:auto;
+  aspect-ratio:1659/948;
+  transform:translate(var(--centre));
+  clip-path:var(--outline);
+  object-fit:contain;
+}
+html.light .panels-page .panel-artwork {
+  filter:drop-shadow(0 -4px 9px #255dff38) drop-shadow(0 10px 12px #201c1b22);
+}
+@media (min-width:761px) {
+  .panels-page.x2 #main .panel-story [data-reading-step].on {
+    padding-bottom:0!important;
+    justify-content:safe center;
+    overflow-y:auto;
+  }
+}
+@media (max-width:760px) {
+  .panels-page #main .panel-story .panel-scene {background:transparent}
+  .panels-page .panel-scene::before {
+    content:""; position:absolute; inset:0 0 auto; height:var(--panel-picture);
+    background:var(--sw-bg);
+  }
+  .panels-page .panel-artwork {
+    inset:0 0 auto; width:100%; height:var(--panel-picture);
+  }
+}
+@media (min-width:761px) and (max-width:960px) {
+  .panels-page .panel-story .panel-technical :is(.panel-specs,.panel-spec-note) {width:100%}
+  .panels-page .panel-specs dl > div {font-size:13px;gap:12px;padding-block:7px;line-height:1.4}
+  .panels-page .panel-technical .panel-spec-note {font-size:12px;line-height:1.5;margin-top:12px}
+}
+@media (min-width:761px) and (max-width:899px) and (max-height:730px) {
+  .panels-page #main .panel-intro h2 {font-size:46px;letter-spacing:-2px}
+  .panels-page #main .panel-description {font-size:14px;line-height:1.45}
+  .panels-page #main .panel-intro > :is(.eyebrow,h2,.panel-description,.panel-highlights),
+  .panels-page #main .panel-technical > :is(.eyebrow,h3) {margin-bottom:10px}
+  .panels-page .panel-technical h3 {font-size:25px}
+  .panels-page .panel-specs dl > div {padding-block:4px}
+  .panels-page .panel-specs small {line-height:1.25}
+  .panels-page .panel-technical .panel-spec-note {line-height:1.3;margin-top:8px}
+}

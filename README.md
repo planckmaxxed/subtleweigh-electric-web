@@ -43,16 +43,19 @@ The page generator uses only Python's standard library. `check-site.py` checks H
 
 **Do not delete `dist/` before building.** It contains both generated HTML and authored CSS, JavaScript and prepared assets. A build rewrites HTML and prepares logo framing; it does not recreate every asset from raw source material. No files outside this repository are required to build or run the site.
 
+The optional browser checks require Playwright with Chromium. With the local server running, run `mkdir -p review/images` and then `BASE=http://localhost:4173/ node tools/verify-preview.cjs`. Substitute `verify-scroll.cjs` or `verify-panels.cjs` for targeted checks. The scripts write local reports and captures under `review/`.
+
 ## Site appearance
 
-The header theme switch remembers the selected appearance across pages. Careers has its own dark appearance. Dark mode uses the original artwork under `dist/assets/`. The build generates matching Light-mode image files under `dist/assets/light/` and the Light-mode stylesheets under `dist/light/`. To provide different artwork for Light mode, place the approved file under `tools/light-artwork/` using the same relative path and dimensions as the original. Palette and photo treatments are authored in `tools/light-overrides.css`.
+The header theme switch remembers Dark, Light or High Contrast across pages. Dark mode uses the original artwork under `dist/assets/`. The build generates matching Light-mode image files under `dist/assets/light/` and the Light-mode stylesheets under `dist/light/`. To provide different artwork for Light mode, place the approved file under `tools/light-artwork/` using the same relative path and dimensions as the original. Palette and photo treatments are authored in `tools/light-overrides.css`.
 
 ## Where to make changes
 
 | Area | Source |
 | --- | --- |
 | Page generation, shared footer and most page copy | `tools/build-concept.py` |
-| Fun page and local WebGL tour | `tools/templates/fun.html` and `dist/fun/plant.html` (standalone flat-campus build) |
+| Playground, plant tour, SW-OS and games | `tools/templates/fun.html`, `dist/fun/plant.html` and the modules in `dist/fun/` |
+| Shared design and page refinements | `tools/identity.py`, `tools/refinements/`, `dist/identity/` and `dist/theme.js` |
 | Main navigation, menu hierarchy and search entries | `tools/navigation.py` |
 | Giridhan case study, homepage feature and ABB relationship | `tools/giridhan.py` |
 | Automation catalogue | `tools/automation.py` |
@@ -71,7 +74,7 @@ The header theme switch remembers the selected appearance across pages. Careers 
 | Direct menu links, page bars, company hero, client strip, download links (applied after generation) | `tools/site_updates.py` |
 | Page bars, company hero, client strip, download symbols | `dist/section-nav.*`, `dist/company-hero.*`, `dist/client-marquee.*`, `dist/download-icons.css` |
 | Home page one-section-per-screen scrolling and side dots (desktop) | `dist/home-sections.css`, `dist/home-sections.js` |
-| Careers (independent theme) | `tools/templates/careers.html`, `dist/careers.css`, `dist/careers.js`, `dist/assets/careers/` |
+| Careers | `tools/templates/careers.html`, `dist/careers.css`, `dist/careers.js`, `dist/assets/careers/` |
 | Power overview opening picture | `dist/power-hero.css` |
 | Section divider clean-up (all pages) | `dist/site-polish.css` |
 | Contact page Hairline figure (MIT, local copy in `dist/vendor/hairline/`) | `dist/hairline.css`, `dist/hairline-figures.js` |

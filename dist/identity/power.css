@@ -1,0 +1,25 @@
+html:root body.power-page main {
+  --paper: var(--sw-bg);
+  --tint: var(--sw-surface);
+  --pm-fg: var(--sw-ink);
+  --pm-muted: var(--sw-muted);
+  --pm-rule: var(--sw-line);
+  --pm-fill: var(--sw-signal);
+  --accent: var(--sw-accent);
+  --active: var(--sw-blue);
+  --wash: color-mix(in srgb, var(--sw-blue) 12%, var(--sw-surface));
+}
+
+html.contrast .power-page .power-map .pm-play {
+  color: var(--sw-bg);
+}
+
+/* A shared full-height crop keeps the same lineup in view across themes. */
+.power-page .power-hero-bg img {filter:url(#lineup-white-light)}
+.power-page .power-hero-bg::after {content:none}
+@media(min-width:761px) {
+  .power-page .power-hero-bg {width:53%}
+}
+@media(max-width:760px) {
+  .power-page .power-hero-bg {height:auto;aspect-ratio:1672/941;opacity:1}
+}

@@ -336,8 +336,6 @@ function recordExplorer(section) {
   buttons.forEach((b, i) => (b.onclick = () => select(i, true)));
   panel.querySelector('.rf-repeat').onclick = () => select(current, true);
   section.querySelector('h2').innerHTML = 'Five sources. <span>One operating record.</span>';
-  section.querySelector('.section-copy').textContent =
-    'Select a source to see how the Giridhan team can use it to review a production run.';
   original.replaceWith(panel);
   section.classList.add('rf-ready');
   select(0, false);

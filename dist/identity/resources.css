@@ -1,0 +1,13 @@
+html body main .resource-row { border-color: var(--sw-line); }
+html body main .resource-row h3 { color: var(--sw-ink); }
+html body main .resource-row p { color: var(--sw-muted); }
+html body main .resource-row :is(.resource-meta, .resource-action) {
+  color: var(--sw-blue);
+  border-color: currentColor;
+}
+html body main .resource-row .resource-action:hover { color: var(--sw-accent); }
+html body main .resource-warning {
+  background: var(--sw-surface);
+  color: var(--sw-ink);
+  border-left-color: var(--sw-accent);
+}

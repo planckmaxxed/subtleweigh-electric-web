@@ -1,0 +1,77 @@
+/* Preserve class colours on the dark pixel art and tint each class for daylight. */
+:root {
+  --accent:var(--accent-source,#34f2fb);
+  --bg:var(--sw-bg);
+  --paper:var(--sw-ink);
+  --line:var(--sw-line);
+  --pale:var(--sw-muted);
+}
+:is(.item,th,td)[style] { --ink:var(--class-source) }
+html.light { color-scheme:light }
+html.light body { --accent:color-mix(in srgb,var(--accent-source,#891b39) 43%,black) }
+html.light :is(.item,th,td)[style] { --ink:color-mix(in srgb,var(--class-source) 43%,black) }
+html.light .identity { --accent:var(--accent-source); color:#fff }
+html.light.ascii h1 canvas { filter:invert(1) }
+html.contrast body { --accent:var(--sw-accent) }
+html.contrast :is(.item,th,td)[style] { --ink:var(--sw-blue) }
+html.contrast .art:before { display:none }
+html.contrast .diamonds i:not(.lit) { background:transparent; outline:1px solid currentColor }
+html.contrast.ascii .diamonds i:not(.lit) { outline:0 }
+html:is(.light,.contrast) :is(.item,dialog,#speech,#buddy[aria-expanded=true] .walker:before,footer,tr>:first-child) {
+  background:var(--sw-surface);
+}
+html:is(.light,.contrast) :is(.item,dialog,.row,.statTitle,table,kbd,#show) { color:var(--paper) }
+html:is(.light,.contrast) :is(p,#mission,#projectQuestion,.eyebrow em,.item:not([aria-pressed=true]) small,.legend,footer,#render:not([aria-checked=true]),.diamonds,#application small,#links button,#attachments button) { color:var(--pale) }
+html:is(.light,.contrast) :is(.item:not([aria-pressed=true]):not(:hover),dialog,kbd,#application input,#application textarea) { border-color:var(--sw-edge) }
+html:is(.light,.contrast) .item[aria-pressed=true] { background:color-mix(in srgb,var(--ink) 10%,var(--bg)); border-color:var(--ink) }
+html:is(.light,.contrast) :is(tbody tr:hover,#hide,#closeApplication) { background:var(--bg) }
+html:is(.light,.contrast) #profile .statTitle {color:var(--accent)}
+html:is(.light,.contrast) .primary { color:var(--sw-on) }
+html:is(.light,.contrast) #application :is(input,textarea)::placeholder { color:var(--pale) }
+html:is(.light,.contrast) #workError { color:var(--sw-accent) }
+html.light .robot .glass { fill:var(--bg) }
+html.light .diamonds i:not(.lit) { background:var(--sw-line) }
+html.light.ascii .diamonds i:not(.lit) { background:none }
+html:is(.light,.contrast) .row:after { background:repeating-linear-gradient(90deg,var(--sw-line) 0 2px,transparent 2px 6px) }
+html:is(.light,.contrast) #application :is(input,textarea):user-invalid { border-color:var(--sw-accent) }
+
+/* Size the animated brand independently of the small game icons. */
+html[data-page="careers"] .sw-mark-slot {
+  width:56px; height:64px;
+}
+.sw-header .sw-mark-slot :is(.sw-monogram,img,canvas) {
+  width:100%; height:100%; object-fit:contain;
+}
+.ascii .sw-mark-slot:has(canvas) .sw-monogram {display:none}
+html[data-page="careers"] .sw-header .sw-bar {width:100%;max-width:1640px}
+@media(min-width:1051px) and (max-width:1150px) {
+  html[data-page="careers"] .sw-header .sw-bar {gap:7px;padding-inline:9px}
+  html[data-page="careers"] .sw-header .sw-categories {gap:9px}
+  html[data-page="careers"] .sw-header .sw-category {font-size:12px}
+  html[data-page="careers"] .sw-bar .global-brand {font-size:20px;gap:6px}
+  .sw-review .sw-browse {width:38px}
+  .sw-review .sw-browse svg {display:none}
+}
+@media(min-width:1211px) and (max-width:1520px) {
+  html[data-page="careers"] .sw-header .sw-bar {gap:14px;padding-inline:16px}
+  html[data-page="careers"] .sw-header .sw-categories {gap:13px}
+  html[data-page="careers"] .sw-header .sw-category {font-size:14px}
+}
+@media(min-width:1211px) and (max-width:1300px) {
+  .sw-review .sw-run {display:none}
+  .sw-review .sw-browse {border-right:0}
+  html[data-page="careers"] .sw-tools {gap:2px}
+}
+@media(min-width:1301px) {
+  html[data-page="careers"] .sw-bar .global-brand {font-size:26px;gap:12px}
+}
+@media(min-width:1521px) {
+  html[data-page="careers"] .sw-header .sw-bar {gap:20px;padding-inline:clamp(15px,calc(50vw - 745px),64px)}
+  html[data-page="careers"] .sw-categories {gap:18px}
+}
+@media(max-width:760px) {
+  html[data-page="careers"] .sw-mark-slot {width:44px;height:50px}
+}
+@media(max-width:375px) {
+  html[data-page="careers"] .sw-mark-slot {width:36px;height:42px}
+}

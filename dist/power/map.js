@@ -148,7 +148,7 @@ function mount(section) {
         const link = document.createElement('a');
         link.className = 'pw-link';
         link.href = url;
-        link.textContent = label + ' ↗';
+        link.textContent = label;
         return link;
       }),
     );

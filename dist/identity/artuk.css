@@ -1,0 +1,21 @@
+html body.artuk-page main {
+  --ak-paper: var(--sw-bg);
+  --ak-ink: var(--sw-ink);
+  --ak-text: var(--sw-muted);
+  --ak-rule: var(--sw-line);
+  --ak-live: var(--sw-blue);
+  --ak-focus: var(--sw-blue);
+  --ak-red: var(--sw-accent);
+}
+.artuk-page main section header {
+  display: block;
+}
+.artuk-page main .ak-studio {
+  --halo: var(--sw-glow);
+  --rim: color-mix(in srgb, var(--sw-blue) 55%, transparent);
+  --bounce: color-mix(in srgb, var(--sw-blue) 40%, transparent);
+}
+html.contrast .artuk-page main .ak-primary {
+  background: var(--sw-signal);
+  color: var(--sw-bg);
+}

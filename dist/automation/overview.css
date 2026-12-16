@@ -51,7 +51,6 @@ html body.automation-page #main > section {
   padding: clamp(26px, 4vh, 60px) 0 !important;
   position: relative;
   border: none;
-  border-bottom: 1px solid var(--rule);
   background: var(--base);
   color: var(--fg);
 }
@@ -255,16 +254,13 @@ html body.automation-page #main > section {
   position: absolute;
   inset: -28% -12% -25%;
   z-index: -2;
-  background: radial-gradient(ellipse closest-side, #373a85a8, transparent);
-}
-html.light .au-studio:before {
-  background: radial-gradient(ellipse closest-side, #d2d8ef, transparent);
+  background: radial-gradient(ellipse closest-side, var(--sw-glow), transparent);
 }
 html.light .au-studio .au-object:before {
   opacity: 0.38;
 }
 html.light body.automation-page #main :is(#overview, #remote-io, #configurations) {
-  background: linear-gradient(168deg, #fff 11%, #f1f2fa 77%, #fcfcff);
+  background: linear-gradient(168deg, var(--sw-bg) 11%, var(--sw-surface) 77%, var(--sw-bg));
 }
 /* Three-bay DCS studio view, cropped to the roof and plinth. */
 #overview .au-studio {
@@ -347,7 +343,6 @@ html.light body.automation-page #main :is(#overview, #remote-io, #configurations
 }
 .au-related a {
   display: grid;
-  grid-template-columns: 1fr auto;
   align-items: center;
   gap: 6px 14px;
   border-top: 1px solid var(--rule);
@@ -361,13 +356,6 @@ html.light body.automation-page #main :is(#overview, #remote-io, #configurations
 }
 .au-related a:hover {
   color: var(--accent);
-}
-.au-related a:after {
-  content: '↗';
-  grid-column: 2;
-  grid-row: 1/3;
-  color: var(--accent);
-  font-size: 24px;
 }
 .automation-page #main .au-related a span {
   font-size: 12px;

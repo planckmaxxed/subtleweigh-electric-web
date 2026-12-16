@@ -38,9 +38,9 @@ def hero():
     </div></section>'''
 
 
-def heading(number, title, lead):
+def heading(number, title):
     return f'''<div class="j-heading"><div><p class="j-label">0{number} &nbsp; / &nbsp; {STAGES[number-1][1]}</p>
-    <h2>{title}</h2></div><p class="j-lead">{lead}</p></div>'''
+    <h2>{title}</h2></div></div>'''
 
 
 def controls(items, label):
@@ -67,7 +67,7 @@ def requirements():
         ('control-duty', 'How should it operate?', 'We agree on the feed-rate target, operating sequence, interlocks and what the operator needs to see on screen.'),
     ]
     return f'''<section class="journey" id="requirements"><div class="journey-inner">
-    {heading(1, 'Define the requirement.', 'We start with the material, the plant and the people who run it. Three questions define the project scope.')}
+    {heading(1, 'Define the requirement.')}
     <div class="j-split">
       <div class="j-choices">{choices(questions)}</div>
       <figure class="plant-figure"><div class="plant-model"></div><figcaption aria-live="polite"></figcaption></figure>
@@ -85,15 +85,15 @@ def build():
     cards = ''.join(f'''<article><div class="j-art" aria-hidden="true"></div>
         <h3><small>0{i}</small>{title}</h3><p>{copy}</p></article>''' for i, (title, copy) in enumerate(branches, 1))
     return f'''<section class="journey" id="build"><div class="journey-inner">
-    {heading(3, 'Build and integrate.', 'Once the design is approved, our panel builders and software engineers work in parallel. Their work comes together in one system test.')}
+    {heading(3, 'Build and integrate.')}
     <div class="j-branches">{cards}</div>
-    <div class="j-foot"><a href="index.html#engineering">Explore our manufacturing facility ↗</a><a href="#testing">See the integrated test ↓</a></div>
+    <div class="j-foot"><a href="index.html#engineering">Explore our manufacturing facility ↗</a><a href="#testing">See the integrated test</a></div>
     </div></section>'''
 
 
 def testing():
     return f'''<section class="journey" id="testing"><div class="journey-inner">
-    {heading(4, 'Test the complete system.', 'After electrical inspection, we test signals and commands across the equipment, controller and operator screen.')}
+    {heading(4, 'Test the complete system.')}
     <div class="j-test-menu">{controls(['Start motor', 'Simulate fault', 'Verify measurement'], 'Select a simulated factory test')}<span>Illustrative simulation</span></div>
     <div class="j-test"><noscript>We check the signal mapping, commands, interlocks, alarms and operator indications.</noscript></div>
     <div class="j-outcome"><div aria-live="polite"><h3></h3><p></p></div><button type="button" class="j-replay">Replay test ↻</button></div>
@@ -109,7 +109,7 @@ def commissioning():
         ('support', 'Ongoing support', 'We agree on a support contact and provide technical assistance for the delivered equipment and software.'),
     ]
     return f'''<section class="journey" id="commissioning"><div class="journey-inner">
-    {heading(5, 'Commission and hand over.', 'We verify operation with your team and hand over the records and support contacts agreed in the project scope.')}
+    {heading(5, 'Commission and hand over.')}
     <div class="j-split"><div class="j-choices">{choices(steps)}</div>
     <figure class="plant-figure"><div class="plant-model"></div><figcaption aria-live="polite"></figcaption></figure></div>
     <div class="j-enquiry"><div><h3>Tell us what your plant needs to do.</h3>

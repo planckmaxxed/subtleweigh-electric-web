@@ -79,15 +79,16 @@
       <clipPath id="controller-outline" clipPathUnits="objectBoundingBox">
         <path transform="scale(.000651042 .000976563)" d="M212 268Q212 260 221 258L242 252Q253 226 284 226L903 233Q942 233 942 272V697Q942 732 905 732L280 743Q250 743 240 716L212 700V621L233 613V337L212 332ZM979 232Q979 210 997 209L1016 206 1038 213 1116 201 1190 223 1195 230V251L1312 285 1369 277 1453 304 1459 312V365L1412 377V584L1456 600V678L1354 706Q1331 749 1297 731L994 603Q979 595 979 568Z"/>
       </clipPath>
-      <clipPath id="mcc-outline" clipPathUnits="objectBoundingBox">
-        <path transform="scale(.000602773 .001054852)" d="M547 205H1589V714H547Z"/>
-      </clipPath>
+      <!-- MCC OUTLINE -->
+      <filter id="client-type" color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 9 -1 0 -1 0" divisor="5" preserveAlpha="true"/>
+      </filter>
       <filter id="client-colour" color-interpolation-filters="sRGB">
         <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -5 -5 -5 15 0"/>
       </filter>
       <filter id="client-ink" color-interpolation-filters="sRGB">
         <!-- Remove the paper from the client artwork and lift dark inks on navy. -->
-        <feColorMatrix values=".52 0 0 0 .46  0 .57 0 0 .42  0 0 .62 0 .38  -.76 -.76 -1.24 2.76 0"/>
+        <feColorMatrix values=".48 0 0 0 .5  0 .54 0 0 .45  0 0 .57 0 .42  -.88 -.88 -.94 2.7 0"/>
       </filter>
     </defs>
   </svg>
