@@ -49,4 +49,6 @@ def finish(root):
         html = re.sub(r'<script src="navigation[.]js[^"]*"(?: defer)?></script>', navigation, html)
         links = ''.join(f'<link rel="stylesheet" href="{version(file)}">' for file in assets)
         links += f'<script type="module" src="{version("weighing/monograms.js")}"></script>'
+        if name == 'solutions':
+            links += f'<script type="module" src="{version("solutions-loop.js")}"></script>'
         page.write_text(html.replace('</head>',links+'</head>'))
