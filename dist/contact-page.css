@@ -57,3 +57,13 @@ html body main .enquiry-aside h2::before{display:none!important}
 html body main .enquiry-aside .note{background:#0a081566!important;border:1px solid #ffffff1a!important;border-radius:14px!important}
 html body main .enquiry-form{border:1px solid transparent!important;border-radius:22px!important;background:linear-gradient(#120f24,#120f24) padding-box,linear-gradient(135deg,#8b5cf6,#ffffff10 45%,#8b5cf655) border-box!important;padding:36px!important}
 }
+
+html body .brief-review,html body .brief-review pre {border-radius:0}
+@media print {
+  @page {margin:18mm}
+  html:has(#brief-review:not([hidden])) body {background:white!important;color:#0d182d!important}
+  body:has(#brief-review:not([hidden])) :is(*:not(:has(#brief-review),#brief-review,#brief-text)) {display:none!important}
+  body:has(#brief-review:not([hidden])) :is(*:has(#brief-review),#brief-review,#brief-text) {display:block!important;position:static!important;width:auto!important;height:auto!important;max-height:none!important;max-width:none!important;overflow:visible!important;background:white!important;color:#111c35!important;padding:0!important;margin:0!important;border:0!important;transform:none!important}
+  body #brief-review:not([hidden]) #brief-text {white-space:pre-wrap;overflow-wrap:anywhere;font:11pt/1.6 Manrope,Arial,sans-serif}
+  #brief-text::first-line {font-size:16pt;font-weight:700;color:#25497b}
+}

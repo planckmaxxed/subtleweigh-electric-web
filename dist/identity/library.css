@@ -111,3 +111,33 @@ html[data-page] body dialog.reader[open] {display:flex;flex-direction:column;hei
   .lib-view .doc-actions {gap:0 14px}
   .lib-view .doc-actions a:last-child {white-space:nowrap}
 }
+
+/* Document actions stay outside the page viewport. */
+html[data-page] body dialog.reader.expanded[open] {width:100vw;height:100dvh;max-height:100dvh;border:0}
+.reader .lib-bar strong {flex:1;line-height:1.25}
+.reader .lib-controls {justify-content:center}
+.reader .reader-actions {border-top:1px solid var(--sw-line)}
+.reader .reader-scale {min-width:4ch;text-align:center;font-variant-numeric:tabular-nums}
+.reader .lib-page {display:grid;grid-template-columns:minmax(0,1fr);align-items:safe center;overflow-anchor:none}
+.reader .lib-page :is(img,canvas) {justify-self:safe center;user-select:none}
+@media(max-width:650px),(max-height:510px) {
+  html[data-page] body dialog.reader[open] {width:100vw;height:100dvh;max-height:100dvh;border:0}
+  .reader .lib-bar button:first-of-type {display:none}
+  .reader .lib-bar {padding:5px 10px}
+  .reader .lib-controls {padding:4px;gap:4px;font-size:12px}
+  .reader .lib-controls :is(button,a,select) {padding:5px 7px;font-size:12px;min-height:36px}
+  .reader .lib-controls select {flex:0 0 68px}
+  .reader .lib-page {padding:6px}
+  .reader .reader-actions [role=status]:empty {display:none}
+  .reader .lib-controls button:is([aria-label=Previous],[aria-label=Next]) {font-size:0;min-width:32px}
+  .reader button:has(+select)::before,.reader select + button::before {font-size:18px;content:"‹";padding:0 4px}
+  .reader select + button::before {content:"›"}
+}
+@media(min-width:510px) and (max-height:510px) {
+  .reader .lib-bar strong {font-size:12px}
+  .reader:has(select) .lib-bar strong {display:none}
+  .reader:has(select) .lib-bar {position:absolute;inset:0 0 auto auto}
+  .reader:has(select) .lib-bar + .lib-controls {padding-right:85px}
+  .reader .lib-bar {padding:2px 8px}
+  .reader .lib-controls {padding:2px}
+}

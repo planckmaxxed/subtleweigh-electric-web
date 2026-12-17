@@ -7,6 +7,15 @@ from applications import GUIDES
 
 BROCHURES = dict(ws400=9,liw=9,sff=5,rvf=5,bw=10,sfm=5,blms=5,swc64=5)
 TOPICS = {
+ 'ws400': {2:'Applications',3:'Variants and operation',4:'Component drawing',5:'Technical data',6:'General arrangement drawings',7:'Dimensions',8:'Model codes',9:'Hopper types'},
+ 'bw': {2:'Applications',3:'Variants and operation',4:'Component drawing',5:'Technical data',6:'General arrangement drawings',7:'1M1 and 1M2',8:'2M1 and 2M2',9:'BWP',10:'Model codes'},
+ 'liw': {2:'Applications',3:'Construction',4:'Variants and operation',5:'Technical data',6:'LIW160C16 and LIW200C20',7:'LIW250C25 and LIW315C35',8:'Model codes',9:'General arrangement drawings'},
+ 'swc64': {2:'Overview and key features',3:'Product data',4:'Digital and analog I/O',5:'Contact'},
+ 'sff': {2:'Applications',3:'Construction',4:'Variants and dimensions',5:'Technical data'},
+ 'sfm': {2:'Applications',3:'Construction',4:'Variants and dimensions',5:'Technical data'},
+ 'blms': {2:'Applications',3:'Construction and variants',4:'Mounting drawings',5:'Model types'},
+ 'rvf': {2:'Applications',3:'Construction',4:'Variants',5:'Dimensional drawings'},
+ 'slides': {2:'Where WS-400 fits',3:'How the weighfeeder works',4:'Engineering highlights',5:'Variants and model selection',6:'Technical envelope',7:'Why WS-400',8:'Process flow indication'},
  'lt': {4:'PCC power control centre',5:'MCC motor control centre',6:'VFD variable frequency drive',7:'APFC automatic power factor correction',8:'DGSP generator synchronisation and load sharing',9:'LDB lighting distribution boards',10:'Bus duct and flexible busbars'},
  'profile':dict(enumerate(['Company overview','Clients','Capabilities','ABB ArTu K','PCC and MCC','APFC','Drive panels and integrated weighing','PLC and DCS','Turnkey delivery','Manufacturing','Electrical assembly','Amada machinery','Fabrication','Surface treatment','Quality and testing','Busbars','Automation','Sponge iron and DRI','Casting, rolling and wire rod','Power generation and water','Contact'],3))
 }

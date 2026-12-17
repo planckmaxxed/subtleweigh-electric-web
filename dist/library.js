@@ -220,6 +220,21 @@
     try {
       await import('./vendor/library/jszip.min.js');
       const zip=new window.JSZip();
+      // Keep the selected originals byte-for-byte intact, including signed files.
+      const contents=selected.map(d=>{
+        const name=d.url.split('/').pop();
+        const row=el('li'),a=link(d.title,name);
+        row.append(a,el('small',d.format+' · '+size(d.size)+' · '+name));
+        return row.outerHTML;
+      }).join('');
+      zip.file('00-Contents.html',`<!doctype html><html lang="en"><meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1"><title>Subtleweigh Electric | Project pack</title>
+        <style>body{background:#090c16;color:white;font:16px/1.6 Arial,sans-serif;max-width:48rem;margin:5vh auto;padding:4vw}
+        header{color:#a3c7ff;border-left:4px solid #ff4075;padding-left:1em;letter-spacing:.15em}
+        h1{font-weight:400;font-size:2.6rem}ol{padding:0;list-style:none}li{border-top:1px solid #566480;padding:1em 0}
+        a{color:inherit;font-size:1.2rem;text-underline-offset:4px}small{display:block;color:#a3c7ff;overflow-wrap:anywhere}
+        @media print{body,header,small{background:white;color:#102345}li{break-inside:avoid}}</style>
+        <header>SUBTLEWEIGH ELECTRIC</header><h1>Project pack</h1><ol>${contents}</ol></html>`);
       for (const d of selected) {
         const response=await fetch(d.url);
         if (!response.ok) throw Error('File unavailable');
@@ -257,16 +272,39 @@
     const position=el('select');position.setAttribute('aria-label','Go to page');
     for(let i=1;i<=d.pages;i++) position.add(new Option('',i));
     position.onchange=()=>{number=Number(position.value);render();};
+    previous.setAttribute('aria-label','Previous');next.setAttribute('aria-label','Next');
     if(d.pages>1) tools.append(previous,position,next);
-    const out=button('−',()=>{zoom-=0.25;render();}),into=button('+',()=>{zoom+=0.25;render();});
+    let fit=d.format==='PPTX'?'page':'width';
+    const adjust=delta=>{zoom=Math.max(.25,Math.min(4,zoom+delta));fit='custom';render(true);};
+    const out=button('−',()=>adjust(-.25)),into=button('+',()=>adjust(.25));
+    const scaleLabel=el('output','','reader-scale');
+    const fitButton=button('Fit page',()=>{fit=fit==='width'?'page':'width';render();});
+    const expand=button('Expand',()=>{
+      const wide=dialog.classList.toggle('expanded');
+      expand.textContent=wide?'Restore':'Expand';
+      expand.setAttribute('aria-pressed',String(wide));
+      render(true);
+    });
+    bar.insertBefore(expand,bar.lastChild);
+    body.tabIndex=0;
+    body.setAttribute('aria-label','Document page');
+    body.addEventListener('dblclick',event=>{
+      if(!event.target.matches('canvas,img'))return;
+      const bounds=event.target.getBoundingClientRect();
+      const point=[(event.clientX-bounds.left)/bounds.width,(event.clientY-bounds.top)/bounds.height];
+      fit=zoom>1?'width':'custom';zoom=2;render(true,point);
+    });
     out.setAttribute('aria-label','Zoom out'); into.setAttribute('aria-label','Zoom in');
     const original=link('Open file',d.url);original.target='_blank';original.rel='noopener';
-    tools.append(out,into,download(d),share(d,()=>number),original,status);
-    dialog.append(bar,tools,body); document.body.append(dialog);show(dialog);
-    const compact=matchMedia('(max-width:650px)');
+    tools.append(out,scaleLabel,into,fitButton);
+    const actions=el('div','','lib-controls reader-actions');
+    actions.append(download(d),share(d,()=>number),original,status);
+    dialog.append(bar,tools,body,actions); document.body.append(dialog);show(dialog);
+    const compact=matchMedia('(max-width:650px), (max-height:510px)');
     function labelPages() {
       [...position.options].forEach((o,i)=>{
         const topic=d.topics[i+1];
+        o.title=topic||'';
         o.text=(i+1)+' / '+d.pages+(topic&&!compact.matches?' · '+topic:'');
       });
     }
@@ -281,31 +319,50 @@
         const url=new URL(location.href);url.searchParams.delete('doc');url.searchParams.delete('page');history.replaceState(null,'',url);
       }
     };
-    async function render() {
+    async function render(hold=false,point) {
       const seq=++revision;
+      const center=point||[(body.scrollLeft+body.clientWidth/2)/body.scrollWidth,
+                    (body.scrollTop+body.clientHeight/2)/body.scrollHeight];
       renderTask?.cancel();
       position.value=number;
-      if(d.format==='PDF') original.href=d.url+'#page='+number;previous.disabled=number<=1;next.disabled=number>=d.pages;
-      out.disabled=zoom<=0.5;into.disabled=zoom>=3;
-      const width=Math.max(200,body.clientWidth-32)*zoom;
-      body.replaceChildren();body.scrollTop=0;body.scrollLeft=0;
-      if(!d.pages) {
-        const image=el('img'); image.alt=d.title;image.src=d.url;image.style.width=width+'px';body.append(image);return;
-      }
-      status.textContent='Loading…';
-      if(!pdf)return;
+      if(d.format==='PDF') original.href=d.url+'#page='+number;
+      previous.disabled=number<=1;next.disabled=number>=d.pages;
+      if(d.pages&&!pdf){status.textContent='Loading…';return;}
       try {
-        const page=await pdf.getPage(number);
+        let image,page;
+        if(d.pages) page=await pdf.getPage(number);
+        else {
+          image=new Image();image.alt=d.title;image.src=d.url;
+          await image.decode();
+        }
         if(seq!==revision)return;
-        const scale=width/page.getViewport({scale:1}).width;
-        const viewport=page.getViewport({scale:scale*Math.min(2,devicePixelRatio)});
+        const native=page?page.getViewport({scale:1}):{width:image.naturalWidth,height:image.naturalHeight};
+        const inset=2*parseFloat(getComputedStyle(body).paddingLeft);
+        const space=body.clientWidth-inset;
+        if(fit==='page')zoom=Math.min(1,(body.clientHeight-inset)*native.width/native.height/space);
+        if(fit==='width')zoom=1;
+        const width=Math.floor(space*zoom);
+        const scale=width/native.width;
+        scaleLabel.textContent=Math.round(zoom*100)+'%';
+        fitButton.textContent=fit==='width'?'Fit page':'Fit width';
+        out.disabled=zoom<=.25;into.disabled=zoom>=4;
+        const display=item=>{
+          item.style.width=width+'px';
+          body.replaceChildren(item);
+          body.scrollLeft=hold?center[0]*body.scrollWidth-body.clientWidth/2:0;
+          body.scrollTop=hold?center[1]*body.scrollHeight-body.clientHeight/2:0;
+          status.textContent=d.format==='PPTX'?'Static preview':'';
+        };
+        if(image){display(image);return;}
+        const density=Math.min(2,devicePixelRatio,Math.sqrt(15000000*native.width/native.height)/width);
+        const viewport=page.getViewport({scale:scale*density});
         const canvas=el('canvas');canvas.width=viewport.width;canvas.height=viewport.height;
         canvas.style.width=width+'px';canvas.setAttribute('aria-label',d.title+', page '+number);
-        body.append(canvas);
+
         renderTask=page.render({canvasContext:canvas.getContext('2d'),viewport});
         await renderTask.promise;
-        if(seq===revision) status.textContent=d.format==='PPTX'?'Static preview':'';
-      } catch { if(seq===revision) status.textContent='Preview unavailable. Open the original file.'; }
+        if(seq===revision) display(canvas);
+      } catch { if(seq===revision){body.replaceChildren();status.textContent='Preview unavailable. Open the original file.';} }
     }
     render();
     if(!d.pages)return;
