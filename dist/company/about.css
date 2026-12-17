@@ -687,3 +687,52 @@ html.contrast #contact::before {
     padding-inline: clamp(5px, 1vw, 10px) !important;
   }
 }
+
+/* A quiet ellipsis, with a hint of the three phases on interaction. */
+.about-page .co-mystery {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: content-box;
+  width: 28px;
+}
+.co-mystery circle {
+  --step: 0;
+  --phase: #ff617d;
+  fill: currentColor;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.co-mystery circle:nth-child(2) { --step: 1; --phase: #50e1ff; }
+.co-mystery circle:nth-child(3) { --step: 2; --phase: #ffd354; }
+html.light .co-mystery circle:nth-child(1) { --phase: #ad1643; }
+html.light .co-mystery circle:nth-child(2) { --phase: #007a93; }
+html.light .co-mystery circle:nth-child(3) { --phase: #926000; }
+.co-mystery:is(:hover, :focus-visible, [aria-current="location"]) circle { fill: var(--phase); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .co-mystery circle {
+    animation: co-reveal 3.6s ease-in-out calc(var(--step) * .32s) infinite backwards;
+  }
+  .co-mystery:is(:hover, :focus-visible) circle {
+    animation: co-wave 1.25s ease-in-out calc(var(--step) * .14s) infinite;
+  }
+  .co-mystery[aria-current="location"] circle {
+    animation: co-phase 1.8s ease-in-out calc(var(--step) * .26s) infinite;
+  }
+}
+@keyframes co-reveal {
+  0%, 83%, 100% { opacity: .22; transform: scale(.65); }
+  6% { opacity: 1; transform: scale(1.12); }
+  10%, 75% { opacity: 1; transform: scale(1); }
+}
+@keyframes co-wave {
+  0%, 60%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-3.5px); }
+  48% { transform: translateY(1.5px); }
+}
+@keyframes co-phase {
+  0%, 55%, 100% { transform: scaleY(1); }
+  26% { transform: scaleY(2.5); }
+}
