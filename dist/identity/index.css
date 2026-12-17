@@ -30,7 +30,7 @@ html[data-page] body #main #controller .product-photo {
   filter:drop-shadow(0 10px 16px var(--sw-glow))
 }
 html[data-page] body #main :is(.manufacturing-area,.manufacturing-tabs button[aria-selected=true],.enquiry-card-go,.sectors a:hover) {color:var(--sw-blue)!important}
-html[data-page] body #main .enquiry-card:hover {border-color:var(--sw-blue)!important}
+html[data-page] body #main .enquiry-card:is(:hover,:focus-visible) {border-color:var(--sw-blue)!important}
 html[data-page] body #main .product-select button:not([aria-pressed=true]) {border-color:var(--sw-edge);color:var(--sw-ink)}
 html[data-page] body #main :is(.research article p,.manufacturing-tabs button:not([aria-selected=true])) {color:var(--sw-muted)}
 html[data-page] body #main .site-story-link {color:white!important;background:#080b14b0}
@@ -47,4 +47,98 @@ html[data-page] .home-page .power-story > img {
     width:141%; max-width:none; margin:-7% 0 -8% -42%;
     --studio-end:90%;
   }
+}
+
+/* Each project area is a single link. The drawings share a mounting plane. */
+#contact.contact-section { padding-block:clamp(48px,7vh,84px); }
+#contact .eyebrow { text-transform:uppercase; margin-bottom:18px; }
+#contact #brief-heading { max-width:none; text-wrap:balance; margin:0; }
+#contact .brief-intro { margin:14px 0 0; font-size:17px; line-height:1.5; color:var(--sw-muted); }
+#contact .brief-defs { position:absolute; }
+#contact .enquiry-cards {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  margin-top:clamp(28px,4.5vh,48px);
+  gap:clamp(14px,1.45vw,24px);
+}
+#contact .enquiry-card {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:clamp(20px,2vw,32px) clamp(14px,1.6vw,26px) 26px;
+  text-align:center;
+  border:1px solid;
+  text-decoration:none;
+  transition:border-color .2s ease;
+}
+#contact .brief-art {
+  --front:color-mix(in srgb,var(--sw-ink) 5%,var(--sw-surface));
+  --roof:color-mix(in srgb,var(--sw-ink) 14%,var(--sw-surface));
+  --side:var(--sw-bg);
+  --edge:var(--sw-edge);
+  --deck:var(--sw-surface);
+  display:block;
+  width:clamp(130px,11vw,168px);
+  height:auto;
+  fill:none;
+  stroke:var(--sw-ink);
+  stroke-width:1.3;
+  stroke-linejoin:round;
+  margin-bottom:20px;
+}
+html.light #contact .brief-art { --front:white; --roof:#fcfbfa; --side:#dedcdf; }
+#contact .brief-highlight {stroke:var(--sw-accent);stroke-width:2.2}
+#contact .enquiry-card h3 {
+  font-size:clamp(21px,1.8vw,28px);
+  font-weight:500;
+  line-height:1.2;
+  letter-spacing:-.04em;
+  margin:0;
+}
+#contact .brief-detail {
+  font-size:16px;
+  line-height:1.5;
+  max-width:28ch;
+  color:var(--sw-muted);
+  margin:10px 0 22px;
+  text-wrap:balance;
+}
+#contact .enquiry-card-go {
+  margin-top:auto;
+  font-size:15px;
+  font-weight:550;
+  text-decoration:underline;
+  text-underline-offset:6px;
+  text-decoration-color:var(--sw-edge);
+}
+#contact .enquiry-card:focus-visible {outline:2px solid var(--sw-blue);outline-offset:3px}
+#contact .enquiry-card:is(:hover,:focus-visible) .enquiry-card-go {text-decoration-color:currentColor}
+@media(prefers-reduced-motion:no-preference) {
+  #contact .brief-art {transition:transform .25s ease}
+  #contact .enquiry-card:is(:hover,:focus-visible) .brief-art {transform:translateY(-4px)}
+}
+@media(max-width:1000px){
+  #contact .enquiry-cards {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #contact .enquiry-card {padding:18px 14px 22px}
+  #contact .brief-art {width:115px;margin-bottom:12px;stroke-width:1.6}
+  #contact .brief-detail {margin:8px 0 14px}
+}
+@media(max-width:600px) {
+  #contact.contact-section {padding-block:36px 44px}
+  #contact .eyebrow {margin-bottom:12px}
+  #contact #brief-heading {font-size:clamp(29px,7.8vw,36px)}
+  #contact .brief-intro {font-size:15px;margin-top:10px}
+  #contact .enquiry-cards {grid-template-columns:1fr;gap:12px;margin-top:22px}
+  #contact .enquiry-card {
+    display:grid;
+    grid-template-columns:clamp(76px,23vw,114px) minmax(0,1fr);
+    column-gap:clamp(12px,4vw,22px);
+    justify-items:start;
+    text-align:left;
+    padding:16px clamp(10px,3.5vw,18px) 19px;
+  }
+  #contact .brief-art {grid-row:1/4;width:100%;margin:0;stroke-width:1.8}
+  #contact .enquiry-card h3 {font-size:20px}
+  #contact .brief-detail {margin:5px 0 10px;font-size:14px;line-height:1.4;text-wrap:wrap;max-width:none}
+  #contact .enquiry-card-go {font-size:14px;text-underline-offset:4px}
 }
