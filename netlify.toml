@@ -1,0 +1,9 @@
+# Static site: a standard-library Python generator rewrites the HTML in dist/.
+# dist/ also holds authored CSS, JS and assets, so it must not be cleaned first.
+[build]
+  command = "python3 -B tools/build-concept.py"
+  publish = "dist"
+
+[build.environment]
+  # The page generator requires Python 3.10 or newer.
+  PYTHON_VERSION = "3.13"
