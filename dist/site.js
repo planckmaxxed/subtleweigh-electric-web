@@ -28,8 +28,21 @@ if(form){
  function updateHint(){hint.textContent={Power:'Useful starting points: single-line diagram, load schedule, motor list, voltage and fault level.',Weighing:'Useful starting points: material, bulk density, feed-rate range, temperature and installation space.',Automation:'Useful starting points: process description, I/O list, PLC/DCS platform, sequences and communication interfaces.','Complete project':'Useful starting points: process overview, scope boundaries, existing equipment, project location and target schedule.'}[area.value]}
  area.addEventListener('change',updateHint);updateHint();
  let brief='';
- form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const d=new FormData(form);brief='PROJECT ENQUIRY · SUBTLEWEIGH ELECTRIC\n\nArea: '+d.get('area')+'\nName: '+d.get('name')+'\nOrganisation: '+d.get('organisation')+'\nEmail: '+d.get('email')+'\nPhone: '+(d.get('phone')||'Not provided')+'\nLocation: '+(d.get('location')||'To be confirmed')+'\n\nRequirements\n'+d.get('requirements')+'\n\nDocuments to attach separately: '+(d.get('documents')||'None listed')+'\n';document.querySelector('#brief-text').textContent=brief;const review=document.querySelector('#brief-review');review.hidden=false;document.querySelector('#open-email').href='mailto:info@subtleweighelectric.com?subject='+encodeURIComponent(d.get('area')+' project enquiry · '+d.get('organisation'))+'&body='+encodeURIComponent(brief);review.scrollIntoView({block:'start',behavior:'instant'});review.focus({preventScroll:true})});
- document.querySelector('#download-brief').addEventListener('click',()=>{if(!brief)return;const url=URL.createObjectURL(new Blob([brief],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='subtleweigh-project-brief.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);document.querySelector('#brief-status').textContent='Download prepared. Nothing has been sent.'});
+ form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const d=new FormData(form);brief='PROJECT ENQUIRY · SUBTLEWEIGH ELECTRIC\n\nArea: '+d.get('area')+'\nName: '+d.get('name')+'\nOrganisation: '+d.get('organisation')+'\nEmail: '+d.get('email')+'\nPhone: '+(d.get('phone')||'Not provided')+'\nLocation: '+(d.get('location')||'To be confirmed')+'\n\nRequirements\n'+d.get('requirements')+'\n\nDocuments to attach separately: '+(d.get('documents')||'None listed')+'\n';document.querySelector('#brief-text').textContent=brief;const review=document.querySelector('#brief-review');review.hidden=false;
+ const button=document.querySelector('#submit-enquiry'), edit=document.querySelector('#edit-brief')
+ const title=document.querySelector('#brief-title'), note=title.nextElementSibling
+ button.textContent='Submit enquiry'
+ title.textContent='Your brief is ready to review.'
+ note.hidden=false
+ d.set('kind','enquiry')
+ submitReview({button,edit,status:document.querySelector('#brief-status'),data:d,onSuccess(){
+   title.textContent='Thank you for your enquiry.'
+   note.hidden=true
+   form.reset()
+   updateHint()
+ }})
+ review.scrollIntoView({block:'start',behavior:'instant'});review.focus({preventScroll:true})});
+ document.querySelector('#download-brief').addEventListener('click',()=>{if(!brief)return;const url=URL.createObjectURL(new Blob([brief],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='subtleweigh-project-brief.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
  document.querySelector('#edit-brief').addEventListener('click',()=>{document.querySelector('#brief-review').hidden=true;form.elements.requirements.focus()});
  form.addEventListener('input',()=>{document.querySelector('#brief-review').hidden=true});
 }

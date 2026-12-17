@@ -95,12 +95,23 @@ Publish the **contents of `dist/`** on a static web host, preserving filenames a
 
 When replacing an older release, remove the retired ABB partner PDF and internal ArTu K artwork from the host and any asset cache. Use a clean release of the current dist tree.
 
-This handoff is source delivery; it does not configure hosting or deploy a production site. Use static hosting settings for this version.
+### Website form delivery
+
+Run `npm ci` for the server dependencies. Netlify builds and publishes the site from main and deploys both endpoints in netlify/functions. The static preview alone cannot accept submissions.
+
+1. Make a private standalone Apps Script from `integrations/WebsiteInbox.gs` under the company Drive owner. In that private copy set OWNER_EMAIL, the two spreadsheet IDs and the folder ID. Use separate sheets named Enquiries and Applications with the headers shown below.
+2. Run setup and authorize the script. Set the resulting SHA-256 fingerprint as SW_INBOX_SHA256 for Netlify production functions and redeploy. Never transfer the raw key from Script Properties.
+3. Run connect once. Check the two time triggers, submit a clearly labelled test to each form and run collectForms to check the sheets, folder and team inboxes. The daily summary runs around 6 pm Kolkata time. The first summary includes rows from initial setup.
+4. The script fetches new items every five minutes. Successful delivery removes the private Netlify payload and leaves a one-way reference for retry protection. A failed delivery retries automatically. Check script executions and the Notification column if delivery stalls. Keep the logs append-only and use filter views rather than sorting or deleting rows, as the summary tracks the last processed row.
+
+Enquiries columns in order are Received (IST), Name, Organisation, Email, Phone, Area, Project location, Requirements, Documents listed, Reference, Notification.
+
+Applications columns in order are Received (IST), Name, Email, Role, Class, Portfolio links, Question, Response, Drive folder, Reference, Notification.
 
 ## Existing behavior to preserve
 
-- Careers has its own class selector, ASCII mode and application review. Applicants can copy their details or open an email draft and attach their files manually. No files are uploaded or stored on a server.
-- The enquiry form prepares a local review/download and opens an email draft. It does **not** send to a backend or upload attachments. Adding submission requires a separate implementation.
+- Careers has its own class selector, ASCII mode and application review. Applicants review details before sending links and up to five files (4 MB combined). Use a link for larger samples.
+- The enquiry form supports review, download and submission. Its documents field lists files to email separately.
 - Navigation search uses the local destination index; it does not search document contents.
 - The Giridhan operating views are supplied presentation screenshots, not live dashboard connections.
 - The homepage lighting illustration, manufacturing galleries and product chapter navigation remain interactive. The navigation overlay deliberately suspends chapter-scrolling input while open.

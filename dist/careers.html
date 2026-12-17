@@ -34,7 +34,7 @@
 <div id="doc-results"></div>
 <nav class="lib-more" aria-label="Online resources"><a href="panels.html">Panel catalogue</a><a href="artuk.html#specifications">ArTu K ratings</a><a href="resources.html#evidence">Test evidence</a><a href="contact.html?product=Technical%20documentation">Request documentation</a></nav></section>
 <nav class="sw-view sw-mobile" id="sw-mobile" data-nav-view="mobile" aria-label="Mobile navigation" hidden><a class="sw-mobile-link" href="power.html">Power</a><a class="sw-mobile-link" href="weighing.html">Weighing</a><a class="sw-mobile-link" href="automation.html">Automation</a><a class="sw-mobile-link" href="industries.html">Industries</a><a class="sw-mobile-link" href="company.html">About us</a><a class="sw-mobile-link" href="careers.html" aria-current="page">Careers</a><a class="sw-mobile-link" href="fun.html">Playground</a><a class="button primary" href="contact.html">Discuss a project</a></nav></div></header><button type="button" class="sw-backdrop" data-nav-backdrop aria-label="Close navigation" tabindex="-1" hidden></button><noscript><nav class="sw-nojs" aria-label="Site pages"><a href="power.html">Power</a><a href="weighing.html">Weighing</a><a href="automation.html">Automation</a><a href="industries.html">Industries</a><a href="company.html">About us</a><a href="fun.html">Playground</a><a href="resources.html">Resources</a><a href="contact.html">Contact</a></nav></noscript>
-<noscript>To apply, email your work and contact details to <a href="mailto:info@subtleweighelectric.com">info@subtleweighelectric.com</a>. Enable JavaScript to explore the six classes.</noscript>
+<noscript>To apply, email your work and contact details to <a href="mailto:jobs@subtleweighelectric.com">jobs@subtleweighelectric.com</a>. Enable JavaScript to explore the six classes.</noscript>
 <main id="main" class="container">
  <section class="list" id="openings">
   <p class="invitation" id="introduce">What if the world brought its hardest engineering problems to <strong>Kolkata?</strong></p>
@@ -150,42 +150,43 @@
     <h2 id="applicationTitle" tabindex="-1"><i></i><span>Your application</span></h2>
     <button aria-label="Close application" id="closeApplication"><svg><use href="#close"/></svg></button>
    </div>
-   <form id="entry" method="dialog">
+   <form id="entry" method="dialog"><input type="text" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true" hidden style="display:none">
     <div class="fields">
-     <label>Full name<input name="fullName" autocomplete="name" required pattern=".*\S.*" placeholder="Your name"></label>
-     <label>Email<input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label>
+     <label>Full name<input name="fullName" maxlength="150" autocomplete="name" required pattern=".*\S.*" placeholder="Your name"></label>
+     <label>Email<input type="email" name="email" maxlength="200" autocomplete="email" required placeholder="you@example.com"></label>
     </div>
     <h4 class="statTitle">Show us your best work</h4>
     <p class="hint">Add a link, attach files or do both. A résumé is optional.</p>
     <div id="links"></div>
     <button type="button" id="addLink">+ Add another link</button>
     <label class="drop">
-     <input type="file" multiple id="files" aria-label="Attach work samples or résumé">
+     <input type="file" accept=".pdf,.docx,.png,.jpg,.jpeg" multiple id="files" aria-label="Attach work samples or résumé">
      <svg aria-hidden="true"><use href="#upload"/></svg>
-     <span><b>Choose files</b> or drop them here<small>ZIP, video, images, résumé or other files</small></span>
+     <span><b>Choose files</b> or drop them here<small>PDF, DOCX, PNG or JPEG · 4 MB total</small></span>
     </label>
-    <small class="fileHint">Files stay on your device until you attach them in your email app.</small>
+    <small class="fileHint">Up to five files. For larger samples or video, add a link. Files upload only when you submit.</small>
     <ul id="attachments" aria-label="Attached files"></ul>
     <p id="workError" role="alert"></p>
     <label class="story"><span id="question"></span> <small>(optional)</small>
-     <textarea name="story" rows="3" placeholder="Tell us about your part in the project."></textarea>
+     <textarea name="story" maxlength="5000" rows="3" placeholder="Tell us about your part in the project."></textarea>
     </label>
     <div class="actions">
-     <small>Send by email after review.</small>
+     <small>Review before submitting.</small>
      <button class="primary">Review application</button>
     </div>
    </form>
    <div id="review" hidden>
     <dl></dl>
-    <p class="hint">Send your application to <strong id="recipient">info@subtleweighelectric.com</strong>.<span id="attachNote"> Remember to attach your files.</span></p>
-    <div class="actions"><button id="edit">Edit application</button><button id="copyDraft">Copy details</button><a id="draft" class="primary">Open email draft</a></div>
-    <small id="copyResult" role="status"></small>
+    <p class="hint">Our hiring team receives your details and files. For help, email <a id="recipient" href="mailto:jobs@subtleweighelectric.com">jobs@subtleweighelectric.com</a>.</p>
+    <div class="actions"><button id="edit">Edit application</button><button id="copyDraft">Copy details</button><button id="draft" type="button" class="primary">Submit application</button></div>
+    <p id="application-status" role="status"></p><small id="copyResult" role="status"></small>
    </div>
   </div>
  </div>
 </dialog>
 <script defer src="library-data.js?v=d23720b2e6d5"></script><script defer src="library.js?v=b275ffec6af3"></script><script defer src="navigation.js?v=86b0e799ad96"></script>
-<script src="careers.js?v=20261215-apply"></script>
+<script src="submit.js"></script>
+<script src="careers.js?v=20261217-submit"></script>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
  <defs stroke="none">
    <path id="sw-curve" d="M 511.730469 178.171875 C 482.601562 156.328125 447.648438 138.304688 406.875 124.109375 C 366.097656 109.917969 327.144531 102.816406 290.011719 102.816406 C 267.4375 102.816406 243.589844 104.644531 218.472656 108.285156 C 193.355469 111.917969 171.867188 118.652344 154.019531 128.488281 C 136.183594 138.308594 127.261719 152.683594 127.261719 171.613281 C 127.996094 188.363281 136.734375 202.199219 153.476562 213.125 C 170.226562 224.050781 192.433594 232.96875 220.109375 239.882812 C 247.78125 246.800781 277.996094 253.171875 310.757812 258.992188 C 342.800781 264.820312 374.476562 271.558594 405.785156 279.210938 C 437.101562 286.855469 465.5 296.683594 490.984375 308.695312 C 516.460938 320.710938 536.851562 336.007812 552.148438 354.582031 C 567.445312 373.148438 575.089844 395.902344 575.089844 422.832031 C 575.089844 462.882812 562.890625 496.5625 538.488281 523.871094 C 514.097656 551.171875 481.691406 571.742188 441.28125 585.582031 C 400.867188 599.410156 356.269531 606.328125 307.488281 606.328125 C 245.585938 606.328125 188.246094 598.140625 135.457031 581.765625 C 82.664062 565.382812 38.066406 537.527344 1.660156 498.203125 L 78.121094 428.300781 C 105.054688 454.507812 137.089844 475.078125 174.222656 490.011719 C 211.363281 504.933594 252.871094 512.390625 298.75 512.390625 C 321.320312 512.390625 345.351562 510.574219 370.832031 506.941406 C 396.324219 503.300781 417.992188 496.199219 435.832031 485.648438 C 453.667969 475.089844 462.589844 459.976562 462.589844 440.308594 C 462.589844 423.558594 453.851562 410.273438 436.375 400.453125 C 418.898438 390.617188 395.777344 382.425781 367.019531 375.871094 C 338.25 369.324219 307.488281 363.496094 274.714844 358.398438 C 239.765625 351.847656 206.632812 344.75 175.328125 337.105469 C 144.019531 329.453125 116.347656 319.257812 92.3125 306.515625 C 68.28125 293.777344 49.351562 276.84375 35.523438 255.722656 C 21.6875 234.605469 14.777344 208.027344 14.777344 175.992188 C 14.777344 141.765625 26.96875 112.277344 51.363281 87.523438 C 75.75 62.769531 108.699219 43.660156 150.207031 30.1875 C 191.707031 16.710938 237.949219 9.972656 288.921875 9.972656 C 320.953125 9.972656 354.449219 13.070312 389.398438 19.253906 C 424.351562 25.445312 457.839844 35.277344 489.875 48.753906 C 521.921875 62.226562 549.230469 79.875 571.804688 101.710938 Z M 511.730469 178.171875 "/>

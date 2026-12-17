@@ -8,4 +8,4 @@ This branch is the Codex static implementation. It does not use Next.js.
 - Preserve supplied artwork and actual operating screenshots; do not replace them with generated approximations.
 - Keep fonts, runtime scripts, images and document downloads local and retain font license notices.
 - Validate changes with npm run build, npm run check and npm test. Inspect layout or interaction changes in the browser at desktop and mobile sizes.
-- Enquiries currently produce a local brief and email draft; there is no submission backend.
+- Enquiries and applications submit after review. Keep Google credentials out of the repository and preserve the private Apps Script setup described in README.md.

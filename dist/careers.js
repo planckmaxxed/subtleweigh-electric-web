@@ -234,6 +234,7 @@ function addLink(){
   const input=document.createElement('input')
   input.type='url'
   input.name='workLink'
+  input.maxLength=1500
   input.placeholder='GitHub, portfolio or video URL'
   input.setAttribute('aria-label','Work link')
   input.pattern='https?://.+'
@@ -288,6 +289,11 @@ entry.onsubmit=e=>{
     links.querySelector('input').focus()
     return
   }
+  if(attachments.length>5||attachments.reduce((n,f)=>n+f.size,0)>4000000||
+    attachments.some(f=>!f.size||!/[.](pdf|docx|png|jpe?g)$/i.test(f.name))){
+    $('#workError').textContent='Use up to five PDF, DOCX, PNG or JPEG files totalling 4 MB or less.'
+    return
+  }
   const list=review.querySelector('dl')
   list.replaceChildren()
   const details=[
@@ -302,19 +308,31 @@ entry.onsubmit=e=>{
     description.textContent=value
     list.append(term,description)
   }
-  // The site's static email workflow can prefill text only. Never read local file contents.
   const b=builds[chosen]
-  const subject='Application – '+b.name+' – '+b.role
   const body=details.filter(([,value])=>value).map(([key,value])=>key+'\n'+value).join('\n\n')
-  $('#attachNote').hidden=!attachments.length
+  data.set('kind','application')
+  data.set('name',data.get('fullName'))
+  data.set('role',b.role)
+  data.set('category',b.name)
+  data.set('question',b.question)
+  for(const file of attachments)data.append('attachment',file)
+  $('#draft').textContent='Submit application'
+  submitReview({button:$('#draft'),edit:$('#edit'),status:$('#application-status'),data,onSuccess(){
+    $('#applicationTitle span').textContent='Application received'
+    entry.reset()
+    answers.clear()
+    attachments.length=0
+    $('#attachments').replaceChildren()
+    links.replaceChildren()
+    addLink()
+  }})
   $('#copyResult').textContent=''
-  $('#draft').href='mailto:'+$('#recipient').textContent+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
   $('#copyDraft').onclick=async()=>{
     try{
       await navigator.clipboard.writeText(subject+'\n\n'+body)
-      $('#copyResult').textContent='Application copied. Paste it into your email.'
+      $('#copyResult').textContent='Application copied.'
     }catch{
-      $('#copyResult').textContent='Select and copy the details above into your email.'
+      $('#copyResult').textContent='Select and copy the details above.'
     }
   }
   showReview(true)

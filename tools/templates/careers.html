@@ -17,7 +17,7 @@
   <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
 </svg>
 <!-- Site header -->
-<noscript>To apply, email your work and contact details to <a href="mailto:info@subtleweighelectric.com">info@subtleweighelectric.com</a>. Enable JavaScript to explore the six classes.</noscript>
+<noscript>To apply, email your work and contact details to <a href="mailto:jobs@subtleweighelectric.com">jobs@subtleweighelectric.com</a>. Enable JavaScript to explore the six classes.</noscript>
 <main id="main" class="container">
  <section class="list" id="openings">
   <p class="invitation" id="introduce">What if the world brought its hardest engineering problems to <strong>Kolkata?</strong></p>
@@ -133,40 +133,41 @@
     <h2 id="applicationTitle" tabindex="-1"><i></i><span>Your application</span></h2>
     <button aria-label="Close application" id="closeApplication"><svg><use href="#close"/></svg></button>
    </div>
-   <form id="entry" method="dialog">
+   <form id="entry" method="dialog"><input type="text" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true" hidden style="display:none">
     <div class="fields">
-     <label>Full name<input name="fullName" autocomplete="name" required pattern=".*\S.*" placeholder="Your name"></label>
-     <label>Email<input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label>
+     <label>Full name<input name="fullName" maxlength="150" autocomplete="name" required pattern=".*\S.*" placeholder="Your name"></label>
+     <label>Email<input type="email" name="email" maxlength="200" autocomplete="email" required placeholder="you@example.com"></label>
     </div>
     <h4 class="statTitle">Show us your best work</h4>
     <p class="hint">Add a link, attach files or do both. A résumé is optional.</p>
     <div id="links"></div>
     <button type="button" id="addLink">+ Add another link</button>
     <label class="drop">
-     <input type="file" multiple id="files" aria-label="Attach work samples or résumé">
+     <input type="file" accept=".pdf,.docx,.png,.jpg,.jpeg" multiple id="files" aria-label="Attach work samples or résumé">
      <svg aria-hidden="true"><use href="#upload"/></svg>
-     <span><b>Choose files</b> or drop them here<small>ZIP, video, images, résumé or other files</small></span>
+     <span><b>Choose files</b> or drop them here<small>PDF, DOCX, PNG or JPEG · 4 MB total</small></span>
     </label>
-    <small class="fileHint">Files stay on your device until you attach them in your email app.</small>
+    <small class="fileHint">Up to five files. For larger samples or video, add a link. Files upload only when you submit.</small>
     <ul id="attachments" aria-label="Attached files"></ul>
     <p id="workError" role="alert"></p>
     <label class="story"><span id="question"></span> <small>(optional)</small>
-     <textarea name="story" rows="3" placeholder="Tell us about your part in the project."></textarea>
+     <textarea name="story" maxlength="5000" rows="3" placeholder="Tell us about your part in the project."></textarea>
     </label>
     <div class="actions">
-     <small>Send by email after review.</small>
+     <small>Review before submitting.</small>
      <button class="primary">Review application</button>
     </div>
    </form>
    <div id="review" hidden>
     <dl></dl>
-    <p class="hint">Send your application to <strong id="recipient">info@subtleweighelectric.com</strong>.<span id="attachNote"> Remember to attach your files.</span></p>
-    <div class="actions"><button id="edit">Edit application</button><button id="copyDraft">Copy details</button><a id="draft" class="primary">Open email draft</a></div>
-    <small id="copyResult" role="status"></small>
+    <p class="hint">Our hiring team receives your details and files. For help, email <a id="recipient" href="mailto:jobs@subtleweighelectric.com">jobs@subtleweighelectric.com</a>.</p>
+    <div class="actions"><button id="edit">Edit application</button><button id="copyDraft">Copy details</button><button id="draft" type="button" class="primary">Submit application</button></div>
+    <p id="application-status" role="status"></p><small id="copyResult" role="status"></small>
    </div>
   </div>
  </div>
 </dialog>
 <script src="navigation.js"></script>
-<script src="careers.js?v=20261215-apply"></script>
+<script src="submit.js"></script>
+<script src="careers.js?v=20261217-submit"></script>
 </body></html>
