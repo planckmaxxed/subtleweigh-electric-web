@@ -7,6 +7,12 @@ html body.panels-page #busbars.bb-explorer {
   background:var(--sw-bg);
   color:var(--sw-ink);
 }
+html[data-page] body #main .panel-shared .text-link:is(:hover,:focus-visible) {
+  color:var(--sw-on)!important;
+  background:var(--sw-signal);
+  border-color:var(--sw-signal)!important;
+  transition:none;
+}
 .panels-page .x-close::before {
   background:var(--sw-surface);
   border-color:var(--sw-line);

@@ -40,7 +40,7 @@ def finish(root):
             html = html.replace('</head>','<link rel="stylesheet" href="theme.css"></head>')
             html = html.replace('<a class="button sw-contact"', '<button type="button" class="site-theme-switch" hidden></button><a class="button sw-contact"')
         html = re.sub('src="theme.js[^"]*"', 'src="'+version('theme.js')+'"',html)
-        for script in ('site.js','page-sections.js','panels-screens.js','panels.js','engineering/design.js','company/about.css','company/about.js'):
+        for script in ('site.js','home-sections.js','page-sections.js','panels-screens.js','panels.js','engineering/design.js','company/about.css','company/about.js'):
             html = re.sub(r'(?<=[./"])'+re.escape(script)+r'(?:\?v=[\w-]+)?(?=")',version(script),html)
         assets = ['weighing/monograms.css','identity/site.css']
         if (root/f'identity/{name}.css').is_file():

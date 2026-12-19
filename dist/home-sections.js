@@ -71,13 +71,23 @@ function initStudio(studio) {
   function paint() {
     const key = requested;
     const target = images.find(img => img.dataset.pass === key);
-    const active = target?.naturalWidth ? key : 'all';
+    const active = target?.complete && target.naturalWidth && target.currentSrc === target.src ? key : 'all';
     if (studio.dataset.lit === active) return;
     studio.dataset.lit = active;
     for (const img of images) img.classList.toggle('is-lit', img.dataset.pass === active);
     for (const label of labels) label.classList.toggle('is-lit', label.dataset.zone === active);
   }
   for (const img of images) img.addEventListener('load', paint);
+  window.addEventListener('site-theme-change', () => {
+    // Never crossfade an old hover exposure over the new base.
+    paint();
+    for (const img of images) {
+      for (const animation of img.getAnimations()) {
+        if (animation.transitionProperty === 'opacity') animation.finish();
+      }
+    }
+    if (currentModel) showName(currentModel);
+  });
   const reset = () => light('all');
   const pause = () => { clearTimeout(timer); timer = setTimeout(reset, 55); };
   for (const zone of studio.querySelectorAll('[data-zone]')) {

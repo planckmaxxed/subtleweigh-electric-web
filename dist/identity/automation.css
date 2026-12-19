@@ -8,6 +8,9 @@ html body.automation-page #main {
   --button: var(--sw-signal);
   --wash: color-mix(in srgb, var(--sw-blue) 12%, var(--sw-surface));
 }
-html.contrast .automation-page #main :is(.au-primary, #trace) {
+html .automation-page #main #architecture #trace {
+  color:var(--sw-on);
+}
+html.contrast .automation-page #main .au-primary {
   color: var(--sw-bg);
 }

@@ -33,7 +33,15 @@ html[data-page] body #main :is(.manufacturing-area,.manufacturing-tabs button[ar
 html[data-page] body #main .enquiry-card:is(:hover,:focus-visible) {border-color:var(--sw-blue)!important}
 html[data-page] body #main .product-select button:not([aria-pressed=true]) {border-color:var(--sw-edge);color:var(--sw-ink)}
 html[data-page] body #main :is(.research article p,.manufacturing-tabs button:not([aria-selected=true])) {color:var(--sw-muted)}
-html[data-page] body #main .site-story-link {color:white!important;background:#080b14b0}
+/* The night photograph remains dark in every theme. */
+html[data-page] body #main #at-the-plant .eyebrow {color:#d8e8ff!important}
+html[data-page] body #main #at-the-plant .site-story-link {
+  color:white!important; background:#080b14b0; border-color:#dce6eb99!important;
+  padding-inline:12px;
+}
+html[data-page] body #main #at-the-plant .site-story-link:is(:hover,:focus-visible) {
+  background:#080b14; border-color:white!important
+}
 
 /* The homepage and catalogue share a single silhouette at the image's native ratio. */
 html[data-page] .home-page .power-story > img {

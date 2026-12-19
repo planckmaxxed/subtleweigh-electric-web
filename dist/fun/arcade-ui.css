@@ -159,7 +159,23 @@ main #story .unfold {gap:6px;font-size:15px;min-height:36px;margin:4px 0 6px;pad
 }
 .pin.dot:hover i,.pin:hover i,.marker:focus-visible i { background:#fff7e2; color:#171431 }
 .marker.list b { font:600 16px/1.1 var(--pixel) }
-.marker.list:hover { color:var(--paper) }
+/* Keep each foreground with its surface, including the embedded tour's
+   more specific hover, focus and expanded rules. */
+.marker:not(.list):is(:hover,:focus-visible) b {
+  color:var(--ink);
+  background:var(--paper);
+  border-radius:0;
+  font:600 17px/1.15 var(--pixel);
+  pointer-events:none;
+}
+.marker:is(:hover,:focus-visible) { z-index:1 }
+.marker.list:is(:hover,:focus-visible), .pill[aria-expanded=true] {
+  color:var(--paper);
+  background:var(--ink);
+}
+#pins button, #route button, main .pill, main .circle, main .playback {
+  transition-property:transform,opacity;
+}
 #hint { display:flex; font-size:16px }
 #hint .sep, #hint span,#hint > svg { display:none }
 #steps { gap:8px; padding:0 10px }

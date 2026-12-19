@@ -11,7 +11,8 @@
   let menu;
   const imageElements = 'img[src], img[srcset], picture source[srcset]';
   let button;
-
+  let pendingTheme = 0;
+  let preparedScene;
 
   function lightEnabled() {
     return root.classList.contains('light');
@@ -60,6 +61,33 @@
     document.querySelectorAll(imageElements).forEach(updateImage);
   }
 
+  // Night exposures include a black backdrop. Decode the matching base
+  // before switching its blend mode, even when another tab changes theme.
+  function prepareScene(light) {
+    const base = document.querySelector('.studio-scene img[data-pass="all"]');
+    if (!base) return;
+    const src = imageURL(base.src, light);
+    if (preparedScene?.src === src) return preparedScene.ready;
+    const image = new Image();
+    image.fetchPriority = 'high';
+    image.src = src;
+    const ready = image.decode().catch(() => {
+      if (preparedScene?.image === image) preparedScene = undefined;
+    });
+    preparedScene = {src, image, ready};
+    return ready;
+  }
+
+  async function switchTheme(name) {
+    const change = ++pendingTheme;
+    const light = name === 'light';
+    if (light !== lightEnabled()) {
+      const ready = prepareScene(light);
+      if (ready) await ready;
+    }
+    if (change === pendingTheme) applyTheme(name);
+  }
+
   function applyTheme(name) {
     const changed = active !== name;
     active = name;
@@ -85,6 +113,7 @@
     if (restore) button.focus({preventScroll:true});
   }
   function openMenu() {
+    prepareScene(!lightEnabled());
     const box = button.getBoundingClientRect();
     // The desktop presentation scales its page with CSS zoom. Convert
     // viewport coordinates back into the menu's CSS pixels.
@@ -97,7 +126,7 @@
   }
   function choose(name) {
     closeMenu(true);
-    applyTheme(name);
+    switchTheme(name);
     const url = new URL(location.href);
     if (url.searchParams.has('preview')) {
       url.searchParams.delete('preview');
@@ -178,9 +207,9 @@
   });
 
   window.addEventListener('storage', event => {
-    if (event.key === preference) applyTheme(readPreference());
+    if (event.key === preference) switchTheme(readPreference());
   });
   window.addEventListener('pageshow', event => {
-    if (event.persisted) applyTheme(readPreference());
+    if (event.persisted) switchTheme(readPreference());
   });
 })();

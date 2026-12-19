@@ -161,7 +161,7 @@ html[data-page] body #main :is(.enquiry-card,.enquiry-card-icon,.band-enquiry,.j
 }
 html[data-page] body #main :is(.enquiry-card,.band-enquiry,.j-enquiry,.delivery-cta,#contact.company-section) :is(p:not(.eyebrow),small,address) {color:var(--sw-muted)!important}
 html[data-page] body #main :is(.enquiry-card,.band-enquiry,.j-enquiry,.delivery-cta,#contact.company-section) :is(h2,h3,strong) {color:var(--sw-ink)!important}
-html[data-page] body #main :is(.enquiry-card,.band-enquiry,.j-enquiry,.delivery-cta,#contact.company-section) a:not(.button) {color:var(--sw-blue)!important}
+html[data-page] body #main :is(.enquiry-card,.band-enquiry,.j-enquiry,.delivery-cta,#contact.company-section) a:not(.button,.j-primary) {color:var(--sw-blue)!important}
 html[data-page] body #main :is(.mom-hero,.panel-intro,.j-enquiry,.enquiry-form,.delivery-cta,.band-enquiry,.company-section,.page-intro) :is(.button.primary,.mom-hero-grid .text-link) {
   background:var(--sw-bg)!important;color:var(--sw-accent)!important;border:1px solid var(--sw-signal)!important;-webkit-text-fill-color:currentColor!important
 }
